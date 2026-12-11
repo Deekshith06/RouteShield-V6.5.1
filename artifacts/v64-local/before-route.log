@@ -1,0 +1,35 @@
+FAIL 0027 failed second leg preserves original destination, route, waypoint state Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   lat: 26,
++   lon: 92
+-   lat: 25,
+-   lon: 94
+  }
+
+FAIL 0028 and 0029 facility route uses selected fastest edges and configured vehicle constraints Expected values to be strictly equal:
+
+'newD' !== 'newF'
+
+FAIL 0030 direct facility failure preserves existing itinerary Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   lat: 26,
++   lon: 92
+-   lat: 25,
+-   lon: 94
+  }
+
+FAIL 0031 late older request cannot replace newer successful route Expected values to be strictly equal:
+
+'AF' !== 'BF'
+
+FAIL 0027 successful waypoint preserves final label and commits both legs Expected values to be strictly equal:
++ actual - expected
+
++ 'Fuel -> Original'
+- 'Original'
+
+RESULT 0 passed, 5 failed (extracted actual callback bodies; controlled dependencies)

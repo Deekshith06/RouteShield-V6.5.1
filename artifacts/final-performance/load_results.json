@@ -1,0 +1,113 @@
+{
+  "cold_status_ms": 1660.42,
+  "cold_route_ms": 2231.81,
+  "status_c50": {
+    "endpoint": "GET /api/v1/status",
+    "total_reqs": 250,
+    "concurrency": 50,
+    "duration_s": 4.241,
+    "rps": 58.95,
+    "status_counts": {
+      "200": 250
+    },
+    "p50_ms": 557.5,
+    "p95_ms": 1747.35,
+    "p99_ms": 1882.87,
+    "mean_ms": 804.3
+  },
+  "status_c500": {
+    "endpoint": "GET /api/v1/status",
+    "total_reqs": 1000,
+    "concurrency": 500,
+    "duration_s": 12.892,
+    "rps": 77.56,
+    "status_counts": {
+      "200": 1000
+    },
+    "p50_ms": 4370.89,
+    "p95_ms": 11305.13,
+    "p99_ms": 12301.76,
+    "mean_ms": 4796.3
+  },
+  "status_spike_c1000": {
+    "endpoint": "GET /api/v1/status",
+    "total_reqs": 1000,
+    "concurrency": 1000,
+    "duration_s": 14.831,
+    "rps": 67.43,
+    "status_counts": {
+      "200": 1000
+    },
+    "p50_ms": 7582.43,
+    "p95_ms": 13915.66,
+    "p99_ms": 14479.67,
+    "mean_ms": 7594.88
+  },
+  "route_c50": {
+    "endpoint": "POST /api/v1/route",
+    "total_reqs": 100,
+    "concurrency": 50,
+    "duration_s": 1.619,
+    "rps": 61.78,
+    "status_counts": {
+      "503": 84,
+      "200": 16
+    },
+    "p50_ms": 696.94,
+    "p95_ms": 835.51,
+    "p99_ms": 893.83,
+    "mean_ms": 613.57
+  },
+  "tiles_c100": {
+    "endpoint": "GET /api/v1/tiles/7/96/54.pbf",
+    "total_reqs": 200,
+    "concurrency": 100,
+    "duration_s": 3.825,
+    "rps": 52.28,
+    "status_counts": {
+      "200": 200
+    },
+    "p50_ms": 1598.87,
+    "p95_ms": 2113.42,
+    "p99_ms": 2148.78,
+    "mean_ms": 1430.43
+  },
+  "offline_graph_sikkim_c20": {
+    "endpoint": "GET /api/v1/offline-graph?region=sikkim",
+    "total_reqs": 40,
+    "concurrency": 20,
+    "duration_s": 0.888,
+    "rps": 45.04,
+    "status_counts": {
+      "200": 40
+    },
+    "p50_ms": 354.45,
+    "p95_ms": 588.51,
+    "p99_ms": 836.34,
+    "mean_ms": 363.0
+  },
+  "incidents_c100": {
+    "endpoint": "GET /api/v1/incidents",
+    "total_reqs": 200,
+    "concurrency": 100,
+    "duration_s": 2.527,
+    "rps": 79.15,
+    "status_counts": {
+      "200": 200
+    },
+    "p50_ms": 924.71,
+    "p95_ms": 2267.51,
+    "p99_ms": 2425.6,
+    "mean_ms": 1079.36
+  },
+  "websockets_80": {
+    "ws_clients": 80,
+    "connected": 80,
+    "received_frame": 80,
+    "errors": 0,
+    "duration_s": 0.159
+  },
+  "post_spike_recovery_ok": true,
+  "scenario_200mm_status": 200,
+  "scenario_200mm_ms": 836.69
+}

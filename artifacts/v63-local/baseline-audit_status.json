@@ -1,0 +1,10 @@
+{
+  "archive_files": 729,
+  "candidate_files": 217,
+  "candidate_lines": 57985,
+  "targeted_files": 20,
+  "three_pass_certified_files": 0,
+  "findings": 20,
+  "audit_complete": false,
+  "source_modified": false
+}

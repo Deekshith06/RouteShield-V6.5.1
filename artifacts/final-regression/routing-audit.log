@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend
+configfile: pytest.ini
+plugins: hypothesis-6.170.17, anyio-4.16.0
+collecting ... collected 7 items
+
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[fastest] PASSED [ 14%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[shortest] PASSED [ 28%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[risk_weighted] PASSED [ 42%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[essential_commodity] PASSED [ 57%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[emergency] PASSED [ 71%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[vehicle_restricted] PASSED [ 85%]
+backend/tests/test_final_routing_audit.py::test_live_all_eight_states_cross_corridor_routes_and_blockage PASSED [100%]
+
+============================== 7 passed in 9.69s ===============================

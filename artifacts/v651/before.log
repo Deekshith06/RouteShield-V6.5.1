@@ -1,0 +1,50 @@
+FAIL model quota uses actual 785480088 byte manifest size Expected values to be strictly equal:
++ actual - expected
+
++ 340000000
+- 785480088
+
+FAIL changed package does not inherit previous consent Expected values to be strictly equal:
+
+true !== false
+
+FAIL reset clears prior download consent Expected values to be strictly equal:
+
+1 !== 0
+
+FAIL pause during storage check cannot initiate download Expected values to be strictly equal:
+
+1 !== 0
+
+FAIL pause after model request suppresses late READY and progress Expected values to be strictly equal:
+
+'READY' !== 'PAUSED'
+
+FAIL reset during quota check cannot resurrect active setup Expected values to be strictly equal:
+
+1 !== 0
+
+FAIL selected missing region does not become READY using other pack Expected "actual" to be strictly unequal to:
+
+'READY'
+FAIL uncontrolled service worker cannot qualify setup Expected "actual" to be strictly unequal to:
+
+'READY'
+FAIL unimplemented optional voice cannot qualify setup Expected "actual" to be strictly unequal to:
+
+'READY'
+[ProvisioningCoordinator] Local AI setup note: missing
+FAIL retry does not silently ignore selected conversational model Expected "actual" to be strictly unequal to:
+
+'READY'
+PASS valid selected package can become READY
+FAIL cancel waits for download termination before clearing checkpoint Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   'clear',
+    'settled',
+-   'clear'
+  ]
+
+RESULT 1 passed, 11 failed; controlled dependencies, not full browser

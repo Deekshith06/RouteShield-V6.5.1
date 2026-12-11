@@ -1,0 +1,14 @@
+PASS health response forwards JSON
+PASS declared deep link renders shell
+PASS missing JS is 404, never HTML success
+PASS missing wasm is 404
+PASS missing model file is 404
+PASS unrecognized route is 404
+PASS raw traversal rejected
+PASS encoded traversal rejected
+PASS symlink outside served directory rejected
+PASS malformed URL rejected
+PASS POST to static file rejected
+PASS disabled backend returns 503
+PASS missing backend executable reports failure without uncaught spawn error
+RESULT 13 passed, 0 failed; fixture gateway only

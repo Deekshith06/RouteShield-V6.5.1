@@ -1,0 +1,1 @@
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)

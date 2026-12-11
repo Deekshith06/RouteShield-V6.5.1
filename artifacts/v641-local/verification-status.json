@@ -1,0 +1,18 @@
+{
+  "baseline_sha256": "77a88fb7f352b75b6f32a447cd6908ef73188726cca546c96d5ccb23f1ba10e7",
+  "release": "6.4.1",
+  "tracked_findings": 36,
+  "prior_isolated_checks_passed": 49,
+  "new_baseline_passed": 1,
+  "new_baseline_failed": 9,
+  "new_candidate_passed": 10,
+  "new_candidate_failed": 0,
+  "complete_app_verified_findings": 0,
+  "missing_named_resources": 20,
+  "full_frontend_build": "BLOCKED \u2014 missing dependency types",
+  "backend_collection": "BLOCKED \u2014 16 collection errors",
+  "browser_acceptance": "BLOCKED \u2014 Playwright missing and required resources absent",
+  "physical_device": "NOT RUN",
+  "security": "NOT RUN",
+  "qualification": "NO-GO"
+}

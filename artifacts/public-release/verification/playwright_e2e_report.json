@@ -1,0 +1,20 @@
+{
+  "desktop": {
+    "pageErrors": [],
+    "axeViolationsTotal": 0,
+    "axeCriticalSerious": []
+  },
+  "offlineNav": {
+    "packActiveText": "ner-central-corridor",
+    "localLatencyText": "Active guidance",
+    "turnStepsCount": 12
+  },
+  "fieldReporter": {
+    "queuedOffline": true,
+    "syncedOnline": true,
+    "authenticatedSync": true
+  },
+  "mobile": {
+    "testedViewport": "390x844"
+  }
+}

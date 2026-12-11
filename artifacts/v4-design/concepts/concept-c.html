@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RouteShield NER V4 — Concept C: Mobile Field Navigation App</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --primary: #2F5D8A;
+      --location: #00A896;
+      --route: #028090;
+      --warn: #B45309;
+      --map-land: #EDF2F5;
+      --map-forest: #E1EBE3;
+      --map-water: #D4E4F0;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: #1E242D; font-family: var(--font-sans);
+      min-height: 100%; display: flex; align-items: center; justify-content: center;
+    }
+    .phone-frame {
+      width: 390px; height: 844px; background: var(--map-land); color: var(--text);
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      border-radius: 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); border: 1px solid #334155;
+    }
+    @media (max-width: 460px) {
+      body { background: var(--map-land); }
+      .phone-frame { width: 100vw; height: 100dvh; border-radius: 0; border: 0; box-shadow: none; }
+    }
+    .map-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    /* Top Floating Search Pill (Full width minus crisp 14px gutters) */
+    .mobile-search {
+      position: relative; z-index: 20; margin: 14px 14px 0; height: 48px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 24px; padding: 0 14px;
+      display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .mobile-search input { border: 0; background: transparent; flex: 1; font-size: 14.5px; color: var(--text); outline: none; }
+    .chip-strip {
+      position: relative; z-index: 20; margin: 8px 14px 0; display: flex; gap: 6px; overflow-x: auto;
+    }
+    .map-chip {
+      height: 32px; padding: 0 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 500; color: var(--text); white-space: nowrap; box-shadow: 0 2px 6px rgba(15,23,42,0.08);
+    }
+    .map-chip.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    /* Right Edge Large Touch-Target FAB Rail (44px+ minimum) */
+    .fab-rail {
+      position: absolute; right: 14px; top: 120px; z-index: 20; display: flex; flex-direction: column; gap: 8px;
+    }
+    .fab {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14); display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text); cursor: pointer;
+    }
+    /* Expandable Bottom Navigation Sheet */
+    .bottom-sheet {
+      margin-top: auto; position: relative; z-index: 25; background: var(--surface);
+      border-top: 1px solid var(--border); border-radius: 18px 18px 0 0;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.14); padding: 8px 16px 14px;
+    }
+    .handle { width: 38px; height: 4px; border-radius: 2px; background: #CBD5E1; margin: 0 auto 10px; }
+    .sheet-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .sheet-title { font-size: 16px; font-weight: 700; margin: 0; }
+    .sheet-eta { font-size: 15px; font-weight: 700; color: var(--route); font-variant-numeric: tabular-nums; }
+    .sheet-sub { font-size: 13px; color: var(--text-muted); margin: 3px 0 12px; }
+    .sheet-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .go-btn {
+      height: 46px; border: 0; border-radius: 10px; background: var(--primary); color: #FFFFFF;
+      font-size: 14.5px; font-weight: 600; cursor: pointer;
+    }
+    .sec-btn {
+      height: 46px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-muted);
+      font-size: 13.5px; font-weight: 600; color: var(--text); cursor: pointer;
+    }
+    /* Safe-area 5-Tab Bottom Bar */
+    .bottom-tabs {
+      position: relative; z-index: 30; background: var(--surface); border-top: 1px solid var(--border);
+      height: 62px; display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: 4px;
+    }
+    .btab {
+      border: 0; background: transparent; color: var(--text-muted); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 500; cursor: pointer;
+    }
+    .btab.active { color: var(--primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="phone-frame" role="application" aria-label="Mobile navigation preview">
+  <svg class="map-canvas" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+    <rect width="390" height="844" fill="var(--map-land)" />
+    <path d="M120,120 C210,100 310,160 350,270 C360,390 250,480 140,430 C70,380 80,220 120,120 Z" fill="var(--map-forest)" />
+    <path d="M10,270 C110,255 215,235 385,180" fill="none" stroke="var(--map-water)" stroke-width="20" stroke-linecap="round" />
+    <g stroke="#CBD5E1" stroke-width="2" fill="none">
+      <path d="M85,280 L130,360 L195,455 L170,610" />
+      <path d="M130,360 L265,345 L335,405" />
+    </g>
+    <path d="M85,280 C145,270 190,245 250,250 C300,254 325,310 322,380 C320,445 305,495 300,535" fill="none" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round" />
+    <path d="M85,280 C145,270 190,245 250,250 C300,254 325,310 322,380 C320,445 305,495 300,535" fill="none" stroke="var(--route)" stroke-width="5" stroke-linecap="round" />
+    <path d="M316,320 C324,344 324,365 322,380" fill="none" stroke="var(--warn)" stroke-width="5" stroke-dasharray="6 4" />
+    <circle cx="85" cy="280" r="7" fill="var(--location)" stroke="#FFFFFF" stroke-width="2.5" />
+    <rect x="96" y="268" width="76" height="22" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="104" y="283" font-size="11.5" font-weight="600" fill="#0F172A">Guwahati</text>
+    <circle cx="300" cy="535" r="7" fill="#1E3A5F" stroke="#FFFFFF" stroke-width="2.5" />
+    <rect x="234" y="523" width="58" height="22" rx="5" fill="#FFFFFF" stroke="#E2E8F0" />
+    <text x="242" y="538" font-size="11.5" font-weight="600" fill="#0F172A">Imphal</text>
+  </svg>
+
+  <div class="mobile-search">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input type="search" value="Guwahati → Imphal" aria-label="Search destination" />
+    <span style="font-size:11px;font-weight:600;color:var(--location)">Offline OK</span>
+  </div>
+
+  <div class="chip-strip">
+    <button class="map-chip active">Risk-informed</button>
+    <button class="map-chip">Fastest</button>
+    <button class="map-chip">Shortest</button>
+    <button class="map-chip">Landslides</button>
+  </div>
+
+  <div class="fab-rail">
+    <button class="fab" aria-label="Center on location">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </button>
+    <button class="fab" aria-label="Toggle map layers">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    </button>
+  </div>
+
+  <section class="bottom-sheet" aria-label="Selected corridor summary">
+    <div class="handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h1 class="sheet-title">Guwahati to Imphal</h1>
+      <span class="sheet-eta">7 h 30 min</span>
+    </div>
+    <div class="sheet-sub">467.7 km · Risk-weighted corridor via Dimapur · Estimated alternative only</div>
+    <div class="sheet-actions">
+      <button class="go-btn" type="button">Start navigation</button>
+      <button class="sec-btn" type="button">Steps</button>
+    </div>
+  </section>
+
+  <nav class="bottom-tabs" aria-label="Mobile tabs">
+    <button class="btab active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>Map</button>
+    <button class="btab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Offline</button>
+    <button class="btab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Track</button>
+    <button class="btab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>Report</button>
+    <button class="btab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>More</button>
+  </nav>
+</div>
+</body>
+</html>

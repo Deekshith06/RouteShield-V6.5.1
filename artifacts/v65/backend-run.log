@@ -1,0 +1,199 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_audit_fixes.py __________________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_audit_fixes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_audit_fixes.py:11: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+____________ ERROR collecting tests/test_db_schema_and_security.py _____________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_db_schema_and_security.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_db_schema_and_security.py:9: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+________ ERROR collecting tests/test_distributed_rate_limit_and_auth.py ________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_distributed_rate_limit_and_auth.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_distributed_rate_limit_and_auth.py:16: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+____________ ERROR collecting tests/test_final_audit_regressions.py ____________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_final_audit_regressions.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_final_audit_regressions.py:12: in <module>
+    from ner import config, security
+ner/security.py:23: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+__________ ERROR collecting tests/test_final_db_and_security_audit.py __________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_final_db_and_security_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_final_db_and_security_audit.py:11: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+______________ ERROR collecting tests/test_final_routing_audit.py ______________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_final_routing_audit.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_final_routing_audit.py:11: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+________________ ERROR collecting tests/test_phase1_geodata.py _________________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_phase1_geodata.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase1_geodata.py:4: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+___________________ ERROR collecting tests/test_phase2_ml.py ___________________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_phase2_ml.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase2_ml.py:11: in <module>
+    from ner import ml_hazard_model
+ner/ml_hazard_model.py:13: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+________________ ERROR collecting tests/test_phase3_routing.py _________________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_phase3_routing.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase3_routing.py:11: in <module>
+    from ner.routing_engine import (
+ner/routing_engine.py:13: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+____________ ERROR collecting tests/test_phase9_12_api_security.py _____________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_phase9_12_api_security.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_phase9_12_api_security.py:15: in <module>
+    from ner import main as api_main
+ner/main.py:19: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+___________ ERROR collecting tests/test_public_release_hardening.py ____________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_public_release_hardening.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_public_release_hardening.py:14: in <module>
+    from ner import main as api_main
+ner/main.py:19: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+_________ ERROR collecting tests/test_turn_restriction_completeness.py _________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_turn_restriction_completeness.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_turn_restriction_completeness.py:12: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+_________ ERROR collecting tests/test_v52_services_and_remediation.py __________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_v52_services_and_remediation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v52_services_and_remediation.py:3: in <module>
+    from ner.main import _v5_data_dir, app
+ner/main.py:19: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+____________ ERROR collecting tests/test_v5_services_and_routes.py _____________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_v5_services_and_routes.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v5_services_and_routes.py:12: in <module>
+    from ner.main import app
+ner/main.py:19: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+____________ ERROR collecting tests/test_v61_runtime_remediation.py ____________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_v61_runtime_remediation.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v61_runtime_remediation.py:3: in <module>
+    from ner.main import app
+ner/main.py:19: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+_________ ERROR collecting tests/test_v6_weather_junctions_imagery.py __________
+ImportError while importing test module '/mnt/data/v65_work/backend/tests/test_v6_weather_junctions_imagery.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_v6_weather_junctions_imagery.py:17: in <module>
+    from ner.main import app  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+ner/main.py:19: in <module>
+    import asyncpg
+E   ModuleNotFoundError: No module named 'asyncpg'
+=========================== short test summary info ============================
+ERROR tests/test_audit_fixes.py
+ERROR tests/test_db_schema_and_security.py
+ERROR tests/test_distributed_rate_limit_and_auth.py
+ERROR tests/test_final_audit_regressions.py
+ERROR tests/test_final_db_and_security_audit.py
+ERROR tests/test_final_routing_audit.py
+ERROR tests/test_phase1_geodata.py
+ERROR tests/test_phase2_ml.py
+ERROR tests/test_phase3_routing.py
+ERROR tests/test_phase9_12_api_security.py
+ERROR tests/test_public_release_hardening.py
+ERROR tests/test_turn_restriction_completeness.py
+ERROR tests/test_v52_services_and_remediation.py
+ERROR tests/test_v5_services_and_routes.py
+ERROR tests/test_v61_runtime_remediation.py
+ERROR tests/test_v6_weather_junctions_imagery.py
+16 errors in 0.77s

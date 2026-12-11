@@ -1,0 +1,159 @@
+1. Building fresh Compose images (db, api, web)...
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.61kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from Dockerfile
+#2 transferring dockerfile: 259B done
+#2 DONE 0.0s
+
+#3 [api internal] load build definition from Dockerfile
+#3 transferring dockerfile: 570B done
+#3 DONE 0.0s
+
+#4 [db internal] load build definition from postgres.Dockerfile
+#4 transferring dockerfile: 226B done
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/caddy:2.10.2-alpine
+#5 DONE 0.0s
+
+#6 [db internal] load metadata for docker.io/library/postgres:16-bookworm
+#6 DONE 1.2s
+
+#7 [api internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#7 ...
+
+#8 [db internal] load .dockerignore
+#8 transferring context: 104B done
+#8 DONE 0.0s
+
+#9 [db 1/2] FROM docker.io/library/postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+#9 resolve docker.io/library/postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37 done
+#9 DONE 0.0s
+
+#10 [db 2/2] RUN apt-get update   && apt-get install -y --no-install-recommends postgresql-16-postgis-3 postgresql-16-pgrouting   && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [db] exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:df3febcdc01aab58ba439252fdab88f034ea13e39cadea6140e7a9223b1f3d6d done
+#11 exporting config sha256:5f8f723b7445ee6f491373c294549d1967d94fb0040cd9c0260f9632cffbaa64 done
+#11 exporting attestation manifest sha256:de5761febc2fa824f13bbee040f51bae6f9fd0d71644e1734c585f98770f67c0 done
+#11 exporting manifest list sha256:88eb0601161b398cc66b31978dba19c5b673658e18a65177107b920d0e09f1ba done
+#11 naming to docker.io/library/routeshield-cleanroom-audit-db:latest done
+#11 unpacking to docker.io/library/routeshield-cleanroom-audit-db:latest done
+#11 DONE 0.0s
+
+#12 [db] resolving provenance for metadata file
+#12 DONE 0.0s
+
+#13 [web internal] load metadata for docker.io/library/node:22-bookworm-slim
+#13 ...
+
+#7 [api internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#7 DONE 1.5s
+
+#8 [api internal] load .dockerignore
+#8 CACHED
+
+#14 [api 1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#14 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#14 DONE 0.0s
+
+#13 [web internal] load metadata for docker.io/library/node:22-bookworm-slim
+#13 DONE 1.6s
+
+#15 [api internal] load build context
+#15 transferring context: 134.73kB 0.0s done
+#15 DONE 0.0s
+
+#16 [api 2/6] WORKDIR /app
+#16 CACHED
+
+#17 [api 4/6] COPY requirements.txt .
+#17 CACHED
+
+#18 [api 3/6] RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 ca-certificates   && rm -rf /var/lib/apt/lists/*   && useradd --create-home --uid 10001 ner && install -d -o ner -g ner /data /app/cache
+#18 CACHED
+
+#19 [api 5/6] RUN pip install --no-cache-dir -r requirements.txt
+#19 CACHED
+
+#20 [web internal] load .dockerignore
+#20 transferring context: 104B done
+#20 DONE 0.0s
+
+#21 [web build 1/6] FROM docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
+#21 resolve docker.io/library/node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb 0.0s done
+#21 DONE 0.0s
+
+#22 [web stage-1 1/3] FROM docker.io/library/caddy:2.10.2-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d
+#22 resolve docker.io/library/caddy:2.10.2-alpine@sha256:4c6e91c6ed0e2fa03efd5b44747b625fec79bc9cd06ac5235a779726618e530d 0.0s done
+#22 DONE 0.0s
+
+#23 [web internal] load build context
+#23 transferring context: 1.60kB done
+#23 DONE 0.0s
+
+#24 [api 6/6] COPY --chown=ner:ner ner ./ner
+#24 DONE 0.0s
+
+#25 [web build 5/6] COPY . .
+#25 CACHED
+
+#26 [web build 3/6] COPY package.json package-lock.json ./
+#26 CACHED
+
+#27 [web build 4/6] RUN npm ci
+#27 CACHED
+
+#28 [web stage-1 2/3] COPY Caddyfile /etc/caddy/Caddyfile
+#28 CACHED
+
+#29 [web build 2/6] WORKDIR /app
+#29 CACHED
+
+#30 [web build 6/6] RUN npm run build
+#30 CACHED
+
+#31 [web stage-1 3/3] COPY --from=build /app/dist /srv
+#31 CACHED
+
+#32 [web] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:386d4979aef4443fe7b83b2886152faffeab097ba5c594ac7e1fd02fa73825f6 done
+#32 exporting config sha256:ea0dd980dfa611d26eaf67c6078c708087d277466a16e3edc10e07c444d87fb2 done
+#32 exporting attestation manifest sha256:0c8adbd6cdc7feaaff0e225ff88eb257e1802ea08847a7111c0b82babfaca6a6 0.0s done
+#32 exporting manifest list sha256:36ad51de76b8297fa79a5d290bd80f16317367c53cab056d25da2fbd100225d9
+#32 exporting manifest list sha256:36ad51de76b8297fa79a5d290bd80f16317367c53cab056d25da2fbd100225d9 done
+#32 naming to docker.io/library/routeshield-cleanroom-audit-web:latest done
+#32 unpacking to docker.io/library/routeshield-cleanroom-audit-web:latest done
+#32 DONE 0.0s
+
+#33 [web] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [api] exporting to image
+#34 exporting layers 0.1s done
+#34 exporting manifest sha256:6cd56ca2434474a5428f169a4bc822349ed7d85eb53f20e97ad8cd64c791e809 done
+#34 exporting config sha256:9e646925a79c56d53406e6d398e46cca676c4ce662fa4d2e5f85f386e2abbfa5 done
+#34 exporting attestation manifest sha256:07496bcda35e5d4b3a9610ad1b90d68b61fcdf89911614f6cdcbdf895693c969 done
+#34 exporting manifest list sha256:e87f8b2212cbab5d1a6a61f017d081a59dc0ca76c83a5a1ce23e849f8e879ee5 done
+#34 naming to docker.io/library/routeshield-cleanroom-audit-api:latest done
+#34 unpacking to docker.io/library/routeshield-cleanroom-audit-api:latest 0.0s done
+#34 DONE 0.1s
+
+#35 [api] resolving provenance for metadata file
+#35 DONE 0.0s
+2. Booting clean-room stack (fresh PostgreSQL volume -> schema.sql + 20-roles.sh -> api -> web)...
+3. Waiting for clean-room gateway HTTP 200 on 127.0.0.1:18088/api/v1/status...
+{"revision":0,"geography_generation":0,"edges":0,"closed_edges":0,"elevated_edges":0,"scored_edges":0,"risk_alert":0.7,"weather_at":null,"weather_fresh":false,"model_loaded":false,"scenario_available":false,"hubs":{"Guwahati":[91.7458,26.1445],"Shillong":[91.8933,25.5788],"Silchar":[92.7789,24.8333],"Dimapur":[93.7266,25.9091],"Kohima":[94.1086,25.6751],"Imphal":[93.9368,24.817],"Aizawl":[92.7176,23.7271],"Agartala":[91.2868,23.8315],"Gangtok":[88.6138,27.3314],"Itanagar":[93.6053,27.0844],"Dibrugarh":[94.912,27.4728]}}
+4. Verifying fail-closed default credentials in NER_ENV=production (default password MUST fail 401)...
+Default fallback password login HTTP code: 401
+5. Verifying explicit admin credentials + Caddy X-Session-Token passthrough to RBAC endpoint...
+Clean-room /auth/me through Caddy Basic Auth + X-Session-Token: {"username":"admin","role":"Administrator"}
+Clean-room /system/sbom sample: {"bomFormat":"CycloneDX-Lite","specVersion":"1.5","component":{"name":"RouteShield-NER","version":"2.0.0"},"python_count":61,"npm_count":0,"components":[{"name":"affine","version":"3.0.1","ecosystem":"pypi"},{"name":"ann
+6. Verifying HTML shell + Service Worker served cleanly through Caddy...
+Gateway HTML=200 SW=200 OfflineRoute=200
+7. Clean-room verification PASSED! Tearing down isolated containers and volumes cleanly.

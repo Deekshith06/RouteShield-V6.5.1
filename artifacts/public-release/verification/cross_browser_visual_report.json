@@ -1,0 +1,128 @@
+{
+  "browsers": {
+    "chromium": {
+      "pageErrors": [],
+      "cspViolations": [],
+      "boundaryTileResponses": {
+        "boundaries": 3,
+        "tiles": 7
+      },
+      "mapStats": {
+        "ok": true,
+        "canvasWidth": 864,
+        "canvasHeight": 851,
+        "sampleMean": 240.76,
+        "sampleStd": 19.83,
+        "uniqueColors": 103,
+        "nonDarkPixels": 16000,
+        "hubCount": 11,
+        "horizontalOverflowPx": 0,
+        "inspectErr": null
+      },
+      "axeCriticalSerious": [],
+      "offlineRouteOk": true
+    },
+    "firefox": {
+      "pageErrors": [],
+      "cspViolations": [],
+      "boundaryTileResponses": {
+        "boundaries": 1,
+        "tiles": 10
+      },
+      "mapStats": {
+        "ok": true,
+        "canvasWidth": 864,
+        "canvasHeight": 851,
+        "sampleMean": 240.53,
+        "sampleStd": 20.06,
+        "uniqueColors": 101,
+        "nonDarkPixels": 16000,
+        "hubCount": 11,
+        "horizontalOverflowPx": 0,
+        "inspectErr": null
+      },
+      "axeCriticalSerious": [],
+      "offlineRouteOk": true
+    },
+    "webkit": {
+      "pageErrors": [],
+      "cspViolations": [],
+      "boundaryTileResponses": {
+        "boundaries": 1,
+        "tiles": 12
+      },
+      "mapStats": {
+        "ok": true,
+        "canvasWidth": 864,
+        "canvasHeight": 851,
+        "sampleMean": 240.65,
+        "sampleStd": 19.98,
+        "uniqueColors": 101,
+        "nonDarkPixels": 16000,
+        "hubCount": 11,
+        "horizontalOverflowPx": 0,
+        "inspectErr": null
+      },
+      "axeCriticalSerious": [],
+      "offlineRouteOk": true
+    }
+  },
+  "viewports": {
+    "chromium_tablet_820x1180": {
+      "ok": true,
+      "canvasWidth": 244,
+      "canvasHeight": 1131,
+      "sampleMean": 239.52,
+      "sampleStd": 9.65,
+      "uniqueColors": 37,
+      "nonDarkPixels": 16000,
+      "hubCount": 11,
+      "horizontalOverflowPx": 0,
+      "inspectErr": null
+    },
+    "chromium_android_360x800": {
+      "ok": true,
+      "canvasWidth": 360,
+      "canvasHeight": 702,
+      "sampleMean": 236.46,
+      "sampleStd": 19.66,
+      "uniqueColors": 102,
+      "nonDarkPixels": 16000,
+      "hubCount": 11,
+      "horizontalOverflowPx": 0,
+      "inspectErr": null
+    },
+    "webkit_iphone_390x844": {
+      "ok": true,
+      "canvasWidth": 390,
+      "canvasHeight": 746,
+      "sampleMean": 236.79,
+      "sampleStd": 19.82,
+      "uniqueColors": 105,
+      "nonDarkPixels": 16000,
+      "hubCount": 11,
+      "horizontalOverflowPx": 0,
+      "inspectErr": null
+    }
+  },
+  "capabilityChecks": {
+    "chromium": {
+      "serviceWorker": true,
+      "speechSynthesis": true,
+      "persistentStorage": true,
+      "backgroundSync": true
+    },
+    "firefox": {
+      "serviceWorker": true,
+      "speechSynthesis": true,
+      "persistentStorage": true,
+      "backgroundSync": false
+    },
+    "webkit": {
+      "serviceWorker": true,
+      "speechSynthesis": true,
+      "persistentStorage": true,
+      "backgroundSync": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+PASS empty fresh volume sees bundled path
+PASS partial existing generation never falls back
+PASS existing calibrated local model takes precedence
+PASS explicit test/model override preserved
+PASS no bundled config retains local location
+RESULT 5 passed, 0 failed; configuration only, no inference

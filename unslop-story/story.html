@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RouteShield NER — Unslop Transformation Story (by @heydamir methodology)</title>
+  <meta name="unslop-steps" content="Spacing, Color and icons, Type and copy, Details" />
+  <meta name="unslop-frame" content="0 0 980" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1440px;
+      min-height: 900px;
+      background: #070d17;
+      color: #e2e8f0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow: hidden;
+    }
+
+    /* Step 0: Frozen baseline visual character (dev/public-release f6f14fc) */
+    .app {
+      display: flex;
+      width: 1440px;
+      height: 900px;
+      background: #070d17;
+    }
+
+    .sidebar {
+      width: 262px;
+      padding: 13px 15px;
+      background: linear-gradient(180deg, #0b1322 0%, #09101d 100%);
+      border-right: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 7px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(59, 130, 246, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #34d399, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #f1f5f9;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-top: 9px;
+      padding: 0 6px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .nav-row {
+      height: 41px;
+      padding: 0 11px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+
+    .nav-row.active {
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      color: #ffffff;
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.42);
+    }
+
+    .ico-box {
+      width: 18px;
+      height: 18px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ico-emoji, .ico-svg {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transition: opacity 400ms ease;
+    }
+    .ico-svg { opacity: 0; }
+
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 13px 17px;
+      gap: 11px;
+      background: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.12), transparent 45%), #070d17;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: 61px;
+      padding: 0 13px;
+      border-radius: 17px;
+      background: #0c1627;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search {
+      width: 340px;
+      height: 35px;
+      border-radius: 18px;
+      border: 1px solid #1e3a5f;
+      background: #07101f;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      color: #64748b;
+      font-size: 13px;
+    }
+
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .pill {
+      height: 26px;
+      padding: 0 11px;
+      border-radius: 13px;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 11px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .panel {
+      background: #0d1628;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 19px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+
+    .route-card {
+      padding: 13px;
+      border-radius: 17px;
+      border: 1.5px solid #22c55e;
+      background: rgba(16, 185, 129, 0.08);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .route-card.alt {
+      border: 1px solid #1e293b;
+      background: #0a1220;
+      box-shadow: none;
+    }
+
+    .metric {
+      font-size: 22px;
+      font-weight: 800;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta {
+      height: 41px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #028090, #00a896);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(0, 168, 150, 0.35);
+      border: 0;
+    }
+
+    .map-canvas {
+      border-radius: 19px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      background: #0c1422;
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    .map-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background-image: linear-gradient(to right, #1e293b 1px, transparent 1px),
+        linear-gradient(to bottom, #1e293b 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .map-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      border-radius: 14px;
+      padding: 6px 12px;
+      background: rgba(12, 22, 39, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Step 1: Spacing (4px scale alignment) */
+    html.s1 .sidebar { width: 240px; padding: 16px 12px; gap: 8px; }
+    html.s1 .brand { padding: 8px 8px; }
+    html.s1 .nav-label { margin-top: 16px; margin-bottom: 4px; }
+    html.s1 .nav-list { gap: 4px; }
+    html.s1 .nav-row { height: 36px; padding: 0 12px; gap: 12px; }
+    html.s1 .main { padding: 16px 20px; gap: 16px; }
+    html.s1 .topbar { height: 56px; padding: 0 16px; }
+    html.s1 .search { height: 36px; padding: 0 12px; }
+    html.s1 .workspace { grid-template-columns: 380px 1fr; gap: 16px; }
+    html.s1 .panel { padding: 20px; gap: 12px; }
+    html.s1 .route-card { padding: 12px; }
+    html.s1 .cta { height: 40px; }
+
+    /* Step 2: Color and icons (Charcoal Dark tokens + monochrome stroke icons) */
+    html.s2, html.s2 body, html.s2 .app { background: #101318; color: #f1f5f9; }
+    html.s2 .main { background: #101318; }
+    html.s2 .sidebar { background: #12161c; border-right-color: #252c37; }
+    html.s2 .brand { background: transparent; border-color: transparent; }
+    html.s2 .brand-icon { background: #191d24; border: 1px solid #2c333d; box-shadow: none; }
+    html.s2 .topbar, html.s2 .panel { background: #191d24; border-color: #2c333d; }
+    html.s2 .search { background: #202630; border-color: #2c333d; color: #a1a1aa; }
+    html.s2 .nav-row.active { background: #2f5d8a; color: #ffffff; box-shadow: none; }
+    html.s2 .pill { background: #102921; border-color: #1b4d3e; color: #34d399; box-shadow: none; }
+    html.s2 .route-card { background: #202630; border: 1px solid #2bb3b1; box-shadow: none; }
+    html.s2 .route-card.alt { background: #191d24; border-color: #2c333d; }
+    html.s2 .metric { color: #2bb3b1; }
+    html.s2 .cta { background: #2f5d8a; box-shadow: none; }
+    html.s2 .map-canvas { background: #101318; border-color: #2c333d; }
+    html.s2 .legend { background: rgba(25, 29, 36, 0.94); border-color: #2c333d; color: #a1a1aa; }
+    html.s2 .ico-emoji { opacity: 0; }
+    html.s2 .ico-svg { opacity: 1; }
+
+    /* Step 3: Type and copy (Sentence case, solid ink, weight discipline) */
+    html.s3 .brand-title {
+      background: none;
+      -webkit-background-clip: border-box;
+      -webkit-text-fill-color: #f1f5f9;
+      color: #f1f5f9;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    html.s3 .brand-sub {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    html.s3 .nav-label {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+    html.s3 .panel-title {
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    html.s3 .metric { font-size: 18px; font-weight: 500; }
+    html.s3 .pill { font-weight: 500; }
+
+    /* Step 4: Details (nested radii 12 -> 8 -> 6 & calm route focus) */
+    html.s4 .brand-icon { border-radius: 8px; }
+    html.s4 .nav-row { border-radius: 8px; }
+    html.s4 .topbar { border-radius: 0; border-left: 0; border-right: 0; border-top: 0; }
+    html.s4 .search { border-radius: 8px; }
+    html.s4 .pill { border-radius: 6px; }
+    html.s4 .panel { border-radius: 12px; }
+    html.s4 .route-card { border-radius: 8px; }
+    html.s4 .cta { border-radius: 8px; }
+    html.s4 .map-canvas { border-radius: 12px; }
+    html.s4 .legend { border-radius: 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" data-gap="sidebar">
+      <div class="brand" data-slop="Gradient wordmark & neon logo">
+        <div class="brand-icon">R</div>
+        <div>
+          <div class="brand-title">RouteShield NER</div>
+          <div class="brand-sub">
+            <span class="swap" data-at="3">
+              <span class="from">GIS OPERATIONS CENTER</span>
+              <span class="to">Corridor navigation</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-label">
+        <span class="swap" data-at="3">
+          <span class="from">NAVIGATION</span>
+          <span class="to">Workspace</span>
+        </span>
+      </div>
+
+      <div class="nav-list">
+        <div class="nav-row active" data-radius data-slop="Glowing pill nav">
+          <span class="ico-box">
+            <span class="ico-emoji">🗺️</span>
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg>
+          </span>
+          <span>Map</span>
+        </div>
+        <div class="nav-row">
+          <span class="ico-box">
+            <span class="ico-emoji">🧭</span>
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          </span>
+          <span>Directions</span>
+        </div>
+        <div class="nav-row">
+          <span class="ico-box">
+            <span class="ico-emoji">📥</span>
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </span>
+          <span>Offline maps</span>
+        </div>
+        <div class="nav-row">
+          <span class="ico-box">
+            <span class="ico-emoji">📡</span>
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <span>Live tracking</span>
+        </div>
+        <div class="nav-row">
+          <span class="ico-box">
+            <span class="ico-emoji">⚠️</span>
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+          </span>
+          <span>Reports</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" data-gap="main">
+      <div class="topbar">
+        <div class="search">
+          <span class="swap" data-at="3">
+            <span class="from">Search anything across 8 NER states...</span>
+            <span class="to">Search hub or district</span>
+          </span>
+        </div>
+        <div class="pill-row">
+          <span class="pill" data-slop="Glowing pill count">
+            <span class="swap" data-at="3">
+              <span class="from">ONLINE ✨</span>
+              <span class="to">Online</span>
+            </span>
+          </span>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="panel" data-radius data-gap="panel">
+          <div class="panel-title">
+            <span class="swap" data-at="3">
+              <span class="from">MISSION CONTROL</span>
+              <span class="to">Route options</span>
+            </span>
+          </div>
+
+          <div class="route-card" data-radius data-slop="Neon glowing border">
+            <div>
+              <div style="font-weight:600; color:#f1f5f9;">Risk-weighted detour</div>
+              <div style="font-size:12px; color:#a1a1aa; margin-top:4px;">467.7 km · NH-27 / NH-2</div>
+            </div>
+            <div class="metric">7 h 30 min</div>
+          </div>
+
+          <div class="route-card alt">
+            <div>
+              <div style="font-weight:500; color:#f1f5f9;">Standard fastest</div>
+              <div style="font-size:12px; color:#a1a1aa; margin-top:4px;">467.7 km</div>
+            </div>
+            <div style="font-weight:500; color:#a1a1aa;">7 h 30 min</div>
+          </div>
+
+          <button class="cta" data-radius type="button">Start navigation</button>
+        </section>
+
+        <section class="map-canvas" data-radius>
+          <div class="map-grid"></div>
+          <svg class="map-svg" viewBox="0 0 560 720" fill="none">
+            <path d="M90 190 L195 215 L290 165 L405 280 L470 430 L455 590" stroke="#2c333d" stroke-width="2" />
+            <path d="M120 420 L250 380 L380 460 L495 360" stroke="#2c333d" stroke-width="2" />
+            <path d="M75 235 Q165 255 245 190 T425 320 T455 595" stroke="#2bb3b1" stroke-width="5" stroke-linecap="round" />
+            <circle cx="75" cy="235" r="7" fill="#00a896" stroke="#ffffff" stroke-width="2" />
+            <circle cx="455" cy="595" r="7" fill="#547da6" stroke="#ffffff" stroke-width="2" />
+          </svg>
+          <div class="legend">
+            <span>Northeast India · 8 states</span>
+            <span style="color:#2bb3b1;">● Selected route</span>
+            <span>● SIMULATED</span>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

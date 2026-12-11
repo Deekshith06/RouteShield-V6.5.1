@@ -1,0 +1,22 @@
+
+ RUN  v5.1.2 /Users/deekshith/Downloads/Chrome/ner-logistics 2/frontend
+
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > rejects corrupt coordinates, null-island, and implausible jumps 3ms
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > classifies browser geolocation honestly and flags stale/poor fixes 1ms
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > tracks lifecycle, battery throttling, listener cleanup, and valid GPX/JSON export 2ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > verifies pack SHA-256, rejects tampered packs, checks quota, and isolates queued reports 8ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > computes fastest vs risk-weighted offline detours and respects vehicle weight limits in worker client 2ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > generates accurate turn-by-turn steps and debounced off-route detection 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > performs HMM map matching and bounded dead reckoning that degrades cleanly past 60s 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > keeps Camera Snap-to-Fix explicitly gated when no NER street-level dataset is verified 0ms
+ ✓ src/test/baseline.test.tsx > api runtime validators > validates well-formed status, fleet frame, and tile manifest payloads 1ms
+ ✓ src/test/baseline.test.tsx > IndexedDB field report outbox > persists offline report, retries transient 503, and marks sent on 200 receipt 13ms
+ ✓ src/test/baseline.test.tsx > IndexedDB field report outbox > marks 409 payload conflict as failed and allows atomic replaceId correction 2ms
+ ✓ src/test/baseline.test.tsx > Dashboard and FieldReporterPWA baseline components > renders Dashboard with explicit SIMULATED fleet label and corridor controls 43ms
+ ✓ src/test/baseline.test.tsx > Dashboard and FieldReporterPWA baseline components > renders FieldReporterPWA and rejects out-of-bounds pin coordinates 88ms
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  01:59:25
+   Duration  1.20s (environment 73%, setup 12%, tests 7%, import 4%, worker 2%, transform 2%)
+

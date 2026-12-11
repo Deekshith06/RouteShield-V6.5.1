@@ -1,0 +1,15 @@
+PASS model quota uses actual 785480088 byte manifest size
+PASS changed package does not inherit previous consent
+PASS reset clears prior download consent
+PASS pause during storage check cannot initiate download
+PASS pause after model request suppresses late READY and progress
+PASS reset during quota check cannot resurrect active setup
+PASS selected missing region does not become READY using other pack
+PASS uncontrolled service worker cannot qualify setup
+PASS unimplemented optional voice cannot qualify setup
+[ProvisioningCoordinator] Local AI setup note: missing
+[ProvisioningCoordinator] Local AI setup note: missing
+PASS retry does not silently ignore selected conversational model
+PASS valid selected package can become READY
+PASS cancel waits for download termination before clearing checkpoint
+RESULT 12 passed, 0 failed; controlled dependencies, not full browser

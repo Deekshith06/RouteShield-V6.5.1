@@ -1,0 +1,102 @@
+{
+  "themes": {
+    "lightMap": {
+      "ok": true,
+      "width": 864,
+      "height": 851,
+      "uniqueColors": 104,
+      "sampleStd": 19.96,
+      "overflowPx": 0
+    },
+    "darkAttr": "dark",
+    "darkMap": {
+      "ok": true,
+      "width": 864,
+      "height": 851,
+      "uniqueColors": 72,
+      "sampleStd": 16.02,
+      "overflowPx": 0
+    },
+    "mobile_light": {
+      "ok": true,
+      "width": 390,
+      "height": 746,
+      "uniqueColors": 101,
+      "sampleStd": 19.8,
+      "overflowPx": 0
+    },
+    "mobile_dark": {
+      "ok": true,
+      "width": 390,
+      "height": 746,
+      "uniqueColors": 77,
+      "sampleStd": 16.65,
+      "overflowPx": 0
+    }
+  },
+  "browsers": {
+    "firefox": {
+      "errs": [],
+      "mapStats": {
+        "ok": true,
+        "width": 864,
+        "height": 851,
+        "uniqueColors": 101,
+        "sampleStd": 20.06,
+        "overflowPx": 0
+      }
+    },
+    "webkit": {
+      "errs": [],
+      "mapStats": {
+        "ok": true,
+        "width": 864,
+        "height": 851,
+        "uniqueColors": 101,
+        "sampleStd": 19.98,
+        "overflowPx": 0
+      }
+    }
+  },
+  "performance": {
+    "initialLoadMs": 1166,
+    "routeReadyMs": 4848,
+    "themeSwitchMs": 652,
+    "offlineWorkerRouteMs": 7444,
+    "jsHeapUsedMB": 189.8
+  },
+  "offlineAndRecovery": {
+    "offlineWorkerVerified": true
+  },
+  "trackingAndSatellites": {
+    "personalTrackingWorked": true,
+    "satelliteImportRendered": true
+  },
+  "fieldReportSync": {
+    "synced": true
+  },
+  "accessibility": {
+    "darkCriticalSerious": [],
+    "lightCriticalSerious": []
+  },
+  "screenshots": [
+    "17_desktop_route_comparison.png",
+    "01_desktop_light_map_search.png",
+    "02_desktop_dark_map_routes.png",
+    "03_desktop_turn_by_turn.png",
+    "04_desktop_offline_manager.png",
+    "15_desktop_download_progress.png",
+    "05_desktop_offline_readiness.png",
+    "06_desktop_live_tracking.png",
+    "16_desktop_fleet_tracking.png",
+    "07_desktop_satellites_unavailable.png",
+    "08_desktop_satellites_imported.png",
+    "09_desktop_field_report.png",
+    "10_desktop_operations.png",
+    "14_desktop_settings.png",
+    "11_mobile_light_map.png",
+    "13_mobile_field_report.png",
+    "12_mobile_dark_map.png"
+  ],
+  "videoWebm": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/public-release/demo/routeshield_classic_walkthrough.webm"
+}

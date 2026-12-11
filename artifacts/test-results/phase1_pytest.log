@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+backend/tests/test_phase1_geodata.py::test_all_eight_ner_states_and_map_packs_configured PASSED [  5%]
+backend/tests/test_phase1_geodata.py::test_resumable_download_handles_partial_resume_retries_and_checksum_failure PASSED [ 11%]
+backend/tests/test_phase1_geodata.py::test_dem_validation_rejects_wrong_crs_and_preserves_nodata_without_zeroing PASSED [ 16%]
+backend/tests/test_phase1_geodata.py::test_coolr_csv_parser_filters_invalid_reversed_and_duplicate_rows PASSED [ 22%]
+backend/tests/test_phase1_geodata.py::test_migration_002_phase1_tables_and_columns_apply_cleanly PASSED [ 27%]
+backend/tests/test_audit_fixes.py::test_open_meteo_anchor_is_latest_completed_hour PASSED [ 33%]
+backend/tests/test_audit_fixes.py::test_snapshot_rejects_edge_shorter_than_endpoint_geodesic PASSED [ 38%]
+backend/tests/test_audit_fixes.py::test_valid_geodesic_routes_and_closed_edges_remain_excluded PASSED [ 44%]
+backend/tests/test_audit_fixes.py::test_snapshot_uses_earliest_expiry PASSED [ 50%]
+backend/tests/test_audit_fixes.py::test_geojson_geometry_discriminates_point_and_line PASSED [ 55%]
+backend/tests/test_audit_fixes.py::test_distinct_parallel_roads_leave_incident_unmatched PASSED [ 61%]
+backend/tests/test_audit_fixes.py::test_uuid_replay_is_idempotent_and_changed_content_is_409 PASSED [ 66%]
+backend/tests/test_audit_fixes.py::test_resolved_incident_review_is_a_no_op PASSED [ 72%]
+backend/tests/test_audit_fixes.py::test_snapshot_rejects_measured_geometry PASSED [ 77%]
+backend/tests/test_audit_fixes.py::test_simulator_relinks_when_edge_id_is_reused_in_reverse PASSED [ 83%]
+backend/tests/test_db_schema_and_security.py::test_pillow_13_photo_validation_accepts_valid_and_rejects_corrupt_or_oversized PASSED [ 88%]
+backend/tests/test_db_schema_and_security.py::test_frontend_api_and_form_contracts_match_fastapi_openapi PASSED [ 94%]
+backend/tests/test_db_schema_and_security.py::test_concurrent_incident_submissions_idempotency_and_photo_roundtrip PASSED [100%]
+
+============================== 18 passed in 2.87s ==============================

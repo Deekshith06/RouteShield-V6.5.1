@@ -1,0 +1,31 @@
+{
+  "release": "NO-GO",
+  "historical_targeted_checks": 59,
+  "new_gateway": {
+    "pass": 13,
+    "fail": 0,
+    "baseline_pass": 3,
+    "baseline_fail": 9
+  },
+  "new_model_path": {
+    "pass": 5,
+    "fail": 0,
+    "baseline_pass": 3,
+    "baseline_fail": 2
+  },
+  "optional_real_browser_fixture": "BLOCKED_BY_ADMINISTRATOR",
+  "full_frontend_build": "BLOCKED",
+  "full_backend_suite": "BLOCKED: 16 collection errors",
+  "full_browser_acceptance": "BLOCKED",
+  "model_inference": "NOT RUN",
+  "regional_graph_tiles": "UNVERIFIED",
+  "complete_audit_cycles": 0,
+  "complete_clean_streak": 0,
+  "final_gates": {
+    "source_build": "BLOCKED",
+    "integrated_application": "BLOCKED",
+    "adversarial_security": "NOT QUALIFIED",
+    "cold_offline": "BLOCKED",
+    "exact_distribution_full": "BLOCKED"
+  }
+}

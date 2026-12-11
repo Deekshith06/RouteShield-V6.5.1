@@ -1,0 +1,178 @@
+{
+  "cold_distinct": {
+    "tag": "cold_distinct_corridors",
+    "requests": 8,
+    "concurrency": 8,
+    "wall_sec": 2.888,
+    "rps": 2.77,
+    "statuses": {
+      "200": 8
+    },
+    "p50_ms": 1798.21,
+    "p95_ms": 2886.7,
+    "p99_ms": 2886.7,
+    "max_ms": 2886.7
+  },
+  "diverse_sweeps": [
+    {
+      "tag": "diverse_warm_c25",
+      "requests": 100,
+      "concurrency": 25,
+      "wall_sec": 3.956,
+      "rps": 25.28,
+      "statuses": {
+        "200": 100
+      },
+      "p50_ms": 240.38,
+      "p95_ms": 3044.32,
+      "p99_ms": 3386.06,
+      "max_ms": 3389.69
+    },
+    {
+      "tag": "diverse_warm_c100",
+      "requests": 100,
+      "concurrency": 100,
+      "wall_sec": 1.31,
+      "rps": 76.32,
+      "statuses": {
+        "200": 100
+      },
+      "p50_ms": 1128.35,
+      "p95_ms": 1258.91,
+      "p99_ms": 1271.29,
+      "max_ms": 1275.98
+    },
+    {
+      "tag": "diverse_warm_c250",
+      "requests": 250,
+      "concurrency": 250,
+      "wall_sec": 5.146,
+      "rps": 48.58,
+      "statuses": {
+        "200": 250
+      },
+      "p50_ms": 2698.66,
+      "p95_ms": 4836.94,
+      "p99_ms": 5032.55,
+      "max_ms": 5113.28
+    },
+    {
+      "tag": "diverse_warm_c500",
+      "requests": 500,
+      "concurrency": 500,
+      "wall_sec": 5.858,
+      "rps": 85.35,
+      "statuses": {
+        "200": 500
+      },
+      "p50_ms": 2969.38,
+      "p95_ms": 5598.04,
+      "p99_ms": 5767.27,
+      "max_ms": 5801.42
+    }
+  ],
+  "mixed_1000": {
+    "tag": "mixed_c1000_saturation",
+    "requests": 1000,
+    "concurrency": 1000,
+    "wall_sec": 10.42,
+    "rps": 95.97,
+    "statuses": {
+      "200": 1000
+    },
+    "p50_ms": 5955.19,
+    "p95_ms": 9324.75,
+    "p99_ms": 9774.55,
+    "max_ms": 10144.28
+  },
+  "closure_revision_burst": {
+    "tag": "during_revision_bump_c40",
+    "requests": 40,
+    "concurrency": 40,
+    "wall_sec": 8.081,
+    "rps": 4.95,
+    "statuses": {
+      "200": 40
+    },
+    "p50_ms": 7214.58,
+    "p95_ms": 8066.52,
+    "p99_ms": 8080.14,
+    "max_ms": 8080.14
+  },
+  "boundaries_districts_count": 123,
+  "peak_rss_mb": 2839.6,
+  "rss_samples_mb": [
+    1944.0,
+    2103.9,
+    2135.9,
+    2129.0,
+    2125.4,
+    2123.1,
+    1872.3,
+    2839.6
+  ],
+  "metrics": {
+    "service": "RouteShield NER",
+    "version": "2.0.0",
+    "model_digest": "90231cb3c596daaad2c9385e839c23158b3f2eafdbaa80257cdaf4cd5ccf6375",
+    "telemetry_mode": "simulated_fleet_plus_optional_live_device",
+    "counters": {
+      "requests_total": 638,
+      "errors_5xx": 0,
+      "rate_limited": 0,
+      "route_cache_hits": 404,
+      "route_cache_misses": 12
+    },
+    "cache_sizes": {
+      "route_cache": 12,
+      "tile_cache": 1,
+      "offline_graph_cache": 0,
+      "ws_subscribers": 0
+    },
+    "evaluation": {
+      "selected_model": "random_forest",
+      "chronological_holdout": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8557,
+        "recall": 0.6385,
+        "f1": 0.7313,
+        "roc_auc": 0.9395,
+        "pr_auc": 0.8901,
+        "roc_auc_ci95": [
+          0.9108,
+          0.963
+        ],
+        "pr_auc_ci95": [
+          0.8354,
+          0.9346
+        ],
+        "brier": 0.1021,
+        "ece": 0.0899,
+        "fnr": 0.3615,
+        "confusion_matrix": {
+          "tn": 273,
+          "fp": 14,
+          "fn": 47,
+          "tp": 83
+        }
+      },
+      "dataset": {
+        "coolr_sha256": "2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04",
+        "coolr_stats": {
+          "total_rows": 11033,
+          "invalid_coords": 0,
+          "invalid_timestamp": 0,
+          "out_of_scope": 10566,
+          "duplicates_removed": 0,
+          "kept": 467
+        },
+        "era5_cells": 119,
+        "total_samples": 2335,
+        "positives": 467,
+        "background": 1868,
+        "buffer_rule": "spatiotemporal exclusion: >=30 km OR >14 days from any COOLR event"
+      }
+    }
+  }
+}

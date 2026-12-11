@@ -1,0 +1,591 @@
+Downloading ruff (9.1MiB)
+ Downloaded ruff
+Installed 1 package in 5ms
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/ner/ingest_ner_geodata.py:1:1
+   |
+ 1 | / import argparse
+ 2 | | import asyncio
+ 3 | | import hashlib
+ 4 | | import json
+ 5 | | import logging
+ 6 | | import math
+ 7 | | import os
+ 8 | | from collections import defaultdict
+ 9 | | from functools import lru_cache
+10 | | from pathlib import Path
+11 | | from typing import NamedTuple
+12 | |
+13 | | import asyncpg
+14 | | import httpx
+15 | | import numpy as np
+16 | | import osmnx as ox
+17 | | import rasterio
+18 | | from affine import Affine
+19 | | from rasterio.io import DatasetReader
+20 | | from pyproj import Geod
+21 | | from shapely import from_wkb, union_all
+22 | | from shapely.geometry import LineString, MultiPolygon, box, shape
+23 | |
+24 | | from .config import BOUNDS, DATA, GEOGRAPHY_LOCK, MIN_TERRAIN_COVERAGE, database_url
+25 | | from .data_files import atomic_data_file
+26 | | from .ml_hazard_model import load_model_with_digest, refresh
+   | |____________________________________________________________^
+27 |
+28 |   DEM_API = "https://portal.opentopography.org/API/globaldem"
+   |
+help: Organize imports
+   |
+18 | from affine import Affine
+19 + from pyproj import Geod
+20 | from rasterio.io import DatasetReader
+   - from pyproj import Geod
+21 | from shapely import from_wkb, union_all
+   |
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> backend/ner/ingest_ner_geodata.py:88:13
+   |
+86 |       with atomic_data_file(path) as temporary:
+87 |           try:
+88 | /             with httpx.Client(timeout=180) as http:
+89 | |                 with http.stream("GET", DEM_API, params={
+90 | |                     "demtype": "SRTMGL1", "south": y - TILE_PAD, "north": y + 1 + TILE_PAD,
+91 | |                     "west": x - TILE_PAD, "east": x + 1 + TILE_PAD,
+92 | |                     "outputFormat": "GTiff", "API_Key": key,
+93 | |                 }) as response:
+   | |_______________________________^
+94 |                       if response.status_code != 200:
+95 |                           raise RuntimeError(f"SRTM tile {x},{y} returned HTTP {response.status_code}")
+   |
+help: Combine `with` statements
+
+B023 Function definition does not bind loop variable `edge`
+   --> backend/ner/ingest_ner_geodata.py:165:21
+    |
+163 |         ).hexdigest()
+164 |         def tag(name: str) -> str | None:
+165 |             value = edge.get(name)
+    |                     ^^^^
+166 |             return "; ".join(map(str, value)) if isinstance(value, list) else value
+167 |         row_index = len(output)
+    |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> backend/ner/ingest_ner_geodata.py:189:13
+    |
+187 |               col, row = inverse * (lon, lat)
+188 |               r, c = math.floor(row), math.floor(col)
+189 | /             if 0 <= r < slope.shape[0] and 0 <= c < slope.shape[1]:
+190 | |                 if np.isfinite(slope[r, c]) and np.isfinite(elevation[r, c]):
+    | |_____________________________________________________________________________^
+191 |                       elevations[index].append(float(elevation[r, c]))
+192 |                       slopes[index].append(float(slope[r, c]))
+    |
+help: Combine `if` statements using `and`
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/ner/main.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import hashlib
+ 3 | | import io
+ 4 | | import json
+ 5 | | import math
+ 6 | | import os
+ 7 | | import secrets
+ 8 | | from collections.abc import AsyncIterator, Awaitable, Callable
+ 9 | | from contextlib import asynccontextmanager, suppress
+10 | | from dataclasses import dataclass
+11 | | from datetime import UTC, datetime, timedelta
+12 | | from typing import Annotated, Literal, TypeVar
+13 | | from uuid import UUID
+14 | |
+15 | | import asyncpg
+16 | | import mapbox_vector_tile
+17 | | from fastapi import FastAPI, File, Form, Header, HTTPException, Query, Request, Response, UploadFile, WebSocket, WebSocketDisconnect
+18 | | from PIL import Image, UnidentifiedImageError
+19 | | from pydantic import ValidationError
+20 | | from starlette.types import ASGIApp, Message, Receive, Send, Scope
+21 | | from xgboost import XGBClassifier
+22 | |
+23 | | from .config import BOUNDS, GEOGRAPHY_LOCK, HUBS, MODEL_PATH, RISK_ALERT, database_url
+24 | | from .contracts import (Contract, DistrictScore, Feature, FeatureCollection, FleetFrame, IncidentInput,
+25 | |                         IncidentReceipt, NetworkStatus, OfflineTileManifest, PointGeometry,
+26 | |                         RoadViewport, RouteRequest, RouteResponse)
+27 | | from .ml_hazard_model import load_model_with_digest
+28 | | from .routing_engine import (GraphStore, RouteUnavailable, ScenarioCache, Snapshot, SnapshotUpdating,
+29 | |                              compare, score_edges)
+30 | | from .telematics_ws import Simulator
+   | |____________________________________^
+31 |
+32 |   MAX_PHOTO = 900_000
+   |
+help: Organize imports
+   |
+16 | import mapbox_vector_tile
+   - from fastapi import FastAPI, File, Form, Header, HTTPException, Query, Request, Response, UploadFile, WebSocket, WebSocketDisconnect
+17 + from fastapi import (
+18 +     FastAPI,
+19 +     File,
+20 +     Form,
+21 +     Header,
+22 +     HTTPException,
+23 +     Query,
+24 +     Request,
+25 +     Response,
+26 +     UploadFile,
+27 +     WebSocket,
+28 +     WebSocketDisconnect,
+29 + )
+30 | from PIL import Image, UnidentifiedImageError
+31 | from pydantic import ValidationError
+   - from starlette.types import ASGIApp, Message, Receive, Send, Scope
+32 + from starlette.types import ASGIApp, Message, Receive, Scope, Send
+33 | from xgboost import XGBClassifier
+34 |
+35 | from .config import BOUNDS, GEOGRAPHY_LOCK, HUBS, MODEL_PATH, RISK_ALERT, database_url
+   - from .contracts import (Contract, DistrictScore, Feature, FeatureCollection, FleetFrame, IncidentInput,
+   -                         IncidentReceipt, NetworkStatus, OfflineTileManifest, PointGeometry,
+   -                         RoadViewport, RouteRequest, RouteResponse)
+36 + from .contracts import (
+37 +     Contract,
+38 +     DistrictScore,
+39 +     Feature,
+40 +     FeatureCollection,
+41 +     FleetFrame,
+42 +     IncidentInput,
+43 +     IncidentReceipt,
+44 +     NetworkStatus,
+45 +     OfflineTileManifest,
+46 +     PointGeometry,
+47 +     RoadViewport,
+48 +     RouteRequest,
+49 +     RouteResponse,
+50 + )
+51 | from .ml_hazard_model import load_model_with_digest
+   - from .routing_engine import (GraphStore, RouteUnavailable, ScenarioCache, Snapshot, SnapshotUpdating,
+   -                              compare, score_edges)
+52 + from .routing_engine import (
+53 +     GraphStore,
+54 +     RouteUnavailable,
+55 +     ScenarioCache,
+56 +     Snapshot,
+57 +     SnapshotUpdating,
+58 +     compare,
+59 +     score_edges,
+60 + )
+61 | from .telematics_ws import Simulator
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+  --> backend/ner/main.py:89:5
+   |
+87 |   @app.middleware("http")
+88 |   async def guard_incident_write(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+89 | /     if request.method in {"POST", "PATCH"} and request.url.path.startswith("/api/v1/incidents"):
+90 | |         if not allows_origin(request.headers.get("origin"), request.headers.get("host")):
+   | |_________________________________________________________________________________________^
+91 |               return Response(status_code=403)
+92 |       return await call_next(request)
+   |
+help: Combine `if` statements using `and`
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> backend/ner/main.py:253:13
+    |
+251 |           for _ in range(3):
+252 |               snapshot = await state.graphs.get()
+253 | /             async with state.pool.acquire() as conn:
+254 | |                 async with conn.transaction(isolation="repeatable_read", readonly=True):
+    | |________________________________________________________________________________________^
+255 |                       values = await conn.fetchrow(
+256 |                           "SELECT revision, transaction_timestamp() AS now FROM graph_revision"
+    |
+help: Combine `with` statements
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> backend/ner/main.py:332:5
+    |
+330 |           await asyncio.to_thread(validate_photo, image)
+331 |       digest = hashlib.sha256(data.model_dump_json().encode() + (image or b"")).hexdigest()
+332 | /     async with runtime().pool.acquire() as conn:
+333 | |         async with conn.transaction():
+    | |______________________________________^
+334 |               await conn.execute("SELECT pg_advisory_xact_lock_shared($1::bigint)", GEOGRAPHY_LOCK)
+335 |               await conn.execute("SELECT pg_advisory_xact_lock(hashtextextended($1::text,42))", str(data.id))
+    |
+help: Combine `with` statements
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> backend/ner/main.py:371:5
+    |
+369 |       if not token or not x_review_token or not secrets.compare_digest(token.encode("utf-8"), x_review_token.encode("utf-8")):
+370 |           raise HTTPException(403, "Review credentials are required")
+371 | /     async with runtime().pool.acquire() as conn:
+372 | |         async with conn.transaction():
+    | |______________________________________^
+373 |               row = await conn.fetchrow("""
+374 |                   SELECT physical_key, verified, resolved, needs_road_review,
+    |
+help: Combine `with` statements
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> backend/ner/main.py:430:5
+    |
+428 |       if not (left <= x <= right and top <= y <= bottom):
+429 |           return Response(content=b"", media_type="application/x-protobuf")
+430 | /     async with runtime().pool.acquire() as conn:
+431 | |         async with conn.transaction(isolation="repeatable_read", readonly=True):
+    | |________________________________________________________________________________^
+432 |               if generation is not None and generation != await conn.fetchval(
+433 |                   "SELECT value FROM geography_generation WHERE singleton"
+    |
+help: Combine `with` statements
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/ner/ml_hazard_model.py:1:1
+   |
+ 1 | / import argparse
+ 2 | | import asyncio
+ 3 | | import hashlib
+ 4 | | import logging
+ 5 | | from collections.abc import Iterator
+ 6 | | from datetime import UTC, datetime, timedelta
+ 7 | |
+ 8 | | import asyncpg
+ 9 | | import httpx
+10 | | from xgboost.core import XGBoostError
+11 | | import numpy as np
+12 | | from numpy.typing import NDArray
+13 | | from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+14 | | from xgboost import XGBClassifier
+15 | |
+16 | | from .config import GEOGRAPHY_LOCK, MIN_TERRAIN_COVERAGE, MODEL_PATH, database_url
+17 | | from .data_files import atomic_data_file
+   | |________________________________________^
+18 |
+19 |   WEATHER = "https://api.open-meteo.com/v1/forecast"
+   |
+help: Organize imports
+   |
+9  | import httpx
+   - from xgboost.core import XGBoostError
+10 | import numpy as np
+11 | from numpy.typing import NDArray
+12 | from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
+13 | from xgboost import XGBClassifier
+14 + from xgboost.core import XGBoostError
+15 |
+   |
+
+TRY004 Prefer `TypeError` exception for invalid type
+  --> backend/ner/ml_hazard_model.py:88:9
+   |
+86 | def parse_weather(payload: object, anchor: datetime) -> tuple[float, float, float]:
+87 |     if not isinstance(payload, dict) or not isinstance(payload.get("hourly"), dict):
+88 |         raise ValueError("Missing hourly observations")
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+89 |     hourly = payload["hourly"]
+90 |     raw_times, raw_precipitation = hourly.get("time"), hourly.get("precipitation")
+   |
+
+TRY004 Prefer `TypeError` exception for invalid type
+  --> backend/ner/ml_hazard_model.py:92:9
+   |
+90 |     raw_times, raw_precipitation = hourly.get("time"), hourly.get("precipitation")
+91 |     if not isinstance(raw_times, list) or not isinstance(raw_precipitation, list):
+92 |         raise ValueError("Missing precipitation arrays")
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+93 |     if len(raw_times) != len(raw_precipitation) or not all(isinstance(item, str) for item in raw_times):
+94 |         raise ValueError("Invalid precipitation arrays")
+   |
+
+RUF007 Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs
+   --> backend/ner/ml_hazard_model.py:103:72
+    |
+101 |     first, last = cutoff - 72, cutoff + 24
+102 |     window_times = times[first:last]
+103 |     if any(later - earlier != timedelta(hours=1) for earlier, later in zip(window_times, window_times[1:])):
+    |                                                                        ^^^
+104 |         raise ValueError("Non-contiguous hourly precipitation")
+105 |     raw_window = raw_precipitation[first:last]
+    |
+help: Replace `zip()` with `itertools.pairwise()`
+    |
+17  | from .data_files import atomic_data_file
+18  + import itertools
+19  |
+--------------------------------------------------------------------------------
+103 |     window_times = times[first:last]
+    -     if any(later - earlier != timedelta(hours=1) for earlier, later in zip(window_times, window_times[1:])):
+104 +     if any(later - earlier != timedelta(hours=1) for earlier, later in itertools.pairwise(window_times)):
+105 |         raise ValueError("Non-contiguous hourly precipitation")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/ner/models.py:3:1
+   |
+ 1 |   """ORM mappings for queries. Apply the SQL schema and migrations for DDL."""
+ 2 |
+ 3 | / from datetime import datetime
+ 4 | | from uuid import UUID
+ 5 | |
+ 6 | | from geoalchemy2 import Geometry
+ 7 | | from geoalchemy2.elements import WKBElement
+ 8 | | from sqlalchemy import BigInteger, Boolean, DateTime, Float, Identity, Integer, LargeBinary, SmallInteger, Text, false, func
+ 9 | | from sqlalchemy.dialects.postgresql import ARRAY, DOUBLE_PRECISION, JSONB, REAL
+10 | | from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+   | |_________________________________________________________________^
+help: Organize imports
+   |
+7  | from geoalchemy2.elements import WKBElement
+   - from sqlalchemy import BigInteger, Boolean, DateTime, Float, Identity, Integer, LargeBinary, SmallInteger, Text, false, func
+8  + from sqlalchemy import (
+9  +     BigInteger,
+10 +     Boolean,
+11 +     DateTime,
+12 +     Float,
+13 +     Identity,
+14 +     Integer,
+15 +     LargeBinary,
+16 +     SmallInteger,
+17 +     Text,
+18 +     false,
+19 +     func,
+20 + )
+21 | from sqlalchemy.dialects.postgresql import ARRAY, DOUBLE_PRECISION, JSONB, REAL
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/ner/routing_engine.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | from collections import OrderedDict, defaultdict
+ 3 | | from collections.abc import Sequence
+ 4 | | from dataclasses import dataclass, field
+ 5 | | from datetime import UTC, datetime, timedelta
+ 6 | | from threading import Lock
+ 7 | | from math import isfinite
+ 8 | | from time import perf_counter
+ 9 | | from typing import TypedDict, cast
+10 | |
+11 | | import asyncpg
+12 | | import networkx as nx
+13 | | import numpy as np
+14 | | from pyproj import Geod, Transformer
+15 | | from scipy.spatial import cKDTree
+16 | | from shapely import from_wkb
+17 | | from shapely.geometry import LineString
+18 | | from shapely.errors import GEOSException
+19 | | from xgboost import XGBClassifier
+20 | |
+21 | | from .config import HUBS, RISK_ALERT
+22 | | from .contracts import (Aversion, DistrictScore, Feature, FeatureCollection, LineGeometry,
+23 | |                         Position, RouteLine, RouteRequest, RouteResponse)
+24 | | from .ml_hazard_model import score
+   | |__________________________________^
+25 |
+26 |   Point = tuple[float, float]
+   |
+help: Organize imports
+   |
+5  | from datetime import UTC, datetime, timedelta
+6  + from math import isfinite
+7  | from threading import Lock
+   - from math import isfinite
+8  | from time import perf_counter
+--------------------------------------------------------------------------------
+16 | from shapely import from_wkb
+   - from shapely.geometry import LineString
+17 | from shapely.errors import GEOSException
+18 + from shapely.geometry import LineString
+19 | from xgboost import XGBClassifier
+20 |
+21 | from .config import HUBS, RISK_ALERT
+   - from .contracts import (Aversion, DistrictScore, Feature, FeatureCollection, LineGeometry,
+   -                         Position, RouteLine, RouteRequest, RouteResponse)
+22 + from .contracts import (
+23 +     Aversion,
+24 +     DistrictScore,
+25 +     Feature,
+26 +     FeatureCollection,
+27 +     LineGeometry,
+28 +     Position,
+29 +     RouteLine,
+30 +     RouteRequest,
+31 +     RouteResponse,
+32 + )
+33 | from .ml_hazard_model import score
+   |
+
+RUF007 Prefer `itertools.pairwise()` over `zip()` when iterating over successive pairs
+   --> backend/ner/routing_engine.py:180:56
+    |
+178 |         except (nx.NetworkXNoPath, nx.NodeNotFound) as exc:
+179 |             raise RouteUnavailable("No passable route connects these points") from exc
+180 |         return [cheapest(self.graph[u][v]) for u, v in zip(path, path[1:])]
+    |                                                        ^^^
+181 |
+182 | def score_edges(model: XGBClassifier, edges: Sequence[Edge], rain: float) -> dict[int, float | None]:
+    |
+help: Replace `zip()` with `itertools.pairwise()`
+    |
+24  | from .ml_hazard_model import score
+25  + import itertools
+26  |
+--------------------------------------------------------------------------------
+180 |             raise RouteUnavailable("No passable route connects these points") from exc
+    -         return [cheapest(self.graph[u][v]) for u, v in zip(path, path[1:])]
+181 +         return [cheapest(self.graph[u][v]) for u, v in itertools.pairwise(path)]
+182 |
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> backend/ner/routing_engine.py:333:17
+    |
+331 |           async with self.lock:
+332 |               for _ in range(3):
+333 | /                 async with self.pool.acquire() as conn:
+334 | |                     async with conn.transaction(isolation="repeatable_read", readonly=True):
+    | |____________________________________________________________________________________________^
+335 |                           state = await conn.fetchrow("SELECT revision, transaction_timestamp() AS now FROM graph_revision")
+336 |                           revision, as_of = state["revision"], state["now"]
+    |
+help: Combine `with` statements
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/ner/telematics_ws.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import logging
+ 3 | | from collections import deque
+ 4 | | from dataclasses import dataclass, field
+ 5 | | from datetime import UTC, datetime
+ 6 | | from time import monotonic
+ 7 | | from itertools import combinations
+ 8 | | from typing import Literal
+ 9 | | from uuid import NAMESPACE_URL, UUID, uuid5
+10 | |
+11 | | import asyncpg
+12 | | from shapely.geometry import LineString, Point
+13 | | from shapely.strtree import STRtree
+14 | |
+15 | | from .config import HUBS, RISK_ALERT
+16 | | from .contracts import Alert, FleetFrame, Position, VehicleState
+17 | | from .routing_engine import ALPHA, METRIC, Aversion, Edge, GraphStore, RouteUnavailable, Snapshot
+   | |_________________________________________________________________________________________________^
+18 |
+19 |   LOG = logging.getLogger(__name__)
+   |
+help: Organize imports
+   |
+5  | from datetime import UTC, datetime
+6  + from itertools import combinations
+7  | from time import monotonic
+   - from itertools import combinations
+8  | from typing import Literal
+--------------------------------------------------------------------------------
+16 | from .contracts import Alert, FleetFrame, Position, VehicleState
+   - from .routing_engine import ALPHA, METRIC, Aversion, Edge, GraphStore, RouteUnavailable, Snapshot
+17 + from .routing_engine import (
+18 +     ALPHA,
+19 +     METRIC,
+20 +     Aversion,
+21 +     Edge,
+22 +     GraphStore,
+23 +     RouteUnavailable,
+24 +     Snapshot,
+25 + )
+26 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/tests/test_audit_fixes.py:1:1
+   |
+ 1 | / import asyncio
+ 2 | | import json
+ 3 | | import math
+ 4 | | import os
+ 5 | | from collections.abc import AsyncIterator
+ 6 | | from contextlib import asynccontextmanager
+ 7 | | from datetime import UTC, datetime, timedelta
+ 8 | | from types import SimpleNamespace
+ 9 | | from uuid import uuid4
+10 | |
+11 | | import asyncpg
+12 | | import httpx
+13 | | import pytest
+14 | | from pydantic import ValidationError
+15 | | from shapely.geometry import LineString
+16 | |
+17 | | from ner import main
+18 | | from ner.contracts import Feature
+19 | | from ner.ml_hazard_model import parse_weather
+20 | | from ner.routing_engine import GEOD, RouteUnavailable, SnapshotRow, build_snapshot
+   | |__________________________________________________________________________________^
+help: Organize imports
+   |
+13 | import pytest
+   - from pydantic import ValidationError
+   - from shapely.geometry import LineString
+   -
+14 | from ner import main
+15 | from ner.contracts import Feature
+16 | from ner.ml_hazard_model import parse_weather
+17 | from ner.routing_engine import GEOD, RouteUnavailable, SnapshotRow, build_snapshot
+18 + from pydantic import ValidationError
+19 + from shapely.geometry import LineString
+20 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> backend/tools/benchmark_routes.py:1:1
+   |
+ 1 | / import argparse
+ 2 | | import base64
+ 3 | | import os
+ 4 | | from getpass import getpass
+ 5 | | import json
+ 6 | | import statistics
+ 7 | | from time import perf_counter
+ 8 | | from urllib.error import HTTPError, URLError
+ 9 | | from urllib.request import Request, urlopen
+   | |___________________________________________^
+10 |
+11 |   PAIRS = [("Guwahati", "Shillong"), ("Guwahati", "Imphal"), ("Dimapur", "Imphal"),
+   |
+help: Organize imports
+  |
+2 | import base64
+3 + import json
+4 | import os
+5 + import statistics
+6 | from getpass import getpass
+  - import json
+  - import statistics
+7 | from time import perf_counter
+  |
+
+UP012 [*] Unnecessary UTF-8 `encoding` argument to `encode`
+  --> backend/tools/benchmark_routes.py:44:36
+   |
+42 |     if args.username:
+43 |         password = os.getenv("NER_BENCHMARK_PASSWORD") or getpass("Gateway password: ")
+44 |         encoded = base64.b64encode(f"{args.username}:{password}".encode("utf-8")).decode("ascii")
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+45 |         auth = f"Basic {encoded}"
+46 |     failures = (HTTPError, URLError, OSError, ValueError, KeyError, TypeError)
+   |
+help: Remove unnecessary `encoding` argument
+   |
+43 |         password = os.getenv("NER_BENCHMARK_PASSWORD") or getpass("Gateway password: ")
+   -         encoded = base64.b64encode(f"{args.username}:{password}".encode("utf-8")).decode("ascii")
+44 +         encoded = base64.b64encode(f"{args.username}:{password}".encode()).decode("ascii")
+45 |         auth = f"Basic {encoded}"
+   |
+
+Found 22 errors.
+[*] 9 fixable with `--fix` (2 unsafe fixes available with `--fix --unsafe-fixes`).

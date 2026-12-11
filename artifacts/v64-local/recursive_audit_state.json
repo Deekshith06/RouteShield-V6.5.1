@@ -1,0 +1,31 @@
+{
+  "baseline_sha256": "a06d3f8e2523bc9a92f12460e55092fe1283ac519eb7b2e0a8a97aa903b038bf",
+  "source_revision": "archive-derived V6.4 candidate; original Git checkout unavailable",
+  "iteration": 1,
+  "clean_audit_cycles": 0,
+  "complete_three_pass_files": 0,
+  "new_suite_checks": {
+    "baseline": {
+      "passed": 7,
+      "failed": 24
+    },
+    "candidate": {
+      "passed": 31,
+      "failed": 0
+    }
+  },
+  "prior_isolated_suite": {
+    "passed": 18,
+    "failed": 0
+  },
+  "known_external_missing_artifacts": 20,
+  "gate_results": {
+    "source_and_build": "BLOCKED",
+    "integrated_application": "BLOCKED",
+    "adversarial_and_security": "INCOMPLETE",
+    "offline_end_to_end": "BLOCKED",
+    "cleanroom_full_install": "BLOCKED"
+  },
+  "qualification": "NO-GO",
+  "notes": "Scoped regression evidence only; no full line-by-line review; missing graph, tiles and original conversational weights; browser checks 0035/36 incomplete."
+}

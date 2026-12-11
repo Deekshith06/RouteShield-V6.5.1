@@ -1,0 +1,17 @@
+backend/ner/contracts.py
+backend/ner/main.py
+frontend/src/AppContext.tsx
+frontend/src/FieldReporterPWA.tsx
+frontend/src/buildInfo.ts
+frontend/src/components/AssistantPanel.tsx
+frontend/src/components/LocationAndTrackingView.tsx
+frontend/src/db.ts
+frontend/src/offlineVoice.ts
+frontend/src/sw.ts
+frontend/vite.config.ts
+scripts/verify_v64_acceptance.mjs
+scripts/test_v641_regressions.mjs
+scripts/v641_browser_scenarios.mjs
+scripts/v641_release_gates.mjs
+scripts/verify_v641_acceptance.mjs
+scripts/verify_v641_local.sh

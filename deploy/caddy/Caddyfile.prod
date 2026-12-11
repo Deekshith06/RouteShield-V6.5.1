@@ -1,0 +1,45 @@
+{
+	# If fronted by a cloud load balancer, override NER_TRUSTED_PROXIES_CIDRS (default loopback/Docker subnets).
+	servers {
+		trusted_proxies static {$NER_TRUSTED_PROXIES_CIDRS:127.0.0.1/32 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16}
+	}
+}
+
+{$NER_SITE_ADDRESS:localhost} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "geolocation=(self), camera=(), microphone=(self)"
+		X-Frame-Options "DENY"
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'"
+		-Server
+	}
+
+	@upload {
+		method POST
+		path /api/v1/incidents /api/v1/incidents/
+	}
+	request_body @upload {
+		max_size 924000
+	}
+
+	@api path /api/* /ws/* /healthz /docs /redoc /openapi.json
+	handle @api {
+		reverse_proxy api:8000 {
+			header_up X-Session-Token {http.request.header.X-Session-Token}
+		}
+	}
+
+	handle {
+		root * /srv
+		header /sw.js Cache-Control "no-cache"
+		header /index.html Cache-Control "no-cache"
+		# Only declared application views can return the HTML shell.
+		@spa path / /directions /directions/ /offline-map /offline-map/ /offline /offline/ /field-report /field-report/ /field /field/ /tracking /tracking/ /satellites /satellites/ /operations /operations/ /settings /settings/
+		rewrite @spa /index.html
+		file_server
+	}
+}

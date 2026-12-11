@@ -1,0 +1,37 @@
+id,status,evidence_or_limitation,full_application_verified
+BUG-0001,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,/healthz forwarded in Vite/default Caddy; real gateway deployment not run.,False
+BUG-0002,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Rejects 200 HTML, invalid JSON, bad schema, degraded DB, and handles tested HTTP errors and timeout.",False
+BUG-0003,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Same-origin microphone enabled, camera remains disabled. Real browser permission/audio test blocked.",False
+BUG-0004,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,Remaining checkpoint calculation uses partial edge and remaining travel durations; actual AppContext/provider integration untested.,False
+BUG-0005,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Online 15-minute refresh / offline one-minute revalidation, latest callback ref and cleanup. No wall-clock browser verification.",False
+BUG-0006,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Rejects expired checkpoint and wrong UTC forecast bucket, preserves zero rainfall. Provider fetch time, not meteorological model issuance, is the existing timestamp contract.",False
+BUG-0007,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,Aborted request returns null instead of cached response in both pre-aborted and in-flight cases.,False
+BUG-0008,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,Unavailable server resource now 503; valid versioned/checksummed empty metadata replaces cache; older or corrupt update retains prior; UI empty update connected. Backend endpoint integration not run.,False
+BUG-0009,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,32-case truth table consistent between both classifiers; online network with inaccessible backend remains degraded.,False
+BUG-0010,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,Removed independent competing reconnect probe; status polling uses abort and generation invalidation. Browser timing/race tests not run.,False
+BUG-0011,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Fractional split of physical geometry tested at 1,001 points; AppContext/MapLibre rendering integration not run.",False
+BUG-0012,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,Precomputed full-route projection excludes passed same-edge locations and ambiguous reversed loops; geographic overlay is not road-access proof.,False
+BUG-0013,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Traffic controls use all five scope filters, including conservative ahead projection. Actual dataset unavailable.",False
+BUG-0014,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Preview/live photo component checks hash/MIME and direction, bounded byte read and diagram fallback; no verified real photographs or browser image rendering proof.",False
+BUG-0015,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,Idempotent layer selection and actual MapLibre rendered-feature/category/cluster observation. Browser unavailable.,False
+BUG-0016,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Controlled full-geometry browser replay with per-fix position/metric checks, maneuver coverage and arrival assertions; not run on actual regional graph.",False
+BUG-0017,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Cold offline test requires unique fresh reply ID and onnx_local_slm runtime; actual model artifacts unavailable, browser not run.",False
+BUG-0018,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,"Fail-closed browser-scope gate supports all-PASS fixture, fails missing/false checks; public and hardware qualification remain separate.",False
+BUG-0019,BLOCKED,20 original external artifact files absent; all available archives searched; graph/tiles not available. No fake replacement.,False
+BUG-0020,PRIOR REMEDIATION — FINAL INTEGRATION PENDING,No default/remote voice offline; both assistant/turn speech paths protected. Real audio output and delayed voice runtime tests remain unexecuted.,False
+BUG-0021,ISOLATED PASS,"Strict runtime schema, valid partial observations and malformed/unavailable response rejection; controlled frontend/backend tests.",False
+BUG-0022,ISOLATED PASS,Unavailable cache retains unavailable status; UI/assistant integration untested.,False
+BUG-0023,ISOLATED PASS,Versioned cache schema and coordinate validation; persisted bytes are not cryptographically reverified on synchronous reads.,False
+BUG-0024,ISOLATED PASS,Natural speech end callback idempotent; browser permission/real microphone not tested.,False
+BUG-0025,ISOLATED PASS,"Controlled exact/near/wrong/reversed/missing provider coordinates; selected conservative 25 km maximum grid displacement is an engineering threshold, not verified provider coverage.",False
+BUG-0026,ISOLATED PASS,Known severe conditions survive missing rainfall; controlled upstream tests.,False
+BUG-0027,CONTROLLED CALLBACK PASS,"Failed leg preserves destination, waypoints and route; real graph/UI pending.",False
+BUG-0028,CONTROLLED CALLBACK PASS,"Selected variant used for facility navigation; automatic reroute selects current variant, active guidance geometry pinned; full reroute not run.",False
+BUG-0029,CONTROLLED CALLBACK PASS,Facility requests use shared weight/height-aware multi-leg builder; real graph restriction tests pending; other vehicle dimensions not implemented.,False
+BUG-0030,CONTROLLED CALLBACK PASS,Failed direct route preserves existing state; no complete React test.,False
+BUG-0031,CONTROLLED CALLBACK PASS,Out-of-order requests tested; cancellation generation and manual-vs-reroute guard added; remaining concurrency matrix pending.,False
+BUG-0032,ISOLATED PASS,Point-to-polyline geographic distance; real map integration pending.,False
+BUG-0033,ISOLATED PASS,Missing/corrupt/ready empty distinct; UI pending.,False
+BUG-0034,PARTIAL,"Cancellation prevents late voice callback in controlled recognition; assistant close/unmount/account cleanup implemented, real permission-revocation lifecycle untested.",False
+BUG-0035,PARTIAL,"Same-context reconnect checks real health JSON and weather refresh/rendered timestamp, planned route preservation; actual execution blocked, authorized queue/telemetry recovery NOT implemented/tested.",False
+BUG-0036,PARTIAL,"Independent edge-time ETA bounds, arrival clock and periodic camera assertions added; off-route scenario not implemented or executed; gate explicitly fails without proof.",False

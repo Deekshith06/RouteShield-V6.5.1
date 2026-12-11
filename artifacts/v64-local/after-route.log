@@ -1,0 +1,6 @@
+PASS 0027 failed second leg preserves original destination, route, waypoint state
+PASS 0028 and 0029 facility route uses selected fastest edges and configured vehicle constraints
+PASS 0030 direct facility failure preserves existing itinerary
+PASS 0031 late older request cannot replace newer successful route
+PASS 0027 successful waypoint preserves final label and commits both legs
+RESULT 5 passed, 0 failed (extracted actual callback bodies; controlled dependencies)

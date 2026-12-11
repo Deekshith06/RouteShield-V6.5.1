@@ -1,0 +1,26 @@
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+Missing external artifacts: [
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/generation_config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/merges.txt",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/onnx/model_q4.onnx",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/special_tokens_map.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer_config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/vocab.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/added_tokens.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/chat_template.jinja",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/genai_config.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/merges.txt",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx.data",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/special_tokens_map.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer_config.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/vocab.json",
+  "data/v5/ner_junctions_v6.json",
+  "data/v5/ner_imagery_manifest.json"
+]
+Road graph/PostGIS generation and runtime/browser gates require independent verification; this script does not qualify them.
+Full resource preflight exit: 1

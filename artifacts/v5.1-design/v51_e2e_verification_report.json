@@ -1,0 +1,44 @@
+{
+  "startedAt": "2026-11-27T20:26:25.411Z",
+  "crossBrowser": {
+    "chromium": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "firefox": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "webkit": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    }
+  },
+  "provisioningAndOnline": {
+    "mapsAndPlacesVerified": true
+  },
+  "coldRestartZeroConnectivity": {
+    "restoredAfterColdReload": true,
+    "evChargingOntologyWorked": true,
+    "shillongHotelResolved": true,
+    "multiIntentExecuted": true,
+    "fakeHospitalAbstained": true,
+    "erss112Verified": true,
+    "waitingForLocationNoFix": true,
+    "activeGuidanceWithControlledFix": true
+  },
+  "accessibility": {
+    "darkCriticalSerious": []
+  },
+  "pageErrors": [],
+  "videoMp4": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/v5.1-design/routeshield_v51_walkthrough.mp4"
+}

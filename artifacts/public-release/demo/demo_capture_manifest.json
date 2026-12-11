@@ -1,0 +1,76 @@
+{
+  "captured": {
+    "executive": {
+      "ok": true,
+      "width": 822,
+      "height": 938,
+      "uniqueColors": 57,
+      "nonDarkSamples": 10000
+    }
+  },
+  "apiStatus": {
+    "revision": 145,
+    "geography_generation": 6,
+    "edges": 71129,
+    "closed_edges": 0,
+    "elevated_edges": 0,
+    "scored_edges": 71129,
+    "risk_alert": 0.7,
+    "weather_at": "2026-11-27T09:00:00Z",
+    "weather_fresh": true,
+    "model_loaded": true,
+    "scenario_available": true,
+    "hubs": {
+      "Guwahati": [
+        91.7458,
+        26.1445
+      ],
+      "Shillong": [
+        91.8933,
+        25.5788
+      ],
+      "Silchar": [
+        92.7789,
+        24.8333
+      ],
+      "Dimapur": [
+        93.7266,
+        25.9091
+      ],
+      "Kohima": [
+        94.1086,
+        25.6751
+      ],
+      "Imphal": [
+        93.9368,
+        24.817
+      ],
+      "Aizawl": [
+        92.7176,
+        23.7271
+      ],
+      "Agartala": [
+        91.2868,
+        23.8315
+      ],
+      "Gangtok": [
+        88.6138,
+        27.3314
+      ],
+      "Itanagar": [
+        93.6053,
+        27.0844
+      ],
+      "Dibrugarh": [
+        94.912,
+        27.4728
+      ]
+    }
+  },
+  "backendHealth": {
+    "status": "ok",
+    "db": true,
+    "model_loaded": true
+  },
+  "videoWebm": "artifacts/public-release/demo/routeshield_walkthrough.webm"
+}

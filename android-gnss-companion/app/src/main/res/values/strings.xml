@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RouteShield NER GNSS Companion</string>
+    <string name="gnss_disclaimer">Native Android hardware GNSS diagnostic collector (GPS, GLONASS, Galileo, BeiDou, NavIC/IRNSS). Requires an enrolled operator session and device_id before backend telemetry upload.</string>
+    <string name="hint_endpoint">Telemetry Endpoint URL</string>
+    <string name="hint_device_id">Enrolled Device ID</string>
+    <string name="hint_session_token">Operator X-Session-Token</string>
+    <string name="default_endpoint">https://localhost/api/v1/telemetry</string>
+    <string name="default_device_id">ANDROID-NER-01</string>
+    <string name="start_gnss">Start Native GNSS Telemetry</string>
+    <string name="submit_telemetry">Submit Telemetry Packet</string>
+    <string name="export_diagnostics">Export Diagnostic JSON</string>
+    <string name="status_idle">Idle: press Start to bind Android LocationManager GNSS callbacks.</string>
+    <string name="status_listening">Listening for hardware GNSS fixes (source=android_native_gnss)…</string>
+    <string name="status_permission_denied">Fine location permission required for hardware GNSS status.</string>
+    <string name="status_live_fmt">LIVE [%1$s] %2$s</string>
+    <string name="status_submitting_fmt">SUBMITTING seq=%1$d -> %2$s</string>
+    <string name="status_upload_ok_fmt">UPLOAD_OK seq=%1$d</string>
+    <string name="status_session_expired_fmt">SESSION_EXPIRED code=%1$d: %2$s</string>
+    <string name="status_network_failure_fmt">NETWORK_FAILURE queued=%1$d: %2$s</string>
+    <string name="status_rejected_fmt">REJECTED code=%1$d: %2$s</string>
+    <string name="status_export_ok_fmt">EXPORT_OK %1$s (%2$d bytes, %3$s)</string>
+    <string name="hint_assistant_query">Ask offline AI (e.g. Find hospital near Guwahati)</string>
+    <string name="default_assistant_query">Find reachable hospital near Guwahati</string>
+    <string name="ask_offline_ai">Ask Offline AI (ONNX + SQLite)</string>
+    <string name="voice_offline_ai">Offline Voice Query (Vosk)</string>
+    <string name="assistant_idle">Offline assistant initializing…</string>
+</resources>

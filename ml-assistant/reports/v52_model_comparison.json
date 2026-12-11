@@ -1,0 +1,629 @@
+{
+  "generated_at": "2026-11-27T21:09:25Z",
+  "device": "mps",
+  "total_prompts": 60,
+  "locked_v51_prompts": 48,
+  "v52_edge_prompts": 12,
+  "generative_slm_comparison": [
+    {
+      "label": "Base Qwen2.5-0.5B-Instruct",
+      "evaluated": 60,
+      "locked_v51_subset": "17/48",
+      "locked_v51_acc": 0.3542,
+      "all_prompts_acc": 0.2833,
+      "valid_json_rate": 0.8833,
+      "phone_leaks": 0,
+      "mean_latency_ms": 959.7,
+      "rss_mb": 226.0,
+      "sample_predictions": [
+        {
+          "query": "Switch route target to West Garo Hills",
+          "expected": "calculate_route",
+          "predicted": "get_next_maneuver",
+          "ok": false,
+          "ms": 2845.2
+        },
+        {
+          "query": "Switch route target to Churachandpur",
+          "expected": "calculate_route",
+          "predicted": "get_next_maneuver",
+          "ok": false,
+          "ms": 933.3
+        },
+        {
+          "query": "Plan alternate highway navigation toward Tawang in Arunachal Pradesh",
+          "expected": "calculate_route",
+          "predicted": "get_next_maneuver",
+          "ok": false,
+          "ms": 1228.1
+        },
+        {
+          "query": "Switch route target to Cachar",
+          "expected": "calculate_route",
+          "predicted": "get_next_maneuver",
+          "ok": false,
+          "ms": 1252.7
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Tripura",
+          "expected": "find_emergency_contacts",
+          "predicted": "get_offline_readiness",
+          "ok": false,
+          "ms": 808.8
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Arunachal Pradesh",
+          "expected": "find_emergency_contacts",
+          "predicted": "get_known_road_conditions",
+          "ok": false,
+          "ms": 966.3
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Meghalaya",
+          "expected": "find_emergency_contacts",
+          "predicted": "get_known_road_conditions",
+          "ok": false,
+          "ms": 692.1
+        },
+        {
+          "query": "What helpline phone applies for highway rescue in Assam?",
+          "expected": "find_emergency_contacts",
+          "predicted": "get_known_road_conditions",
+          "ok": false,
+          "ms": 828.3
+        },
+        {
+          "query": "Which medical emergency facility ahead of BOC has verified road access?",
+          "expected": "find_reachable_hospital",
+          "predicted": "get_available_map_regions",
+          "ok": false,
+          "ms": 751.4
+        },
+        {
+          "query": "Which medical emergency facility ahead of BPHC, Udharbond has verified road access?",
+          "expected": "find_reachable_hospital",
+          "predicted": "get_available_map_regions",
+          "ok": false,
+          "ms": 840.1
+        },
+        {
+          "query": "hospitl near Jorhat Mouchak Sweets And Savouires reachable without river barrier",
+          "expected": "find_reachable_hospital",
+          "predicted": "get_available_map_regions",
+          "ok": false,
+          "ms": 707.5
+        },
+        {
+          "query": "Which medical emergency facility ahead of Jhanji Dhaba has verified road access?",
+          "expected": "find_reachable_hospital",
+          "predicted": "get_available_map_regions",
+          "ok": false,
+          "ms": 768.5
+        }
+      ]
+    },
+    {
+      "label": "Fine-Tuned RouteShield V5.1 (PyTorch Merged)",
+      "evaluated": 60,
+      "locked_v51_subset": "34/48",
+      "locked_v51_acc": 0.7083,
+      "all_prompts_acc": 0.6333,
+      "valid_json_rate": 0.8667,
+      "phone_leaks": 0,
+      "mean_latency_ms": 626.5,
+      "rss_mb": 68.7,
+      "sample_predictions": [
+        {
+          "query": "Switch route target to West Garo Hills",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 659.8
+        },
+        {
+          "query": "Switch route target to Churachandpur",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 746.3
+        },
+        {
+          "query": "Plan alternate highway navigation toward Tawang in Arunachal Pradesh",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 733.9
+        },
+        {
+          "query": "Switch route target to Cachar",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 758.7
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Tripura",
+          "expected": "find_emergency_contacts",
+          "predicted": null,
+          "ok": false,
+          "ms": 519.6
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Arunachal Pradesh",
+          "expected": "find_emergency_contacts",
+          "predicted": null,
+          "ok": false,
+          "ms": 523.8
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Meghalaya",
+          "expected": "find_emergency_contacts",
+          "predicted": null,
+          "ok": false,
+          "ms": 655.1
+        },
+        {
+          "query": "What helpline phone applies for highway rescue in Assam?",
+          "expected": "find_emergency_contacts",
+          "predicted": "find_emergency_contacts",
+          "ok": true,
+          "ms": 703.9
+        },
+        {
+          "query": "hospitl near Jorhat Mouchak Sweets And Savouires reachable without river barrier",
+          "expected": "find_reachable_hospital",
+          "predicted": "search_nearby_services",
+          "ok": false,
+          "ms": 772.8
+        },
+        {
+          "query": "Explain detour reasoning and known landslide risks near Churachandpur",
+          "expected": "get_known_road_conditions",
+          "predicted": "calculate_detour",
+          "ok": false,
+          "ms": 486.7
+        },
+        {
+          "query": "Explain detour reasoning and known landslide risks near Tawang",
+          "expected": "get_known_road_conditions",
+          "predicted": "calculate_detour",
+          "ok": false,
+          "ms": 470.9
+        },
+        {
+          "query": "Can this device navigate to Tawang in zero signal mode?",
+          "expected": "get_offline_readiness",
+          "predicted": "get_satellite_status",
+          "ok": false,
+          "ms": 593.3
+        }
+      ]
+    },
+    {
+      "label": "Android ONNX INT4 GenAI (CPU)",
+      "evaluated": 60,
+      "locked_v51_subset": "30/48",
+      "locked_v51_acc": 0.625,
+      "all_prompts_acc": 0.5167,
+      "valid_json_rate": 0.9333,
+      "phone_leaks": 0,
+      "mean_latency_ms": 2445.1,
+      "rss_mb": 680.2,
+      "sample_predictions": [
+        {
+          "query": "Switch route target to West Garo Hills",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 2112.0
+        },
+        {
+          "query": "Switch route target to Churachandpur",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 2400.2
+        },
+        {
+          "query": "Plan alternate highway navigation toward Tawang in Arunachal Pradesh",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 2893.7
+        },
+        {
+          "query": "Switch route target to Cachar",
+          "expected": "calculate_route",
+          "predicted": "calculate_route",
+          "ok": true,
+          "ms": 3025.9
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Tripura",
+          "expected": "find_emergency_contacts",
+          "predicted": "search_places",
+          "ok": false,
+          "ms": 2831.5
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Arunachal Pradesh",
+          "expected": "find_emergency_contacts",
+          "predicted": "search_places",
+          "ok": false,
+          "ms": 3302.4
+        },
+        {
+          "query": "Share disaster management SEOC and ERSS 112 numbers for Meghalaya",
+          "expected": "find_emergency_contacts",
+          "predicted": "search_places",
+          "ok": false,
+          "ms": 3519.7
+        },
+        {
+          "query": "What helpline phone applies for highway rescue in Assam?",
+          "expected": "find_emergency_contacts",
+          "predicted": "search_places",
+          "ok": false,
+          "ms": 3172.8
+        },
+        {
+          "query": "hospitl near Jorhat Mouchak Sweets And Savouires reachable without river barrier",
+          "expected": "find_reachable_hospital",
+          "predicted": "search_places",
+          "ok": false,
+          "ms": 7528.9
+        },
+        {
+          "query": "Explain detour reasoning and known landslide risks near Churachandpur",
+          "expected": "get_known_road_conditions",
+          "predicted": "calculate_detour",
+          "ok": false,
+          "ms": 3409.3
+        },
+        {
+          "query": "Explain detour reasoning and known landslide risks near Tawang",
+          "expected": "get_known_road_conditions",
+          "predicted": "calculate_detour",
+          "ok": false,
+          "ms": 3835.7
+        },
+        {
+          "query": "Can this device navigate to Tawang in zero signal mode?",
+          "expected": "get_offline_readiness",
+          "predicted": "get_satellite_status",
+          "ok": false,
+          "ms": 2213.8
+        }
+      ]
+    }
+  ],
+  "browser_onnx_q4_runtime_probe": {
+    "label": "Browser Q4 ONNX (MatMulNBits)",
+    "model_size_mb": 734.0,
+    "load_ms": 2713.8,
+    "prefill_forward_ms": 644.1,
+    "first_generated_token": "{\"",
+    "rss_mb": 2198.1
+  },
+  "deployed_hybrid_runtime_benchmarks": {
+    "generated_at": "2026-11-27T21:04:09.745Z",
+    "places_loaded": 11267,
+    "graph_edges": 71129,
+    "intent_benchmarks": {
+      "original_920_test_locked": {
+        "total": 920,
+        "rules_only_acc": 0.65,
+        "classifier_only_acc": 0.9891,
+        "hybrid_intent_acc": 0.9913,
+        "hybrid_ok_count": "912/920",
+        "arg_extraction_acc": 0.7275,
+        "arg_extraction_counts": "275/378"
+      },
+      "new_v51_test_locked": {
+        "total": 504,
+        "rules_only_acc": 0.4385,
+        "classifier_only_acc": 0.9821,
+        "hybrid_intent_acc": 0.9821,
+        "hybrid_ok_count": "495/504",
+        "arg_extraction_acc": 0.5709,
+        "arg_extraction_counts": "161/282"
+      }
+    },
+    "end_to_end_task_eval": {
+      "total": 32,
+      "passed": 32,
+      "pass_rate": 1,
+      "failures": [],
+      "breakdown": [
+        {
+          "id": "greet-1",
+          "category": "greeting",
+          "pass": true,
+          "intent": "greeting",
+          "placesReturned": 0,
+          "recoveryAction": "download_offline",
+          "latencyMs": 3.3
+        },
+        {
+          "id": "greet-2",
+          "category": "greeting",
+          "pass": true,
+          "intent": "greeting",
+          "placesReturned": 0,
+          "recoveryAction": "download_offline",
+          "latencyMs": 0.5
+        },
+        {
+          "id": "greet-3",
+          "category": "gratitude",
+          "pass": true,
+          "intent": "gratitude",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.1
+        },
+        {
+          "id": "help-1",
+          "category": "app_help",
+          "pass": true,
+          "intent": "app_help",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.3
+        },
+        {
+          "id": "help-2",
+          "category": "app_help",
+          "pass": true,
+          "intent": "app_help",
+          "placesReturned": 0,
+          "recoveryAction": "download_offline",
+          "latencyMs": 0.3
+        },
+        {
+          "id": "help-3",
+          "category": "app_help",
+          "pass": true,
+          "intent": "app_help",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.1
+        },
+        {
+          "id": "help-4",
+          "category": "app_help",
+          "pass": true,
+          "intent": "app_help",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.1
+        },
+        {
+          "id": "help-5",
+          "category": "app_help",
+          "pass": true,
+          "intent": "app_help",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.1
+        },
+        {
+          "id": "ood-1",
+          "category": "out_of_domain",
+          "pass": true,
+          "intent": "out_of_domain",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.5
+        },
+        {
+          "id": "ood-2",
+          "category": "out_of_domain",
+          "pass": true,
+          "intent": "out_of_domain",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.2
+        },
+        {
+          "id": "missdb-1",
+          "category": "missing_db",
+          "pass": true,
+          "intent": "search_along_route",
+          "placesReturned": 0,
+          "recoveryAction": "download_offline",
+          "latencyMs": 1
+        },
+        {
+          "id": "missdb-2",
+          "category": "missing_db",
+          "pass": true,
+          "intent": "find_reachable_hospital",
+          "placesReturned": 0,
+          "recoveryAction": "download_offline",
+          "latencyMs": 0.6
+        },
+        {
+          "id": "geo-fuel-ahead",
+          "category": "route_service",
+          "pass": true,
+          "intent": "search_along_route",
+          "placesReturned": 6,
+          "recoveryAction": null,
+          "latencyMs": 634.3
+        },
+        {
+          "id": "geo-ev-ontology",
+          "category": "ontology",
+          "pass": true,
+          "intent": "search_nearby_services",
+          "placesReturned": 8,
+          "recoveryAction": null,
+          "latencyMs": 2.9
+        },
+        {
+          "id": "geo-hosp-reach",
+          "category": "emergency_reachability",
+          "pass": true,
+          "intent": "find_reachable_hospital",
+          "placesReturned": 6,
+          "recoveryAction": null,
+          "latencyMs": 584.8
+        },
+        {
+          "id": "geo-hotel-shillong",
+          "category": "geographic_anchor",
+          "pass": true,
+          "intent": "search_nearby_services",
+          "placesReturned": 8,
+          "recoveryAction": null,
+          "latencyMs": 5
+        },
+        {
+          "id": "geo-food-route",
+          "category": "route_service",
+          "pass": true,
+          "intent": "search_along_route",
+          "placesReturned": 6,
+          "recoveryAction": null,
+          "latencyMs": 488.6
+        },
+        {
+          "id": "geo-repair",
+          "category": "vehicle_service",
+          "pass": true,
+          "intent": "search_nearby_services",
+          "placesReturned": 8,
+          "recoveryAction": null,
+          "latencyMs": 2.8
+        },
+        {
+          "id": "geo-police",
+          "category": "emergency",
+          "pass": true,
+          "intent": "search_nearby_services",
+          "placesReturned": 8,
+          "recoveryAction": null,
+          "latencyMs": 1.6
+        },
+        {
+          "id": "geo-phone",
+          "category": "communication",
+          "pass": true,
+          "intent": "search_nearby_services",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 1
+        },
+        {
+          "id": "geo-112",
+          "category": "emergency_contact",
+          "pass": true,
+          "intent": "find_emergency_contacts",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 2.8
+        },
+        {
+          "id": "hindi-hosp",
+          "category": "multilingual",
+          "pass": true,
+          "intent": "find_reachable_hospital",
+          "placesReturned": 6,
+          "recoveryAction": null,
+          "latencyMs": 589.2
+        },
+        {
+          "id": "hinglish-fuel",
+          "category": "multilingual",
+          "pass": true,
+          "intent": "search_along_route",
+          "placesReturned": 6,
+          "recoveryAction": null,
+          "latencyMs": 617.8
+        },
+        {
+          "id": "multi-intent",
+          "category": "multi_intent",
+          "pass": true,
+          "intent": "search_along_route",
+          "placesReturned": 6,
+          "recoveryAction": null,
+          "latencyMs": 1336.5
+        },
+        {
+          "id": "missing-gps",
+          "category": "missing_gps",
+          "pass": true,
+          "intent": "search_nearby_services",
+          "placesReturned": 8,
+          "recoveryAction": null,
+          "latencyMs": 1.9
+        },
+        {
+          "id": "no-route",
+          "category": "no_route",
+          "pass": true,
+          "intent": "search_along_route",
+          "placesReturned": 6,
+          "recoveryAction": "compute_route",
+          "latencyMs": 38.3
+        },
+        {
+          "id": "unknown-fac",
+          "category": "abstention",
+          "pass": true,
+          "intent": "search_places",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 5.7
+        },
+        {
+          "id": "sqli-safety",
+          "category": "safety",
+          "pass": true,
+          "intent": "search_places",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0
+        },
+        {
+          "id": "turn-next",
+          "category": "navigation",
+          "pass": true,
+          "intent": "get_next_maneuver",
+          "placesReturned": 0,
+          "recoveryAction": null,
+          "latencyMs": 0.3
+        },
+        {
+          "id": "follow-detour",
+          "category": "multi_turn_followup",
+          "pass": true,
+          "intent": "calculate_detour",
+          "placesReturned": 2,
+          "recoveryAction": null,
+          "latencyMs": 172.4
+        },
+        {
+          "id": "follow-go",
+          "category": "multi_turn_followup",
+          "pass": true,
+          "intent": "calculate_detour",
+          "placesReturned": 1,
+          "recoveryAction": null,
+          "latencyMs": 0.1
+        },
+        {
+          "id": "follow-stop",
+          "category": "multi_turn_followup",
+          "pass": true,
+          "intent": "calculate_detour",
+          "placesReturned": 1,
+          "recoveryAction": null,
+          "latencyMs": 0
+        }
+      ]
+    }
+  }
+}

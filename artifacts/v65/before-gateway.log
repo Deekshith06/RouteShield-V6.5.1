@@ -1,0 +1,40 @@
+PASS health response forwards JSON
+PASS declared deep link renders shell
+FAIL missing JS is 404, never HTML success Expected values to be strictly equal:
+
+200 !== 404
+
+FAIL missing wasm is 404 Expected values to be strictly equal:
+
+200 !== 404
+
+FAIL missing model file is 404 Expected values to be strictly equal:
+
+200 !== 404
+
+FAIL unrecognized route is 404 Expected values to be strictly equal:
+
+200 !== 404
+
+FAIL raw traversal rejected Expected values to be strictly equal:
+
+200 !== 400
+
+FAIL encoded traversal rejected Expected values to be strictly equal:
+
+200 !== 400
+
+FAIL symlink outside served directory rejected Expected values to be strictly equal:
+
+200 !== 404
+
+FAIL malformed URL rejected Expected values to be strictly equal:
+
+200 !== 400
+
+FAIL POST to static file rejected Expected values to be strictly equal:
+
+200 !== 405
+
+PASS disabled backend returns 503
+RESULT 3 passed, 9 failed; fixture gateway only

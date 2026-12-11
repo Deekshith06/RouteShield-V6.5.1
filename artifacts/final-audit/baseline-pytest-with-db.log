@@ -1,0 +1,48 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend
+configfile: pytest.ini
+plugins: hypothesis-6.170.17, anyio-4.16.0
+collecting ... collected 31 items
+
+backend/tests/test_audit_fixes.py::test_open_meteo_anchor_is_latest_completed_hour PASSED [  3%]
+backend/tests/test_audit_fixes.py::test_snapshot_rejects_edge_shorter_than_endpoint_geodesic PASSED [  6%]
+backend/tests/test_audit_fixes.py::test_valid_geodesic_routes_and_closed_edges_remain_excluded PASSED [  9%]
+backend/tests/test_audit_fixes.py::test_snapshot_uses_earliest_expiry PASSED [ 12%]
+backend/tests/test_audit_fixes.py::test_geojson_geometry_discriminates_point_and_line PASSED [ 16%]
+backend/tests/test_audit_fixes.py::test_distinct_parallel_roads_leave_incident_unmatched SKIPPED [ 19%]
+backend/tests/test_audit_fixes.py::test_uuid_replay_is_idempotent_and_changed_content_is_409 SKIPPED [ 22%]
+backend/tests/test_audit_fixes.py::test_resolved_incident_review_is_a_no_op SKIPPED [ 25%]
+backend/tests/test_audit_fixes.py::test_snapshot_rejects_measured_geometry PASSED [ 29%]
+backend/tests/test_audit_fixes.py::test_simulator_relinks_when_edge_id_is_reused_in_reverse PASSED [ 32%]
+backend/tests/test_db_schema_and_security.py::test_pillow_13_photo_validation_accepts_valid_and_rejects_corrupt_or_oversized PASSED [ 35%]
+backend/tests/test_db_schema_and_security.py::test_frontend_api_and_form_contracts_match_fastapi_openapi PASSED [ 38%]
+backend/tests/test_db_schema_and_security.py::test_concurrent_incident_submissions_idempotency_and_photo_roundtrip SKIPPED [ 41%]
+backend/tests/test_phase1_geodata.py::test_all_eight_ner_states_and_map_packs_configured PASSED [ 45%]
+backend/tests/test_phase1_geodata.py::test_resumable_download_handles_partial_resume_retries_and_checksum_failure PASSED [ 48%]
+backend/tests/test_phase1_geodata.py::test_dem_validation_rejects_wrong_crs_and_preserves_nodata_without_zeroing PASSED [ 51%]
+backend/tests/test_phase1_geodata.py::test_coolr_csv_parser_filters_invalid_reversed_and_duplicate_rows PASSED [ 54%]
+backend/tests/test_phase1_geodata.py::test_migration_002_phase1_tables_and_columns_apply_cleanly SKIPPED [ 58%]
+backend/tests/test_phase2_ml.py::test_real_hazard_bundle_loads_and_scores_cleanly PASSED [ 61%]
+backend/tests/test_phase2_ml.py::test_extreme_and_ood_inputs_stay_bounded PASSED [ 64%]
+backend/tests/test_phase2_ml.py::test_corrupt_bundle_fails_cleanly PASSED [ 67%]
+backend/tests/test_phase2_ml.py::test_evaluation_report_meets_scientific_rigor_and_beats_baseline PASSED [ 70%]
+backend/tests/test_phase2_ml.py::test_parse_weather_extended_rejects_bad_payload_and_preserves_legacy_3tuple PASSED [ 74%]
+backend/tests/test_phase3_routing.py::test_differential_astar_matches_independent_dijkstra_across_all_modes PASSED [ 77%]
+backend/tests/test_phase3_routing.py::test_turn_restrictions_and_vehicle_restrictions_enforced PASSED [ 80%]
+backend/tests/test_phase3_routing.py::test_adversarial_routing_invariants_and_failure_boundaries PASSED [ 83%]
+backend/tests/test_phase3_routing.py::test_hypothesis_random_dag_differential_astar_vs_dijkstra PASSED [ 87%]
+backend/tests/test_phase3_routing.py::test_concurrent_scenario_evaluation_and_snapshot_isolation PASSED [ 90%]
+backend/tests/test_phase9_12_api_security.py::test_scrypt_hashing_tokens_and_rate_limiter PASSED [ 93%]
+backend/tests/test_phase9_12_api_security.py::test_sbom_generation_covers_python_and_npm PASSED [ 96%]
+backend/tests/test_phase9_12_api_security.py::test_fastapi_rbac_security_offline_graph_and_reconcile SKIPPED [100%]
+
+=============================== warnings summary ===============================
+backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=================== 25 passed, 6 skipped, 1 warning in 4.01s ===================

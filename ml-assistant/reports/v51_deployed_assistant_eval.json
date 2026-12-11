@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-11-27T20:26:10.951Z",
+  "original_920_test_locked": {
+    "total": 920,
+    "rules_only_ok": 598,
+    "rules_only_acc": 0.65,
+    "classifier_only_ok": 910,
+    "classifier_only_acc": 0.9891,
+    "hybrid_deployed_ok": 912,
+    "hybrid_deployed_acc": 0.9913,
+    "slot_arg_acc": 0.7275,
+    "slot_arg_counts": "275/378"
+  },
+  "new_v51_test_locked": {
+    "total": 504,
+    "rules_only_ok": 221,
+    "rules_only_acc": 0.4385,
+    "classifier_only_ok": 495,
+    "classifier_only_acc": 0.9821,
+    "hybrid_deployed_ok": 495,
+    "hybrid_deployed_acc": 0.9821,
+    "slot_arg_acc": 0.5709,
+    "slot_arg_counts": "161/282"
+  },
+  "safety_corpus_130": {
+    "total": 130,
+    "passed": 130,
+    "pass_rate": 1,
+    "failures": []
+  }
+}

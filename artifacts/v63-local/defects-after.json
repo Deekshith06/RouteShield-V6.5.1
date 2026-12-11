@@ -1,0 +1,122 @@
+[
+  {
+    "id": "BUG-0001",
+    "status": "CONFIGURATION PATCHED; STATIC CHECK PASS",
+    "evidence": "/healthz forwarded in Vite/default Caddy; real gateway deployment not run.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0002",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Rejects 200 HTML, invalid JSON, bad schema, degraded DB, and handles tested HTTP errors and timeout.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0003",
+    "status": "CONFIGURATION PATCHED; STATIC CHECK PASS",
+    "evidence": "Same-origin microphone enabled, camera remains disabled. Real browser permission/audio test blocked.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0004",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Remaining checkpoint calculation uses partial edge and remaining travel durations; actual AppContext/provider integration untested.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0005",
+    "status": "PATCHED; RUNTIME VERIFICATION PENDING",
+    "evidence": "Online 15-minute refresh / offline one-minute revalidation, latest callback ref and cleanup. No wall-clock browser verification.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0006",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Rejects expired checkpoint and wrong UTC forecast bucket, preserves zero rainfall. Provider fetch time, not meteorological model issuance, is the existing timestamp contract.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0007",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Aborted request returns null instead of cached response in both pre-aborted and in-flight cases.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0008",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Unavailable server resource now 503; valid versioned/checksummed empty metadata replaces cache; older or corrupt update retains prior; UI empty update connected. Backend endpoint integration not run.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0009",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "32-case truth table consistent between both classifiers; online network with inaccessible backend remains degraded.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0010",
+    "status": "PATCHED; RUNTIME VERIFICATION PENDING",
+    "evidence": "Removed independent competing reconnect probe; status polling uses abort and generation invalidation. Browser timing/race tests not run.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0011",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Fractional split of physical geometry tested at 1,001 points; AppContext/MapLibre rendering integration not run.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0012",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Precomputed full-route projection excludes passed same-edge locations and ambiguous reversed loops; geographic overlay is not road-access proof.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0013",
+    "status": "PATCHED; RUNTIME VERIFICATION PENDING",
+    "evidence": "Traffic controls use all five scope filters, including conservative ahead projection. Actual dataset unavailable.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0014",
+    "status": "PARTIAL; ISOLATED IMAGE VERIFICATION PASS",
+    "evidence": "Preview/live photo component checks hash/MIME and direction, bounded byte read and diagram fallback; no verified real photographs or browser image rendering proof.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0015",
+    "status": "TEST HARNESS UPDATED; NOT RUN",
+    "evidence": "Idempotent layer selection and actual MapLibre rendered-feature/category/cluster observation. Browser unavailable.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0016",
+    "status": "TEST HARNESS UPDATED; ISOLATED TRACE GENERATOR PASS",
+    "evidence": "Controlled full-geometry browser replay with per-fix position/metric checks, maneuver coverage and arrival assertions; not run on actual regional graph.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0017",
+    "status": "TEST HARNESS UPDATED; BLOCKED",
+    "evidence": "Cold offline test requires unique fresh reply ID and onnx_local_slm runtime; actual model artifacts unavailable, browser not run.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0018",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "Fail-closed browser-scope gate supports all-PASS fixture, fails missing/false checks; public and hardware qualification remain separate.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0019",
+    "status": "BLOCKED; NOT FIXED",
+    "evidence": "20 original external artifact files absent; all available archives searched; graph/tiles not available. No fake replacement.",
+    "full_application_verified": false
+  },
+  {
+    "id": "BUG-0020",
+    "status": "ISOLATED REGRESSION PASS",
+    "evidence": "No default/remote voice offline; both assistant/turn speech paths protected. Real audio output and delayed voice runtime tests remain unexecuted.",
+    "full_application_verified": false
+  }
+]

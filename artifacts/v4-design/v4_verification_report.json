@@ -1,0 +1,154 @@
+{
+  "themes": {
+    "lightMap": {
+      "ok": true,
+      "width": 1440,
+      "height": 858,
+      "viewportCoveragePct": 95.3,
+      "uniqueColors": 90,
+      "sampleStd": 16.32,
+      "overflowPx": 0
+    },
+    "darkAttr": "dark",
+    "darkMap": {
+      "ok": true,
+      "width": 1440,
+      "height": 858,
+      "viewportCoveragePct": 95.3,
+      "uniqueColors": 83,
+      "sampleStd": 18.27,
+      "overflowPx": 0
+    }
+  },
+  "viewports": {
+    "mobile_390_light": {
+      "ok": true,
+      "width": 390,
+      "height": 795,
+      "viewportCoveragePct": 94.2,
+      "uniqueColors": 51,
+      "sampleStd": 12.84,
+      "overflowPx": 0
+    },
+    "mobile_390_dark": {
+      "ok": true,
+      "width": 390,
+      "height": 795,
+      "viewportCoveragePct": 94.2,
+      "uniqueColors": 88,
+      "sampleStd": 21.57,
+      "overflowPx": 0
+    },
+    "mobile_360_light": {
+      "ok": true,
+      "width": 360,
+      "height": 751,
+      "viewportCoveragePct": 93.9,
+      "uniqueColors": 57,
+      "sampleStd": 13.16,
+      "overflowPx": 0
+    },
+    "tablet_768_light": {
+      "ok": true,
+      "width": 768,
+      "height": 982,
+      "viewportCoveragePct": 95.9,
+      "uniqueColors": 71,
+      "sampleStd": 12.94,
+      "overflowPx": 0
+    },
+    "desktop_1920_light": {
+      "ok": true,
+      "width": 1920,
+      "height": 1038,
+      "viewportCoveragePct": 96.1,
+      "uniqueColors": 76,
+      "sampleStd": 14.03,
+      "overflowPx": 0
+    }
+  },
+  "browsers": {
+    "firefox": {
+      "errs": [],
+      "mapStats": {
+        "ok": true,
+        "width": 1440,
+        "height": 858,
+        "viewportCoveragePct": 95.3,
+        "uniqueColors": 85,
+        "sampleStd": 16.41,
+        "overflowPx": 0
+      }
+    },
+    "webkit": {
+      "errs": [],
+      "mapStats": {
+        "ok": true,
+        "width": 1440,
+        "height": 858,
+        "viewportCoveragePct": 95.3,
+        "uniqueColors": 91,
+        "sampleStd": 16.18,
+        "overflowPx": 0
+      }
+    }
+  },
+  "performance": {
+    "initialShellMs": 929,
+    "mapReadyMs": 951,
+    "routeReadyMs": 285,
+    "themeSwitchMs": 91,
+    "offlineWorkerInteractionMs": 6919,
+    "offlineWorkerComputeMs": null,
+    "jsHeapUsedMB": 214.6
+  },
+  "offlineAndRecovery": {
+    "pauseResumeVerified": true,
+    "offlineWorkerVerified": true
+  },
+  "trackingAndSatellites": {
+    "personalTrackingWorked": true,
+    "satelliteImportRendered": true
+  },
+  "fieldReportSync": {
+    "synced": true
+  },
+  "usabilityTasks": {
+    "task2_search": true,
+    "task8_themeSwitch": true,
+    "task3_downloadAll": true,
+    "task4_resume": true,
+    "task5_offlineRoute": true,
+    "task7_tracking": true,
+    "task10_fleet": true,
+    "task6_satellites": true,
+    "task9_incidentReport": true
+  },
+  "accessibility": {
+    "darkCriticalSerious": [],
+    "lightCriticalSerious": []
+  },
+  "screenshots": [
+    "17_desktop_route_comparison.png",
+    "01_desktop_light_map_search.png",
+    "02_desktop_dark_map_routes.png",
+    "03_desktop_turn_by_turn.png",
+    "04_desktop_offline_manager.png",
+    "15_desktop_download_progress.png",
+    "05_desktop_offline_readiness.png",
+    "06_desktop_live_tracking.png",
+    "16_desktop_fleet_tracking.png",
+    "07_desktop_satellites_unavailable.png",
+    "08_desktop_satellites_imported.png",
+    "09_desktop_field_report.png",
+    "10_desktop_operations.png",
+    "14_desktop_settings.png",
+    "11_mobile_light_map.png",
+    "13_mobile_field_report.png",
+    "12_mobile_dark_map.png",
+    "18_mobile_360x800_map.png",
+    "19_tablet_768x1024_map.png",
+    "20_desktop_1920x1080_map.png"
+  ],
+  "videoWebm": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/v4-design/routeshield_v4_walkthrough.webm"
+}

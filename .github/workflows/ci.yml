@@ -1,0 +1,89 @@
+name: RouteShield NER CI
+
+on:
+  push:
+    branches: [main, dev/routeshield-ner, dev/public-release]
+  pull_request:
+    branches: [main, dev/routeshield-ner, dev/public-release]
+
+jobs:
+  backend-verify:
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: ner_admin
+          POSTGRES_PASSWORD: ci_admin_password
+          POSTGRES_DB: ner_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U ner_admin -d ner_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend deps
+        run: |
+          uv pip install --system -r backend/requirements.txt -r backend/requirements-test.txt
+      - name: Static analysis & security scan
+        run: |
+          uvx ruff check backend
+          uvx bandit -r backend/ner -q
+          uvx pip-audit -r backend/requirements.txt
+      - name: Initialize schema, roles & run advisory migrations
+        env:
+          NER_TEST_DATABASE_URL: postgresql://ner_admin:ci_admin_password@127.0.0.1:5432/ner_test
+          POSTGRES_DB: ner_test
+          NER_WEB_DB_PASSWORD: web_pw
+          NER_INGEST_DB_PASSWORD: ingest_pw
+          NER_WEATHER_DB_PASSWORD: weather_pw
+        run: |
+          PGPASSWORD=ci_admin_password psql -h 127.0.0.1 -U ner_admin -d ner_test -v ON_ERROR_STOP=1 -c "CREATE EXTENSION IF NOT EXISTS pgrouting;" || true
+          python scripts/migrate.py --database-url "$NER_TEST_DATABASE_URL" --init-schema
+          python scripts/migrate.py --database-url "$NER_TEST_DATABASE_URL" --check
+          PGPASSWORD=ci_admin_password psql -h 127.0.0.1 -U ner_admin -d ner_test -f backend/database/roles.sql
+      - name: Run pytest against live PostgreSQL/PostGIS
+        env:
+          NER_TEST_DATABASE_URL: postgresql://ner_admin:ci_admin_password@127.0.0.1:5432/ner_test
+          PYTHONPATH: backend
+        run: |
+          pytest backend/tests -v
+
+  frontend-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install, audit, test & build frontend
+        working-directory: frontend
+        run: |
+          npm ci
+          npm audit --omit=dev
+          npm test
+          npm run build
+
+  android-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Android GNSS companion & run JUnit tests
+        working-directory: android-gnss-companion
+        run: |
+          gradle testDebugUnitTest assembleDebug --no-daemon

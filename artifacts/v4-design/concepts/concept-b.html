@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RouteShield NER V4 — Concept B: Operations & GNSS Instrument Workbench</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --nav-bg: #12161C;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --border: #E2E8F0;
+      --primary: #2F5D8A;
+      --location: #00A896;
+      --route: #028090;
+      --warn: #B45309;
+      --danger: #B91C1C;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow-x: clip;
+      background: var(--bg); color: var(--text); font-family: var(--font-sans);
+    }
+    .workbench { display: flex; flex-direction: column; height: 100dvh; }
+    .topbar {
+      height: 48px; flex: 0 0 48px; background: var(--nav-bg); color: #F1F5F9;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid #222933;
+    }
+    .nav-tabs { display: flex; gap: 4px; height: 100%; }
+    .nav-tab {
+      position: relative; height: 48px; border: 0; background: transparent; color: #94A3B8; font-size: 13px;
+      padding: 0 12px; cursor: pointer; font-weight: 500;
+    }
+    .nav-tab[aria-current="page"] { color: #FFFFFF; }
+    .nav-tab[aria-current="page"]::after {
+      content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 2px; background: var(--location);
+    }
+    /* Architectural Hairline Telemetry Strip (Replaces SaaS KPI Box Grid) */
+    .telemetry-strip {
+      flex: 0 0 auto; background: var(--surface); border-bottom: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .stat-cell {
+      padding: 10px 16px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 2px;
+    }
+    .stat-cell:last-child { border-right: 0; }
+    .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+    .stat-val { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 8px; }
+    .sim-tag { font-size: 11px; font-weight: 600; color: var(--warn); }
+    /* True Split Workbench Body */
+    .split-grid {
+      flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(380px, 1fr);
+    }
+    .pane-left {
+      display: flex; flex-direction: column; border-right: 1px solid var(--border); background: var(--surface); min-height: 0;
+    }
+    .filter-toolbar {
+      padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--surface-muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .filter-tabs { display: flex; gap: 6px; }
+    .f-btn {
+      height: 30px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
+      font-size: 12px; font-weight: 500; color: var(--text); cursor: pointer;
+    }
+    .f-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .table-wrap { flex: 1 1 auto; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      position: sticky; top: 0; background: var(--surface); text-align: left; font-weight: 600; font-size: 12px;
+      color: var(--text-muted); padding: 9px 14px; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:hover td { background: var(--surface-muted); }
+    .mono { font-family: var(--font-mono); font-size: 12px; }
+    .badge-dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+    /* Right Instrument Split: Top GNSS Polar Reticle + Bottom C/N0 Bars */
+    .pane-right { display: grid; grid-template-rows: auto 1fr; background: var(--bg); min-height: 0; overflow: auto; }
+    .instrument-block { padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .instrument-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .instrument-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+    .sky-layout { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+    .cn0-list { display: grid; gap: 7px; }
+    .cn0-row { display: grid; grid-template-columns: 56px 1fr 48px; gap: 8px; align-items: center; font-size: 12px; }
+    .bar-track { height: 7px; background: var(--surface-muted); border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--location); }
+    .queue-block { padding: 14px 16px; }
+    .queue-item {
+      padding: 10px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+<div class="workbench">
+  <header class="topbar">
+    <div style="font-weight:600;font-size:14px;">RouteShield NER · Operations Workbench</div>
+    <nav class="nav-tabs">
+      <button class="nav-tab">Explore</button>
+      <button class="nav-tab">Directions</button>
+      <button class="nav-tab">Offline maps</button>
+      <button class="nav-tab">Tracking</button>
+      <button class="nav-tab">Reports</button>
+      <button class="nav-tab" aria-current="page">Operations</button>
+      <button class="nav-tab">Settings</button>
+    </nav>
+    <div style="font-size:12px;color:#94A3B8;">Operator: dispatcher (RBAC scoped)</div>
+  </header>
+
+  <section class="telemetry-strip" aria-label="Corridor telemetry metrics">
+    <div class="stat-cell">
+      <span class="stat-label">Active fleet</span>
+      <span class="stat-val">6 <span class="sim-tag">SIMULATED</span></span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Blocked segments</span>
+      <span class="stat-val" style="color:var(--danger)">4</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Caution corridors</span>
+      <span class="stat-val" style="color:var(--warn)">18</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Monsoon rain rate</span>
+      <span class="stat-val">34 mm/h</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-label">Offline route readiness</span>
+      <span class="stat-val" style="color:var(--location)">Verified</span>
+    </div>
+  </section>
+
+  <main class="split-grid">
+    <section class="pane-left">
+      <div class="filter-toolbar">
+        <div class="filter-tabs">
+          <button class="f-btn active">Corridor alerts</button>
+          <button class="f-btn">Dispatch fleet</button>
+          <button class="f-btn">Incident review</button>
+          <button class="f-btn">District access</button>
+        </div>
+        <span style="font-size:12px;color:var(--text-muted)">PostGIS ner_fresh · 71,129 edges</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Corridor / Highway</th>
+              <th>State</th>
+              <th>Edge status</th>
+              <th>Evidence / Coordinates</th>
+              <th>Operator action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>NH-29</strong> Kohima–Dimapur Spur</td>
+              <td>Nagaland</td>
+              <td><span class="badge-dot"><span class="dot" style="background:var(--warn)"></span>Single-lane passable</span></td>
+              <td class="mono">25.734°N, 93.988°E</td>
+              <td><button class="f-btn">Inspect detour</button></td>
+            </tr>
+            <tr>
+              <td><strong>NH-6</strong> Sonapur Tunnel Approach</td>
+              <td>Meghalaya</td>
+              <td><span class="badge-dot"><span class="dot" style="background:var(--danger)"></span>Landslide blocked</span></td>
+              <td class="mono">25.112°N, 92.361°E</td>
+              <td><button class="f-btn">Verify report</button></td>
+            </tr>
+            <tr>
+              <td><strong>NH-10</strong> Rangpo Riverbend</td>
+              <td>Sikkim</td>
+              <td><span class="badge-dot"><span class="dot" style="background:var(--warn)"></span>Caution · rain 42mm</span></td>
+              <td class="mono">27.176°N, 88.532°E</td>
+              <td><button class="f-btn">Review hazard</button></td>
+            </tr>
+            <tr>
+              <td><strong>NH-27</strong> Silchar Bypass East</td>
+              <td>Assam</td>
+              <td><span class="badge-dot"><span class="dot" style="background:var(--location)"></span>Clear · open</span></td>
+              <td class="mono">24.833°N, 92.779°E</td>
+              <td><button class="f-btn">View edge</button></td>
+            </tr>
+            <tr>
+              <td><strong>NH-2</strong> Senapati Valley</td>
+              <td>Manipur</td>
+              <td><span class="badge-dot"><span class="dot" style="background:var(--location)"></span>Clear · open</span></td>
+              <td class="mono">25.274°N, 94.022°E</td>
+              <td><button class="f-btn">View edge</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside class="pane-right">
+      <div class="instrument-block">
+        <div class="instrument-head">
+          <h2>GNSS satellite sky plot & signal strength</h2>
+          <span style="font-size:11.5px;color:var(--text-muted)">Android JSON diagnostic import</span>
+        </div>
+        <div class="sky-layout">
+          <svg viewBox="0 0 180 180" width="180" height="180" aria-label="Polar GNSS sky plot">
+            <circle cx="90" cy="90" r="76" fill="var(--surface-muted)" stroke="var(--border)" />
+            <circle cx="90" cy="90" r="50" fill="none" stroke="var(--border)" stroke-dasharray="3 3" />
+            <circle cx="90" cy="90" r="24" fill="none" stroke="var(--border)" stroke-dasharray="3 3" />
+            <line x1="90" y1="14" x2="90" y2="166" stroke="var(--border)" />
+            <line x1="14" y1="90" x2="166" y2="90" stroke="var(--border)" />
+            <text x="86" y="11" font-size="10" fill="var(--text-muted)">N</text>
+            <text x="169" y="93" font-size="10" fill="var(--text-muted)">E</text>
+            <text x="87" y="177" font-size="10" fill="var(--text-muted)">S</text>
+            <text x="3" y="93" font-size="10" fill="var(--text-muted)">W</text>
+            <circle cx="110" cy="116" r="5.5" fill="var(--location)" /><text x="118" y="119" font-size="9" class="mono">2</text>
+            <circle cx="72" cy="126" r="5.5" fill="var(--location)" /><text x="80" y="129" font-size="9" class="mono">5</text>
+            <circle cx="101" cy="68" r="5.5" fill="var(--primary)" /><text x="109" y="71" font-size="9" class="mono">10</text>
+            <circle cx="52" cy="64" r="5.5" fill="var(--primary)" /><text x="60" y="67" font-size="9" class="mono">24</text>
+            <circle cx="102" cy="36" r="5" fill="none" stroke="var(--warn)" stroke-width="2" /><text x="109" y="39" font-size="9" class="mono">72</text>
+          </svg>
+          <div class="cn0-list">
+            <div class="cn0-row"><span class="mono">IRN-02</span><div class="bar-track"><div class="bar-fill" style="width:78%"></div></div><span class="mono">35.4</span></div>
+            <div class="cn0-row"><span class="mono">GPS-10</span><div class="bar-track"><div class="bar-fill" style="width:84%;background:var(--primary)"></div></div><span class="mono">38.2</span></div>
+            <div class="cn0-row"><span class="mono">IRN-05</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="mono">32.1</span></div>
+            <div class="cn0-row"><span class="mono">GPS-24</span><div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--primary)"></div></div><span class="mono">27.6</span></div>
+            <div class="cn0-row"><span class="mono">GLO-72</span><div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--warn)"></div></div><span class="mono">21.0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="queue-block">
+        <div class="instrument-head">
+          <h2>Active fleet & offline packs</h2>
+          <span style="font-size:11.5px;color:var(--text-muted)">SHA-256 verified</span>
+        </div>
+        <div class="queue-item">
+          <div><strong>Central NER Corridor</strong><div style="font-size:12px;color:var(--text-muted)">Offline pack active · 12 turn restrictions verified</div></div>
+          <span style="font-size:12px;color:var(--location);font-weight:600">Loaded</span>
+        </div>
+        <div class="queue-item">
+          <div><strong>TRK-04 (SIMULATED)</strong><div style="font-size:12px;color:var(--text-muted)">Guwahati → Dimapur · NH-27</div></div>
+          <span class="mono">48 km/h</span>
+        </div>
+        <div class="queue-item" style="border-bottom:0">
+          <div><strong>Field Outbox</strong><div style="font-size:12px;color:var(--text-muted)">Scoped IndexedDB queue (DPDP compliant)</div></div>
+          <span class="mono">0 pending</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+</body>
+</html>

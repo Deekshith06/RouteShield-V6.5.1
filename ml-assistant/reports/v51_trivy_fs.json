@@ -1,0 +1,3674 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a21e88-9585-781a-89a1-3fd401ecae5c",
+  "CreatedAt": "2026-11-28T01:13:17.381693+05:30",
+  "ArtifactID": "sha256:789bcd1670c59930f3b6205ace721a4da23084528c3898fc33c5149c81247d65",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "Branch": "feature/v5.1-complete-offline-intelligence",
+    "Commit": "6d543ec956c051dabd4cd48445ae45be1f5acaa9",
+    "CommitMsg": "feat(v5): complete intelligent offline navigation, 11,267 NER essential services \u0026 local AI assistant",
+    "Author": "Deekshith06 \u003c148767347+Deekshith06@users.noreply.github.com\u003e",
+    "Committer": "Deekshith06 \u003c148767347+Deekshith06@users.noreply.github.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "frontend/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@fontsource/ibm-plex-sans@5.3.0",
+          "Name": "@fontsource/ibm-plex-sans",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource/ibm-plex-sans@5.3.0",
+            "UID": "3395fc3072b7ff1d"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 2341,
+              "EndLine": 2349
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@fontsource/inter@5.3.0",
+          "Name": "@fontsource/inter",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource/inter@5.3.0",
+            "UID": "f177094614b5c0a"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 2350,
+              "EndLine": 2358
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@fontsource/jetbrains-mono@5.3.0",
+          "Name": "@fontsource/jetbrains-mono",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource/jetbrains-mono@5.3.0",
+            "UID": "36c560a66173c6fe"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 2359,
+              "EndLine": 2367
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@huggingface/transformers@4.3.2",
+          "Name": "@huggingface/transformers",
+          "Identifier": {
+            "PURL": "pkg:npm/%40huggingface/transformers@4.3.2",
+            "UID": "913c82146082b0df"
+          },
+          "Version": "4.3.2",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@huggingface/jinja@0.5.13",
+            "@huggingface/tokenizers@0.2.0",
+            "onnxruntime-node@1.30.0",
+            "onnxruntime-web@1.31.0-dev.20260914-8d85527a0",
+            "sharp@0.35.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2383,
+              "EndLine": 2395
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mlc-ai/web-llm@0.2.89",
+          "Name": "@mlc-ai/web-llm",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mlc-ai/web-llm@0.2.89",
+            "UID": "4f0f28d82925d190"
+          },
+          "Version": "0.2.89",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@mlc-ai/web-runtime@0.28.0-dev2",
+            "@mlc-ai/web-tokenizers@0.1.6",
+            "@mlc-ai/web-xgrammar@0.1.27",
+            "@types/chrome@0.0.266",
+            "@webgpu/types@0.1.74",
+            "loglevel@1.9.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3056,
+              "EndLine": 3069
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-slot@1.5.0",
+          "Name": "@radix-ui/react-slot",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-slot@1.5.0",
+            "UID": "cd8a9ffd7917d3a6"
+          },
+          "Version": "1.5.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@radix-ui/react-compose-refs@1.1.5",
+            "@types/react@18.3.31",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3217,
+              "EndLine": 3234
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@sqlite.org/sqlite-wasm@3.54.1-build1",
+          "Name": "@sqlite.org/sqlite-wasm",
+          "Identifier": {
+            "PURL": "pkg:npm/%40sqlite.org/sqlite-wasm@3.54.1-build1",
+            "UID": "9f03608476d1e457"
+          },
+          "Version": "3.54.1-build1",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 3739,
+              "EndLine": 3750
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/geojson@7946.0.16",
+          "Name": "@types/geojson",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/geojson@7946.0.16",
+            "UID": "cd238525bf999170"
+          },
+          "Version": "7946.0.16",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 3955,
+              "EndLine": 3960
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/node@22.20.5",
+          "Name": "@types/node",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/node@22.20.5",
+            "UID": "98368a8a5c300564"
+          },
+          "Version": "22.20.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "undici-types@6.21.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3967,
+              "EndLine": 3975
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react@18.3.31",
+          "Name": "@types/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react@18.3.31",
+            "UID": "463d42ee0bd5e5cb"
+          },
+          "Version": "18.3.31",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/prop-types@15.7.15",
+            "csstype@3.2.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3982,
+              "EndLine": 3991
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "clsx@2.1.1",
+          "Name": "clsx",
+          "Identifier": {
+            "PURL": "pkg:npm/clsx@2.1.1",
+            "UID": "ab3828e69d764aea"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4722,
+              "EndLine": 4730
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "dexie@4.4.7",
+          "Name": "dexie",
+          "Identifier": {
+            "PURL": "pkg:npm/dexie@4.4.7",
+            "UID": "9c700c11026672cd"
+          },
+          "Version": "4.4.7",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4968,
+              "EndLine": 4973
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "dexie-react-hooks@1.1.7",
+          "Name": "dexie-react-hooks",
+          "Identifier": {
+            "PURL": "pkg:npm/dexie-react-hooks@1.1.7",
+            "UID": "c9cb2f5440720478"
+          },
+          "Version": "1.1.7",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@18.3.31",
+            "dexie@4.4.7",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4974,
+              "EndLine": 4984
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lucide-react@0.511.0",
+          "Name": "lucide-react",
+          "Identifier": {
+            "PURL": "pkg:npm/lucide-react@0.511.0",
+            "UID": "7430d76301a7b9dc"
+          },
+          "Version": "0.511.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6673,
+              "EndLine": 6681
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "maplibre-gl@6.19.0",
+          "Name": "maplibre-gl",
+          "Identifier": {
+            "PURL": "pkg:npm/maplibre-gl@6.19.0",
+            "UID": "760dd6917a896b8"
+          },
+          "Version": "6.19.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@mapbox/tiny-sdf@2.3.0",
+            "@mapbox/unitbezier@1.0.0",
+            "@mapbox/vector-tile@3.0.0",
+            "@maplibre/geojson-vt@6.3.3",
+            "@maplibre/maplibre-gl-style-spec@26.9.0",
+            "@maplibre/mlt@1.3.0",
+            "@maplibre/vt-pbf@4.3.3",
+            "@types/geojson@7946.0.16",
+            "bidi-js@1.1.0",
+            "earcut@3.2.4",
+            "gl-matrix@3.4.4",
+            "kdbush@4.1.0",
+            "murmurhash-js@1.0.0",
+            "pbf@5.2.0",
+            "potpack@2.1.0",
+            "quickselect@3.0.0",
+            "tinyqueue@3.0.0",
+            "zustand@5.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6703,
+              "EndLine": 6736
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react@18.3.1",
+          "Name": "react",
+          "Identifier": {
+            "PURL": "pkg:npm/react@18.3.1",
+            "UID": "377d5d866c74c3d7"
+          },
+          "Version": "18.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "loose-envify@1.4.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7462,
+              "EndLine": 7473
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-dom@18.3.1",
+          "Name": "react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-dom@18.3.1",
+            "UID": "a0bc7eb5f2996ecf"
+          },
+          "Version": "18.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "loose-envify@1.4.0",
+            "react@18.3.1",
+            "scheduler@0.23.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7474,
+              "EndLine": 7486
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-map-gl@8.1.3",
+          "Name": "react-map-gl",
+          "Identifier": {
+            "PURL": "pkg:npm/react-map-gl@8.1.3",
+            "UID": "5da2bdb92595956e"
+          },
+          "Version": "8.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@vis.gl/react-mapbox@8.1.3",
+            "@vis.gl/react-maplibre@8.1.3",
+            "maplibre-gl@6.19.0",
+            "react-dom@18.3.1",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7495,
+              "EndLine": 7518
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tailwind-merge@2.6.2",
+          "Name": "tailwind-merge",
+          "Identifier": {
+            "PURL": "pkg:npm/tailwind-merge@2.6.2",
+            "UID": "8a2ec4845393e29c"
+          },
+          "Version": "2.6.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 8421,
+              "EndLine": 8430
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-precaching@7.4.1",
+          "Name": "workbox-precaching",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-precaching@7.4.1",
+            "UID": "fcaf107dd067d9a1"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "workbox-core@7.4.1",
+            "workbox-routing@7.4.1",
+            "workbox-strategies@7.4.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 9504,
+              "EndLine": 9514
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-routing@7.4.1",
+          "Name": "workbox-routing",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-routing@7.4.1",
+            "UID": "96dfd5e7c354057c"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "workbox-core@7.4.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 9540,
+              "EndLine": 9548
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@emnapi/runtime@1.11.3",
+          "Name": "@emnapi/runtime",
+          "Identifier": {
+            "PURL": "pkg:npm/%40emnapi/runtime@1.11.3",
+            "UID": "c8e72eafeb097d6f"
+          },
+          "Version": "1.11.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1871,
+              "EndLine": 1880
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@huggingface/jinja@0.5.13",
+          "Name": "@huggingface/jinja",
+          "Identifier": {
+            "PURL": "pkg:npm/%40huggingface/jinja@0.5.13",
+            "UID": "c140086f14ea7cca"
+          },
+          "Version": "0.5.13",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2368,
+              "EndLine": 2376
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@huggingface/tokenizers@0.2.0",
+          "Name": "@huggingface/tokenizers",
+          "Identifier": {
+            "PURL": "pkg:npm/%40huggingface/tokenizers@0.2.0",
+            "UID": "680cad8937bd3df7"
+          },
+          "Version": "0.2.0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2377,
+              "EndLine": 2382
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/colour@1.1.0",
+          "Name": "@img/colour",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/colour@1.1.0",
+            "UID": "eb43589214abcd64"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2396,
+              "EndLine": 2404
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-darwin-arm64@0.35.5",
+          "Name": "@img/sharp-darwin-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-darwin-arm64@0.35.5",
+            "UID": "f8e9581e604e40f9"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-darwin-arm64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2405,
+              "EndLine": 2426
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-darwin-x64@0.35.5",
+          "Name": "@img/sharp-darwin-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-darwin-x64@0.35.5",
+            "UID": "e7d6fc21c5183d48"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-darwin-x64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2427,
+              "EndLine": 2448
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-freebsd-wasm32@0.35.5",
+          "Name": "@img/sharp-freebsd-wasm32",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-freebsd-wasm32@0.35.5",
+            "UID": "d1a802d826fbf3e"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-wasm32@0.35.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2449,
+              "EndLine": 2467
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-darwin-arm64@1.3.4",
+          "Name": "@img/sharp-libvips-darwin-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-darwin-arm64@1.3.4",
+            "UID": "1dd21b632dbab13d"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2468,
+              "EndLine": 2483
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-darwin-x64@1.3.4",
+          "Name": "@img/sharp-libvips-darwin-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-darwin-x64@1.3.4",
+            "UID": "9f4450eabb4bdaed"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2484,
+              "EndLine": 2499
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linux-arm@1.3.4",
+          "Name": "@img/sharp-libvips-linux-arm",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linux-arm@1.3.4",
+            "UID": "3bbf0bd02d07fe4b"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2500,
+              "EndLine": 2515
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linux-arm64@1.3.4",
+          "Name": "@img/sharp-libvips-linux-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linux-arm64@1.3.4",
+            "UID": "55c7198f76ebdee6"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2516,
+              "EndLine": 2531
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linux-ppc64@1.3.4",
+          "Name": "@img/sharp-libvips-linux-ppc64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linux-ppc64@1.3.4",
+            "UID": "e922de25f22956aa"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2532,
+              "EndLine": 2547
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linux-riscv64@1.3.4",
+          "Name": "@img/sharp-libvips-linux-riscv64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linux-riscv64@1.3.4",
+            "UID": "c8a68b238b4736b1"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2548,
+              "EndLine": 2563
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linux-s390x@1.3.4",
+          "Name": "@img/sharp-libvips-linux-s390x",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linux-s390x@1.3.4",
+            "UID": "6182631bf09ab25b"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2564,
+              "EndLine": 2579
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linux-x64@1.3.4",
+          "Name": "@img/sharp-libvips-linux-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linux-x64@1.3.4",
+            "UID": "9b8cbac0f0aa8ced"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2580,
+              "EndLine": 2595
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linuxmusl-arm64@1.3.4",
+          "Name": "@img/sharp-libvips-linuxmusl-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linuxmusl-arm64@1.3.4",
+            "UID": "4b0e567145d68795"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2596,
+              "EndLine": 2611
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-libvips-linuxmusl-x64@1.3.4",
+          "Name": "@img/sharp-libvips-linuxmusl-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-libvips-linuxmusl-x64@1.3.4",
+            "UID": "67879fb7577de44d"
+          },
+          "Version": "1.3.4",
+          "Licenses": [
+            "LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2612,
+              "EndLine": 2627
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linux-arm@0.35.5",
+          "Name": "@img/sharp-linux-arm",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linux-arm@0.35.5",
+            "UID": "6f5f8b4ced2d8682"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linux-arm@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2628,
+              "EndLine": 2649
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linux-arm64@0.35.5",
+          "Name": "@img/sharp-linux-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linux-arm64@0.35.5",
+            "UID": "4a280835478b1e06"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linux-arm64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2650,
+              "EndLine": 2671
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linux-ppc64@0.35.5",
+          "Name": "@img/sharp-linux-ppc64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linux-ppc64@0.35.5",
+            "UID": "9aaaaa25794078ea"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linux-ppc64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2672,
+              "EndLine": 2693
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linux-riscv64@0.35.5",
+          "Name": "@img/sharp-linux-riscv64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linux-riscv64@0.35.5",
+            "UID": "b0dafd119948d032"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linux-riscv64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2694,
+              "EndLine": 2715
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linux-s390x@0.35.5",
+          "Name": "@img/sharp-linux-s390x",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linux-s390x@0.35.5",
+            "UID": "7f511004aa3a21a"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linux-s390x@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2716,
+              "EndLine": 2737
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linux-x64@0.35.5",
+          "Name": "@img/sharp-linux-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linux-x64@0.35.5",
+            "UID": "d2dd596b4f681453"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linux-x64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2738,
+              "EndLine": 2759
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linuxmusl-arm64@0.35.5",
+          "Name": "@img/sharp-linuxmusl-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linuxmusl-arm64@0.35.5",
+            "UID": "353529ce20aafe31"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linuxmusl-arm64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2760,
+              "EndLine": 2781
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-linuxmusl-x64@0.35.5",
+          "Name": "@img/sharp-linuxmusl-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-linuxmusl-x64@0.35.5",
+            "UID": "59b063341fc25f47"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-libvips-linuxmusl-x64@1.3.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2782,
+              "EndLine": 2803
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-wasm32@0.35.5",
+          "Name": "@img/sharp-wasm32",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-wasm32@0.35.5",
+            "UID": "8e0a40900f0e8f8c"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0 AND LGPL-3.0-or-later AND MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@emnapi/runtime@1.11.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2804,
+              "EndLine": 2819
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-webcontainers-wasm32@0.35.5",
+          "Name": "@img/sharp-webcontainers-wasm32",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-webcontainers-wasm32@0.35.5",
+            "UID": "fdc52299dbca0c67"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/sharp-wasm32@0.35.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2820,
+              "EndLine": 2838
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-win32-arm64@0.35.5",
+          "Name": "@img/sharp-win32-arm64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-win32-arm64@0.35.5",
+            "UID": "d04f8e90b21cc34"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0 AND LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2839,
+              "EndLine": 2857
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-win32-ia32@0.35.5",
+          "Name": "@img/sharp-win32-ia32",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-win32-ia32@0.35.5",
+            "UID": "f6ea8fbbe49b6d46"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0 AND LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2858,
+              "EndLine": 2876
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@img/sharp-win32-x64@0.35.5",
+          "Name": "@img/sharp-win32-x64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40img/sharp-win32-x64@0.35.5",
+            "UID": "ba4f899458ab8a45"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0 AND LGPL-3.0-or-later"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2877,
+              "EndLine": 2895
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/jsonlint-lines-primitives@2.0.3",
+          "Name": "@mapbox/jsonlint-lines-primitives",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/jsonlint-lines-primitives@2.0.3",
+            "UID": "900769f9d7fbf4a0"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2964,
+              "EndLine": 2972
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/point-geometry@1.1.0",
+          "Name": "@mapbox/point-geometry",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/point-geometry@1.1.0",
+            "UID": "676ee03229639c96"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2973,
+              "EndLine": 2978
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/tiny-sdf@2.3.0",
+          "Name": "@mapbox/tiny-sdf",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/tiny-sdf@2.3.0",
+            "UID": "937bd95753fcc0d"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2979,
+              "EndLine": 2984
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/unitbezier@0.0.1",
+          "Name": "@mapbox/unitbezier",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/unitbezier@0.0.1",
+            "UID": "ae11f04b24c5a96f"
+          },
+          "Version": "0.0.1",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2985,
+              "EndLine": 2990
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/unitbezier@1.0.0",
+          "Name": "@mapbox/unitbezier",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/unitbezier@1.0.0",
+            "UID": "cdcc46150624b55c"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3030,
+              "EndLine": 3035
+            },
+            {
+              "StartLine": 6737,
+              "EndLine": 6742
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/vector-tile@3.0.0",
+          "Name": "@mapbox/vector-tile",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/vector-tile@3.0.0",
+            "UID": "b7c7ef40b54122a"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@types/geojson@7946.0.16",
+            "pbf@5.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2991,
+              "EndLine": 3001
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/geojson-vt@6.3.3",
+          "Name": "@maplibre/geojson-vt",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/geojson-vt@6.3.3",
+            "UID": "c06f336433033a34"
+          },
+          "Version": "6.3.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "kdbush@4.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3002,
+              "EndLine": 3010
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/maplibre-gl-style-spec@19.3.3",
+          "Name": "@maplibre/maplibre-gl-style-spec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/maplibre-gl-style-spec@19.3.3",
+            "UID": "6b975c3bb53d8568"
+          },
+          "Version": "19.3.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/jsonlint-lines-primitives@2.0.3",
+            "@mapbox/unitbezier@0.0.1",
+            "json-stringify-pretty-compact@3.0.0",
+            "minimist@1.2.8",
+            "rw@1.3.3",
+            "sort-object@3.0.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4051,
+              "EndLine": 4069
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/maplibre-gl-style-spec@26.9.0",
+          "Name": "@maplibre/maplibre-gl-style-spec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/maplibre-gl-style-spec@26.9.0",
+            "UID": "99fce1e5a1cc2498"
+          },
+          "Version": "26.9.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/jsonlint-lines-primitives@2.0.3",
+            "@mapbox/unitbezier@1.0.0",
+            "json-stringify-pretty-compact@4.0.0",
+            "minimist@1.2.8",
+            "quickselect@3.0.0",
+            "tinyqueue@3.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3011,
+              "EndLine": 3029
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/mlt@1.3.0",
+          "Name": "@maplibre/mlt",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/mlt@1.3.0",
+            "UID": "cb76cfbf509b40b1"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "(MIT OR Apache-2.0)"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3036,
+              "EndLine": 3044
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/vt-pbf@4.3.3",
+          "Name": "@maplibre/vt-pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/vt-pbf@4.3.3",
+            "UID": "7fc73f3e4226912c"
+          },
+          "Version": "4.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@types/geojson@7946.0.16",
+            "pbf@5.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3045,
+              "EndLine": 3055
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mlc-ai/web-runtime@0.28.0-dev2",
+          "Name": "@mlc-ai/web-runtime",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mlc-ai/web-runtime@0.28.0-dev2",
+            "UID": "14f6060cc7a4aa77"
+          },
+          "Version": "0.28.0-dev2",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "tslib@2.9.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3070,
+              "EndLine": 3078
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mlc-ai/web-tokenizers@0.1.6",
+          "Name": "@mlc-ai/web-tokenizers",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mlc-ai/web-tokenizers@0.1.6",
+            "UID": "f6e195bd4510f93c"
+          },
+          "Version": "0.1.6",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3079,
+              "EndLine": 3084
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mlc-ai/web-xgrammar@0.1.27",
+          "Name": "@mlc-ai/web-xgrammar",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mlc-ai/web-xgrammar@0.1.27",
+            "UID": "51b548b14bd4150a"
+          },
+          "Version": "0.1.27",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3085,
+              "EndLine": 3090
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/aspromise@1.1.2",
+          "Name": "@protobufjs/aspromise",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/aspromise@1.1.2",
+            "UID": "55efd43912daf9d"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3145,
+              "EndLine": 3150
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/base64@1.1.2",
+          "Name": "@protobufjs/base64",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/base64@1.1.2",
+            "UID": "6f49325b5937b8a6"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3151,
+              "EndLine": 3156
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/codegen@2.0.5",
+          "Name": "@protobufjs/codegen",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/codegen@2.0.5",
+            "UID": "7f8654ca27aeb73b"
+          },
+          "Version": "2.0.5",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3157,
+              "EndLine": 3162
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/eventemitter@1.1.1",
+          "Name": "@protobufjs/eventemitter",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/eventemitter@1.1.1",
+            "UID": "31eddcf601273c7f"
+          },
+          "Version": "1.1.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3163,
+              "EndLine": 3168
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/fetch@1.1.1",
+          "Name": "@protobufjs/fetch",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/fetch@1.1.1",
+            "UID": "c448f180ac51b3d7"
+          },
+          "Version": "1.1.1",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@protobufjs/aspromise@1.1.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3169,
+              "EndLine": 3177
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/float@1.0.2",
+          "Name": "@protobufjs/float",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/float@1.0.2",
+            "UID": "2fbe1bbbcf18e0b2"
+          },
+          "Version": "1.0.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3178,
+              "EndLine": 3183
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/path@1.1.2",
+          "Name": "@protobufjs/path",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/path@1.1.2",
+            "UID": "ea28a3c02d1c94c3"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3184,
+              "EndLine": 3189
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/pool@1.1.0",
+          "Name": "@protobufjs/pool",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/pool@1.1.0",
+            "UID": "5890d5f92b8f612a"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3190,
+              "EndLine": 3195
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@protobufjs/utf8@1.1.2",
+          "Name": "@protobufjs/utf8",
+          "Identifier": {
+            "PURL": "pkg:npm/%40protobufjs/utf8@1.1.2",
+            "UID": "8aa95da93a82f666"
+          },
+          "Version": "1.1.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3196,
+              "EndLine": 3201
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-compose-refs@1.1.5",
+          "Name": "@radix-ui/react-compose-refs",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-compose-refs@1.1.5",
+            "UID": "58c190d55a178717"
+          },
+          "Version": "1.1.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@18.3.31",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3202,
+              "EndLine": 3216
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/chrome@0.0.266",
+          "Name": "@types/chrome",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/chrome@0.0.266",
+            "UID": "f0e1cbaf07d19c4e"
+          },
+          "Version": "0.0.266",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/filesystem@0.0.36",
+            "@types/har-format@1.2.16"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3916,
+              "EndLine": 3925
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/filesystem@0.0.36",
+          "Name": "@types/filesystem",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/filesystem@0.0.36",
+            "UID": "66c8def5077be57c"
+          },
+          "Version": "0.0.36",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/filewriter@0.0.33"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3940,
+              "EndLine": 3948
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/filewriter@0.0.33",
+          "Name": "@types/filewriter",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/filewriter@0.0.33",
+            "UID": "a2a1ce72449c3f43"
+          },
+          "Version": "0.0.33",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3949,
+              "EndLine": 3954
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/har-format@1.2.16",
+          "Name": "@types/har-format",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/har-format@1.2.16",
+            "UID": "a90e71c899218656"
+          },
+          "Version": "1.2.16",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3961,
+              "EndLine": 3966
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/prop-types@15.7.15",
+          "Name": "@types/prop-types",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/prop-types@15.7.15",
+            "UID": "cbe6da2961cd6f99"
+          },
+          "Version": "15.7.15",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3976,
+              "EndLine": 3981
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@vis.gl/react-mapbox@8.1.3",
+          "Name": "@vis.gl/react-mapbox",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vis.gl/react-mapbox@8.1.3",
+            "UID": "a49d50178aa1d83e"
+          },
+          "Version": "8.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "react-dom@18.3.1",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4016,
+              "EndLine": 4031
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@vis.gl/react-maplibre@8.1.3",
+          "Name": "@vis.gl/react-maplibre",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vis.gl/react-maplibre@8.1.3",
+            "UID": "1e23ec8e25179f6c"
+          },
+          "Version": "8.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@maplibre/maplibre-gl-style-spec@19.3.3",
+            "maplibre-gl@6.19.0",
+            "react-dom@18.3.1",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4032,
+              "EndLine": 4050
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@webgpu/types@0.1.74",
+          "Name": "@webgpu/types",
+          "Identifier": {
+            "PURL": "pkg:npm/%40webgpu/types@0.1.74",
+            "UID": "6f8fe9853f539258"
+          },
+          "Version": "0.1.74",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4155,
+              "EndLine": 4160
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "adm-zip@0.6.1",
+          "Name": "adm-zip",
+          "Identifier": {
+            "PURL": "pkg:npm/adm-zip@0.6.1",
+            "UID": "aa6673f2fbd0f582"
+          },
+          "Version": "0.6.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4174,
+              "EndLine": 4182
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "arr-union@3.1.0",
+          "Name": "arr-union",
+          "Identifier": {
+            "PURL": "pkg:npm/arr-union@3.1.0",
+            "UID": "b2287afeb55a5320"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4263,
+              "EndLine": 4271
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "assign-symbols@1.0.0",
+          "Name": "assign-symbols",
+          "Identifier": {
+            "PURL": "pkg:npm/assign-symbols@1.0.0",
+            "UID": "cfd74be0ea7af956"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4321,
+              "EndLine": 4329
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "bidi-js@1.1.0",
+          "Name": "bidi-js",
+          "Identifier": {
+            "PURL": "pkg:npm/bidi-js@1.1.0",
+            "UID": "212a189b1a5fa8e0"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "require-from-string@2.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4485,
+              "EndLine": 4493
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "bytewise@1.1.0",
+          "Name": "bytewise",
+          "Identifier": {
+            "PURL": "pkg:npm/bytewise@1.1.0",
+            "UID": "beb1437b04a49f7f"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "bytewise-core@1.2.3",
+            "typewise@1.0.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4574,
+              "EndLine": 4583
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "bytewise-core@1.2.3",
+          "Name": "bytewise-core",
+          "Identifier": {
+            "PURL": "pkg:npm/bytewise-core@1.2.3",
+            "UID": "95ab52d73ec65618"
+          },
+          "Version": "1.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "typewise-core@1.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4584,
+              "EndLine": 4592
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "csstype@3.2.4",
+          "Name": "csstype",
+          "Identifier": {
+            "PURL": "pkg:npm/csstype@3.2.4",
+            "UID": "74194cf2dc90dbdf"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4806,
+              "EndLine": 4811
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "define-data-property@1.1.4",
+          "Name": "define-data-property",
+          "Identifier": {
+            "PURL": "pkg:npm/define-data-property@1.1.4",
+            "UID": "ba5389f37e5c2feb"
+          },
+          "Version": "1.1.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "es-define-property@1.0.1",
+            "es-errors@1.3.0",
+            "gopd@1.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4915,
+              "EndLine": 4931
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "define-properties@1.2.1",
+          "Name": "define-properties",
+          "Identifier": {
+            "PURL": "pkg:npm/define-properties@1.2.1",
+            "UID": "8daee877f7495496"
+          },
+          "Version": "1.2.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "define-data-property@1.1.4",
+            "has-property-descriptors@1.0.2",
+            "object-keys@1.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4932,
+              "EndLine": 4948
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "detect-libc@2.1.2",
+          "Name": "detect-libc",
+          "Identifier": {
+            "PURL": "pkg:npm/detect-libc@2.1.2",
+            "UID": "8c1882e42c96b79a"
+          },
+          "Version": "2.1.2",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4959,
+              "EndLine": 4967
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "earcut@3.2.4",
+          "Name": "earcut",
+          "Identifier": {
+            "PURL": "pkg:npm/earcut@3.2.4",
+            "UID": "115d376e8e491afa"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5022,
+              "EndLine": 5027
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "es-define-property@1.0.1",
+          "Name": "es-define-property",
+          "Identifier": {
+            "PURL": "pkg:npm/es-define-property@1.0.1",
+            "UID": "92d44e9245120d8b"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5152,
+              "EndLine": 5160
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "es-errors@1.3.0",
+          "Name": "es-errors",
+          "Identifier": {
+            "PURL": "pkg:npm/es-errors@1.3.0",
+            "UID": "8062ffd33cb946ed"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5161,
+              "EndLine": 5169
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "escape-string-regexp@4.0.0",
+          "Name": "escape-string-regexp",
+          "Identifier": {
+            "PURL": "pkg:npm/escape-string-regexp@4.0.0",
+            "UID": "b3ea30abd3dd37f9"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5279,
+              "EndLine": 5290
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "extend-shallow@2.0.1",
+          "Name": "extend-shallow",
+          "Identifier": {
+            "PURL": "pkg:npm/extend-shallow@2.0.1",
+            "UID": "7d33235313b40446"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-extendable@0.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5331,
+              "EndLine": 5342
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "extend-shallow@3.0.2",
+          "Name": "extend-shallow",
+          "Identifier": {
+            "PURL": "pkg:npm/extend-shallow@3.0.2",
+            "UID": "4e46144cee9442b4"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "assign-symbols@1.0.0",
+            "is-extendable@1.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8206,
+              "EndLine": 8218
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "flatbuffers@25.9.23",
+          "Name": "flatbuffers",
+          "Identifier": {
+            "PURL": "pkg:npm/flatbuffers@25.9.23",
+            "UID": "f9673c3585872458"
+          },
+          "Version": "25.9.23",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5500,
+              "EndLine": 5505
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "get-value@2.0.6",
+          "Name": "get-value",
+          "Identifier": {
+            "PURL": "pkg:npm/get-value@2.0.6",
+            "UID": "ca2761c0275da7ea"
+          },
+          "Version": "2.0.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5695,
+              "EndLine": 5703
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "gl-matrix@3.4.4",
+          "Name": "gl-matrix",
+          "Identifier": {
+            "PURL": "pkg:npm/gl-matrix@3.4.4",
+            "UID": "e62a32417f04571b"
+          },
+          "Version": "3.4.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5704,
+              "EndLine": 5709
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "global-agent@4.1.8",
+          "Name": "global-agent",
+          "Identifier": {
+            "PURL": "pkg:npm/global-agent@4.1.8",
+            "UID": "4cd27a81b6b2d417"
+          },
+          "Version": "4.1.8",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "globalthis@1.0.4",
+            "matcher@4.0.0",
+            "semver@7.8.6",
+            "serialize-error@8.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5741,
+              "EndLine": 5755
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "globalthis@1.0.4",
+          "Name": "globalthis",
+          "Identifier": {
+            "PURL": "pkg:npm/globalthis@1.0.4",
+            "UID": "ed5787cb9afadd13"
+          },
+          "Version": "1.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "define-properties@1.2.1",
+            "gopd@1.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5768,
+              "EndLine": 5783
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "gopd@1.2.0",
+          "Name": "gopd",
+          "Identifier": {
+            "PURL": "pkg:npm/gopd@1.2.0",
+            "UID": "b6a181f36a9b0d51"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5784,
+              "EndLine": 5795
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "guid-typescript@1.0.9",
+          "Name": "guid-typescript",
+          "Identifier": {
+            "PURL": "pkg:npm/guid-typescript@1.0.9",
+            "UID": "e90a22ecd94e49e9"
+          },
+          "Version": "1.0.9",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5803,
+              "EndLine": 5808
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "has-property-descriptors@1.0.2",
+          "Name": "has-property-descriptors",
+          "Identifier": {
+            "PURL": "pkg:npm/has-property-descriptors@1.0.2",
+            "UID": "37e4ea3525b10697"
+          },
+          "Version": "1.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "es-define-property@1.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5822,
+              "EndLine": 5833
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-extendable@0.1.1",
+          "Name": "is-extendable",
+          "Identifier": {
+            "PURL": "pkg:npm/is-extendable@0.1.1",
+            "UID": "7a33e519e230aaca"
+          },
+          "Version": "0.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6101,
+              "EndLine": 6109
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-extendable@1.0.1",
+          "Name": "is-extendable",
+          "Identifier": {
+            "PURL": "pkg:npm/is-extendable@1.0.1",
+            "UID": "3bde311686f51204"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-plain-object@2.0.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8219,
+              "EndLine": 8230
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-plain-object@2.0.4",
+          "Name": "is-plain-object",
+          "Identifier": {
+            "PURL": "pkg:npm/is-plain-object@2.0.4",
+            "UID": "1eeeb15ba9daf993"
+          },
+          "Version": "2.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "isobject@3.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6239,
+              "EndLine": 6250
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "isobject@3.0.1",
+          "Name": "isobject",
+          "Identifier": {
+            "PURL": "pkg:npm/isobject@3.0.1",
+            "UID": "b4f7301632439ac4"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6433,
+              "EndLine": 6441
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "js-tokens@4.0.0",
+          "Name": "js-tokens",
+          "Identifier": {
+            "PURL": "pkg:npm/js-tokens@4.0.0",
+            "UID": "ec53933ebcc64880"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6470,
+              "EndLine": 6475
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "json-stringify-pretty-compact@3.0.0",
+          "Name": "json-stringify-pretty-compact",
+          "Identifier": {
+            "PURL": "pkg:npm/json-stringify-pretty-compact@3.0.0",
+            "UID": "8ba5074ce939fff2"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4070,
+              "EndLine": 4075
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "json-stringify-pretty-compact@4.0.0",
+          "Name": "json-stringify-pretty-compact",
+          "Identifier": {
+            "PURL": "pkg:npm/json-stringify-pretty-compact@4.0.0",
+            "UID": "44729f4fd640ec39"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6547,
+              "EndLine": 6552
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "kdbush@4.1.0",
+          "Name": "kdbush",
+          "Identifier": {
+            "PURL": "pkg:npm/kdbush@4.1.0",
+            "UID": "e7122c28398bd3c6"
+          },
+          "Version": "4.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6589,
+              "EndLine": 6594
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "loglevel@1.9.2",
+          "Name": "loglevel",
+          "Identifier": {
+            "PURL": "pkg:npm/loglevel@1.9.2",
+            "UID": "e30a66587563ce97"
+          },
+          "Version": "1.9.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6632,
+              "EndLine": 6644
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "long@5.3.2",
+          "Name": "long",
+          "Identifier": {
+            "PURL": "pkg:npm/long@5.3.2",
+            "UID": "ab1970c7093ad87"
+          },
+          "Version": "5.3.2",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6645,
+              "EndLine": 6650
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "loose-envify@1.4.0",
+          "Name": "loose-envify",
+          "Identifier": {
+            "PURL": "pkg:npm/loose-envify@1.4.0",
+            "UID": "b4e3ebe5afad11ff"
+          },
+          "Version": "1.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "js-tokens@4.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6651,
+              "EndLine": 6662
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "matcher@4.0.0",
+          "Name": "matcher",
+          "Identifier": {
+            "PURL": "pkg:npm/matcher@4.0.0",
+            "UID": "eebbe6cb21d23d07"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "escape-string-regexp@4.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6743,
+              "EndLine": 6757
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "minimist@1.2.8",
+          "Name": "minimist",
+          "Identifier": {
+            "PURL": "pkg:npm/minimist@1.2.8",
+            "UID": "dd6176a7129ea5c"
+          },
+          "Version": "1.2.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6826,
+              "EndLine": 6834
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "murmurhash-js@1.0.0",
+          "Name": "murmurhash-js",
+          "Identifier": {
+            "PURL": "pkg:npm/murmurhash-js@1.0.0",
+            "UID": "f8a762b23195a07c"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6852,
+              "EndLine": 6857
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "object-keys@1.1.1",
+          "Name": "object-keys",
+          "Identifier": {
+            "PURL": "pkg:npm/object-keys@1.1.1",
+            "UID": "ab8677ea70f1a911"
+          },
+          "Version": "1.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6942,
+              "EndLine": 6950
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "onnxruntime-common@1.30.0",
+          "Name": "onnxruntime-common",
+          "Identifier": {
+            "PURL": "pkg:npm/onnxruntime-common@1.30.0",
+            "UID": "1898148b42fb69f1"
+          },
+          "Version": "1.30.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6986,
+              "EndLine": 6991
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "onnxruntime-common@1.31.0-dev.20260911-2a43ec07e",
+          "Name": "onnxruntime-common",
+          "Identifier": {
+            "PURL": "pkg:npm/onnxruntime-common@1.31.0-dev.20260911-2a43ec07e",
+            "UID": "642052d7358858bf"
+          },
+          "Version": "1.31.0-dev.20260911-2a43ec07e",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7023,
+              "EndLine": 7028
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "onnxruntime-node@1.30.0",
+          "Name": "onnxruntime-node",
+          "Identifier": {
+            "PURL": "pkg:npm/onnxruntime-node@1.30.0",
+            "UID": "cf84daca2f8d452d"
+          },
+          "Version": "1.30.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "adm-zip@0.6.1",
+            "global-agent@4.1.8",
+            "onnxruntime-common@1.30.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6992,
+              "EndLine": 7008
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "onnxruntime-web@1.31.0-dev.20260914-8d85527a0",
+          "Name": "onnxruntime-web",
+          "Identifier": {
+            "PURL": "pkg:npm/onnxruntime-web@1.31.0-dev.20260914-8d85527a0",
+            "UID": "27e528a16e4ab1c5"
+          },
+          "Version": "1.31.0-dev.20260914-8d85527a0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "flatbuffers@25.9.23",
+            "guid-typescript@1.0.9",
+            "long@5.3.2",
+            "onnxruntime-common@1.31.0-dev.20260911-2a43ec07e",
+            "platform@1.3.6",
+            "protobufjs@7.6.6"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7009,
+              "EndLine": 7022
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "pbf@5.2.0",
+          "Name": "pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/pbf@5.2.0",
+            "UID": "5ba150e22fc09b6e"
+          },
+          "Version": "5.2.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "protocol-buffers-schema@3.6.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7095,
+              "EndLine": 7106
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "platform@1.3.6",
+          "Name": "platform",
+          "Identifier": {
+            "PURL": "pkg:npm/platform@1.3.6",
+            "UID": "7144eca51626fc33"
+          },
+          "Version": "1.3.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7137,
+              "EndLine": 7142
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "potpack@2.1.0",
+          "Name": "potpack",
+          "Identifier": {
+            "PURL": "pkg:npm/potpack@2.1.0",
+            "UID": "ea11a8d3ae5646d8"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7344,
+              "EndLine": 7349
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "protobufjs@7.6.6",
+          "Name": "protobufjs",
+          "Identifier": {
+            "PURL": "pkg:npm/protobufjs@7.6.6",
+            "UID": "966b380a73275fab"
+          },
+          "Version": "7.6.6",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@protobufjs/aspromise@1.1.2",
+            "@protobufjs/base64@1.1.2",
+            "@protobufjs/codegen@2.0.5",
+            "@protobufjs/eventemitter@1.1.1",
+            "@protobufjs/fetch@1.1.1",
+            "@protobufjs/float@1.0.2",
+            "@protobufjs/path@1.1.2",
+            "@protobufjs/pool@1.1.0",
+            "@protobufjs/utf8@1.1.2",
+            "@types/node@22.20.5",
+            "long@5.3.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7379,
+              "EndLine": 7401
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "protocol-buffers-schema@3.6.1",
+          "Name": "protocol-buffers-schema",
+          "Identifier": {
+            "PURL": "pkg:npm/protocol-buffers-schema@3.6.1",
+            "UID": "33573739fc11951f"
+          },
+          "Version": "3.6.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7402,
+              "EndLine": 7407
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "quickselect@3.0.0",
+          "Name": "quickselect",
+          "Identifier": {
+            "PURL": "pkg:npm/quickselect@3.0.0",
+            "UID": "3b99d501a8b442df"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7456,
+              "EndLine": 7461
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "require-from-string@2.0.2",
+          "Name": "require-from-string",
+          "Identifier": {
+            "PURL": "pkg:npm/require-from-string@2.0.2",
+            "UID": "b7febded9561b6ce"
+          },
+          "Version": "2.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7665,
+              "EndLine": 7673
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "rw@1.3.3",
+          "Name": "rw",
+          "Identifier": {
+            "PURL": "pkg:npm/rw@1.3.3",
+            "UID": "69f50e8949ab3026"
+          },
+          "Version": "1.3.3",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7777,
+              "EndLine": 7782
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "scheduler@0.23.2",
+          "Name": "scheduler",
+          "Identifier": {
+            "PURL": "pkg:npm/scheduler@0.23.2",
+            "UID": "715a8c5d95d2d84e"
+          },
+          "Version": "0.23.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "loose-envify@1.4.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7851,
+              "EndLine": 7859
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "semver@7.8.6",
+          "Name": "semver",
+          "Identifier": {
+            "PURL": "pkg:npm/semver@7.8.6",
+            "UID": "5f038a8b0c342b69"
+          },
+          "Version": "7.8.6",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5756,
+              "EndLine": 5767
+            },
+            {
+              "StartLine": 8020,
+              "EndLine": 8031
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "serialize-error@8.1.0",
+          "Name": "serialize-error",
+          "Identifier": {
+            "PURL": "pkg:npm/serialize-error@8.1.0",
+            "UID": "8645230191c5a03e"
+          },
+          "Version": "8.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "type-fest@0.20.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7870,
+              "EndLine": 7884
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "set-value@2.0.1",
+          "Name": "set-value",
+          "Identifier": {
+            "PURL": "pkg:npm/set-value@2.0.1",
+            "UID": "9c837a6d173a85be"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "extend-shallow@2.0.1",
+            "is-extendable@0.1.1",
+            "is-plain-object@2.0.4",
+            "split-string@3.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7956,
+              "EndLine": 7970
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sharp@0.35.5",
+          "Name": "sharp",
+          "Identifier": {
+            "PURL": "pkg:npm/sharp@0.35.5",
+            "UID": "da8bdf74516214bc"
+          },
+          "Version": "0.35.5",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@img/colour@1.1.0",
+            "@img/sharp-darwin-arm64@0.35.5",
+            "@img/sharp-darwin-x64@0.35.5",
+            "@img/sharp-freebsd-wasm32@0.35.5",
+            "@img/sharp-libvips-darwin-arm64@1.3.4",
+            "@img/sharp-libvips-darwin-x64@1.3.4",
+            "@img/sharp-libvips-linux-arm64@1.3.4",
+            "@img/sharp-libvips-linux-arm@1.3.4",
+            "@img/sharp-libvips-linux-ppc64@1.3.4",
+            "@img/sharp-libvips-linux-riscv64@1.3.4",
+            "@img/sharp-libvips-linux-s390x@1.3.4",
+            "@img/sharp-libvips-linux-x64@1.3.4",
+            "@img/sharp-libvips-linuxmusl-arm64@1.3.4",
+            "@img/sharp-libvips-linuxmusl-x64@1.3.4",
+            "@img/sharp-linux-arm64@0.35.5",
+            "@img/sharp-linux-arm@0.35.5",
+            "@img/sharp-linux-ppc64@0.35.5",
+            "@img/sharp-linux-riscv64@0.35.5",
+            "@img/sharp-linux-s390x@0.35.5",
+            "@img/sharp-linux-x64@0.35.5",
+            "@img/sharp-linuxmusl-arm64@0.35.5",
+            "@img/sharp-linuxmusl-x64@0.35.5",
+            "@img/sharp-webcontainers-wasm32@0.35.5",
+            "@img/sharp-win32-arm64@0.35.5",
+            "@img/sharp-win32-ia32@0.35.5",
+            "@img/sharp-win32-x64@0.35.5",
+            "detect-libc@2.1.2",
+            "semver@7.8.6"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7971,
+              "EndLine": 8019
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sort-asc@0.2.0",
+          "Name": "sort-asc",
+          "Identifier": {
+            "PURL": "pkg:npm/sort-asc@0.2.0",
+            "UID": "51c265d5f49d6a5a"
+          },
+          "Version": "0.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8118,
+              "EndLine": 8126
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sort-desc@0.2.0",
+          "Name": "sort-desc",
+          "Identifier": {
+            "PURL": "pkg:npm/sort-desc@0.2.0",
+            "UID": "409beeaa091d853f"
+          },
+          "Version": "0.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8127,
+              "EndLine": 8135
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sort-object@3.0.3",
+          "Name": "sort-object",
+          "Identifier": {
+            "PURL": "pkg:npm/sort-object@3.0.3",
+            "UID": "8600ac58ff3751db"
+          },
+          "Version": "3.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "bytewise@1.1.0",
+            "get-value@2.0.6",
+            "is-extendable@0.1.1",
+            "sort-asc@0.2.0",
+            "sort-desc@0.2.0",
+            "union-value@1.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8136,
+              "EndLine": 8152
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "split-string@3.1.0",
+          "Name": "split-string",
+          "Identifier": {
+            "PURL": "pkg:npm/split-string@3.1.0",
+            "UID": "9e666ce454763f28"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "extend-shallow@3.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8194,
+              "EndLine": 8205
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tinyqueue@3.0.0",
+          "Name": "tinyqueue",
+          "Identifier": {
+            "PURL": "pkg:npm/tinyqueue@3.0.0",
+            "UID": "afaf2991e0936960"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8615,
+              "EndLine": 8620
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tslib@2.9.1",
+          "Name": "tslib",
+          "Identifier": {
+            "PURL": "pkg:npm/tslib@2.9.1",
+            "UID": "ed89a4afb87e2c2b"
+          },
+          "Version": "2.9.1",
+          "Licenses": [
+            "0BSD"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8687,
+              "EndLine": 8692
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "type-fest@0.20.2",
+          "Name": "type-fest",
+          "Identifier": {
+            "PURL": "pkg:npm/type-fest@0.20.2",
+            "UID": "3cf8fce99d9ba2bd"
+          },
+          "Version": "0.20.2",
+          "Licenses": [
+            "(MIT OR CC0-1.0)"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7885,
+              "EndLine": 7896
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "typewise@1.0.3",
+          "Name": "typewise",
+          "Identifier": {
+            "PURL": "pkg:npm/typewise@1.0.3",
+            "UID": "2b454c4c1027c3c6"
+          },
+          "Version": "1.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "typewise-core@1.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8797,
+              "EndLine": 8805
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "typewise-core@1.2.0",
+          "Name": "typewise-core",
+          "Identifier": {
+            "PURL": "pkg:npm/typewise-core@1.2.0",
+            "UID": "6a51328d7abf12dc"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8806,
+              "EndLine": 8811
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "undici-types@6.21.0",
+          "Name": "undici-types",
+          "Identifier": {
+            "PURL": "pkg:npm/undici-types@6.21.0",
+            "UID": "4429a3f210013834"
+          },
+          "Version": "6.21.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8841,
+              "EndLine": 8846
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "union-value@1.0.1",
+          "Name": "union-value",
+          "Identifier": {
+            "PURL": "pkg:npm/union-value@1.0.1",
+            "UID": "f94ba04ee82b19cf"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "arr-union@3.1.0",
+            "get-value@2.0.6",
+            "is-extendable@0.1.1",
+            "set-value@2.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8891,
+              "EndLine": 8905
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-core@7.4.1",
+          "Name": "workbox-core",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-core@7.4.1",
+            "UID": "59f3ddfdba7be14c"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 9464,
+              "EndLine": 9469
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-strategies@7.4.1",
+          "Name": "workbox-strategies",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-strategies@7.4.1",
+            "UID": "b8f11562976eec1b"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "workbox-core@7.4.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 9549,
+              "EndLine": 9557
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "zustand@5.1.0",
+          "Name": "zustand",
+          "Identifier": {
+            "PURL": "pkg:npm/zustand@5.1.0",
+            "UID": "c42962ba293250ac"
+          },
+          "Version": "5.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@18.3.31",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 9611,
+              "EndLine": 9639
+            }
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    },
+    {
+      "Target": "backend/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 26,
+        "Failures": 1
+      },
+      "Misconfigurations": [
+        {
+          "Type": "Dockerfile Security Check",
+          "ID": "DS-0026",
+          "Title": "No HEALTHCHECK defined",
+          "Description": "You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.",
+          "Message": "Add HEALTHCHECK instruction in your Dockerfile",
+          "Namespace": "builtin.dockerfile.DS026",
+          "Query": "data.builtin.dockerfile.DS026.deny",
+          "Resolution": "Add HEALTHCHECK instruction in Dockerfile",
+          "Severity": "LOW",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/ds-0026",
+          "References": [
+            "https://blog.aquasec.com/docker-security-best-practices",
+            "https://avd.aquasec.com/misconfig/ds-0026"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "Dockerfile",
+            "Service": "general"
+          }
+        }
+      ]
+    },
+    {
+      "Target": "backend/postgres.Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 25,
+        "Failures": 2
+      },
+      "Misconfigurations": [
+        {
+          "Type": "Dockerfile Security Check",
+          "ID": "DS-0002",
+          "Title": "Image user should not be 'root'",
+          "Description": "Running containers with 'root' user can lead to a container escape situation. It is a best practice to run containers as non-root users, which can be done by adding a 'USER' statement to the Dockerfile.",
+          "Message": "Specify at least 1 USER command in Dockerfile with non-root user as argument",
+          "Namespace": "builtin.dockerfile.DS002",
+          "Query": "data.builtin.dockerfile.DS002.deny",
+          "Resolution": "Add 'USER \u003cnon root user name\u003e' line to the Dockerfile",
+          "Severity": "HIGH",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/ds-0002",
+          "References": [
+            "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/",
+            "https://avd.aquasec.com/misconfig/ds-0002"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "Dockerfile",
+            "Service": "general"
+          }
+        },
+        {
+          "Type": "Dockerfile Security Check",
+          "ID": "DS-0026",
+          "Title": "No HEALTHCHECK defined",
+          "Description": "You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.",
+          "Message": "Add HEALTHCHECK instruction in your Dockerfile",
+          "Namespace": "builtin.dockerfile.DS026",
+          "Query": "data.builtin.dockerfile.DS026.deny",
+          "Resolution": "Add HEALTHCHECK instruction in Dockerfile",
+          "Severity": "LOW",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/ds-0026",
+          "References": [
+            "https://blog.aquasec.com/docker-security-best-practices",
+            "https://avd.aquasec.com/misconfig/ds-0026"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "Dockerfile",
+            "Service": "general"
+          }
+        }
+      ]
+    },
+    {
+      "Target": "frontend/Dockerfile",
+      "Class": "config",
+      "Type": "dockerfile",
+      "MisconfSummary": {
+        "Successes": 26,
+        "Failures": 1
+      },
+      "Misconfigurations": [
+        {
+          "Type": "Dockerfile Security Check",
+          "ID": "DS-0026",
+          "Title": "No HEALTHCHECK defined",
+          "Description": "You should add HEALTHCHECK instruction in your docker container images to perform the health check on running containers.",
+          "Message": "Add HEALTHCHECK instruction in your Dockerfile",
+          "Namespace": "builtin.dockerfile.DS026",
+          "Query": "data.builtin.dockerfile.DS026.deny",
+          "Resolution": "Add HEALTHCHECK instruction in Dockerfile",
+          "Severity": "LOW",
+          "PrimaryURL": "https://avd.aquasec.com/misconfig/ds-0026",
+          "References": [
+            "https://blog.aquasec.com/docker-security-best-practices",
+            "https://avd.aquasec.com/misconfig/ds-0026"
+          ],
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "Dockerfile",
+            "Service": "general"
+          }
+        }
+      ]
+    }
+  ]
+}

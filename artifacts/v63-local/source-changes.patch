@@ -1,0 +1,1784 @@
+--- a/frontend/Caddyfile
++++ b/frontend/Caddyfile
+@@ -3,7 +3,7 @@
+ 	header {
+ 		X-Content-Type-Options nosniff
+ 		Referrer-Policy strict-origin-when-cross-origin
+-		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
++		Permissions-Policy "geolocation=(self), camera=(), microphone=(self)"
+ 		X-Frame-Options DENY
+ 		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'"
+ 	}
+@@ -20,7 +20,7 @@
+ 		max_size 924000
+ 	}
+ 
+-	@api path /api/* /ws/* /docs /redoc /openapi.json
++	@api path /api/* /ws/* /healthz /docs /redoc /openapi.json
+ 	handle @api {
+ 		# Session JWTs use X-Session-Token so gateway HTTP Basic Authorization headers stay isolated.
+ 		reverse_proxy api:8000 {
+--- a/frontend/src/AppContext.tsx
++++ b/frontend/src/AppContext.tsx
+@@ -1,3 +1,4 @@
++import { remainingWeatherCheckpoints } from "./previewPlayback"
+ import {
+   createContext,
+   useCallback,
+@@ -50,9 +51,7 @@
+   type OperatorSession,
+ } from './authSession'
+ import {
+-  classifyConnectivityMode,
+   diagnoseConnection,
+-  probeApiHealth,
+   type ConnectionDiagnostic,
+   type LocalDatabaseState,
+   type OperatingConnectivityMode,
+@@ -600,9 +599,7 @@
+   useEffect(() => {
+     const onOnline = () => {
+       setOnline(true)
+-      void probeApiHealth(2500).then(({ ok, latencyMs }) => {
+-        setConnectivityMode(classifyConnectivityMode({ navigatorOnline: true, apiReachable: ok, probeLatencyMs: latencyMs, consecutiveFailures: ok ? 0 : 1 }))
+-      })
++      setConnectivityMode('DEGRADED_CONNECTION')
+     }
+     const onOffline = () => {
+       setOnline(false)
+@@ -990,17 +987,21 @@
+     const controller = new AbortController()
+     let timer = 0
+     let inFlight = false
++    let generation = 0
++    let activeRequest: AbortController | null = null
+     const load = async () => {
+       if (inFlight || controller.signal.aborted) return
+       inFlight = true
+       const request = new AbortController()
++      activeRequest = request
++      const startedGeneration = generation
+       const cancel = () => request.abort()
+       controller.signal.addEventListener('abort', cancel, { once: true })
+       const deadline = window.setTimeout(cancel, 9000)
+       const tProbe0 = performance.now()
+       try {
+         const state = await api('/api/v1/status', isStatus, { signal: request.signal })
+-        if (controller.signal.aborted || request.signal.aborted) return
++        if (controller.signal.aborted || request.signal.aborted || generation !== startedGeneration) return
+         const probeMs = Math.round(performance.now() - tProbe0)
+         consecutiveApiFailuresRef.current = 0
+         setStatus(state)
+@@ -1017,7 +1018,7 @@
+         setConnectionDiagnostic(diag)
+         setPoll((v) => v + 1)
+       } catch (err) {
+-        if (!controller.signal.aborted) {
++        if (!controller.signal.aborted && generation === startedGeneration) {
+           consecutiveApiFailuresRef.current += 1
+           const msg = err instanceof Error ? err.message : 'API unavailable'
+           const statusMatch = msg.match(/HTTP\s*(\d{3})/i)
+@@ -1041,19 +1042,25 @@
+         clearTimeout(deadline)
+         controller.signal.removeEventListener('abort', cancel)
+         inFlight = false
+-        if (!controller.signal.aborted) timer = window.setTimeout(() => void load(), 12_000)
++        activeRequest = null
++        if (!controller.signal.aborted) timer = window.setTimeout(() => void load(), generation === startedGeneration ? 12_000 : 0)
+       }
+     }
+     void load()
+     const onRestoreOnline = () => {
++      generation++
++      activeRequest?.abort()
+       clearTimeout(timer)
+       void load()
+     }
++    const onLostConnection = () => { generation++; activeRequest?.abort() }
++    window.addEventListener('offline', onLostConnection)
+     window.addEventListener('online', onRestoreOnline)
+     return () => {
+       controller.abort()
+       clearTimeout(timer)
+       window.removeEventListener('online', onRestoreOnline)
++      window.removeEventListener('offline', onLostConnection)
+     }
+   }, [])
+ 
+@@ -1359,11 +1366,16 @@
+   // Sync offline junctions & licensed imagery when backend connectivity is available
+   useEffect(() => {
+     if (connectivityMode !== 'ONLINE') return
+-    void syncOfflineJunctionsAndImagery().then(({ junctions, imagery }) => {
+-      if (junctions.length > 0) setOfflineJunctions(junctions)
+-      if (imagery.length > 0) setOfflineImagery(imagery)
++    const controller = new AbortController()
++    const refresh = () => void syncOfflineJunctionsAndImagery(controller.signal).then(({ junctions, imagery }) => {
++      if (controller.signal.aborted) return
++      setOfflineJunctions(junctions)
++      setOfflineImagery(imagery)
+     })
+-  }, [connectivityMode, poll])
++    refresh()
++    const timer = window.setInterval(refresh, 15 * 60_000)
++    return () => { controller.abort(); window.clearInterval(timer) }
++  }, [connectivityMode])
+ 
+   // Keep planned steps prepared on any route ready state so Complete Journey Preview works without live GPS
+   useEffect(() => {
+@@ -1418,25 +1430,8 @@
+       try {
+         const checkpoints: Array<{ label: string; lon: number; lat: number; eta_offset_sec: number }> = []
+         if (activeRouteEdges.length > 0) {
+-          const totalEta = activeRouteEdges.reduce((a, e) => a + e.travelSec, 0)
+-          const firstPt = activeRouteEdges[0].coords[0]
+-          const q1Edge = activeRouteEdges[Math.floor(activeRouteEdges.length * 0.35)]
+-          const q2Edge = activeRouteEdges[Math.floor(activeRouteEdges.length * 0.7)]
+-          const lastEdge = activeRouteEdges[activeRouteEdges.length - 1]
+-          const lastPt = lastEdge.coords[lastEdge.coords.length - 1]
+-          checkpoints.push({ label: `${origin} / Start`, lon: firstPt[0], lat: firstPt[1], eta_offset_sec: 0 })
+-          if (q1Edge?.coords[0]) {
+-            checkpoints.push({ label: 'Corridor Segment 1', lon: q1Edge.coords[0][0], lat: q1Edge.coords[0][1], eta_offset_sec: Math.round(activeRouteEdges.slice(0, Math.floor(activeRouteEdges.length * 0.35)).reduce((sum, e) => sum + e.travelSec, 0)) })
+-          }
+-          if (q2Edge?.coords[0]) {
+-            checkpoints.push({ label: 'Mountain / Mid Pass', lon: q2Edge.coords[0][0], lat: q2Edge.coords[0][1], eta_offset_sec: Math.round(activeRouteEdges.slice(0, Math.floor(activeRouteEdges.length * 0.7)).reduce((sum, e) => sum + e.travelSec, 0)) })
+-          }
+-          checkpoints.push({
+-            label: customDestLabel ?? destination,
+-            lon: lastPt[0],
+-            lat: lastPt[1],
+-            eta_offset_sec: Math.round(totalEta),
+-          })
++          const current = navigating && navProgress?.locationValid && !navProgress.offRoute ? navProgress : null
++          checkpoints.push(...remainingWeatherCheckpoints(activeRouteEdges,current?{edgeIndex:current.currentEdgeIndex??0,fraction:current.lastEdgeT??0,arrived:current.arrived}:null,origin,customDestLabel??destination))
+         } else if (gpsState.latestFix) {
+           checkpoints.push({ label: 'Current Location', lon: gpsState.latestFix.lon, lat: gpsState.latestFix.lat, eta_offset_sec: 0 })
+         }
+@@ -1450,7 +1445,7 @@
+         if (!controller.signal.aborted) setWeatherLoading(false)
+       }
+     },
+-    [activeRouteEdges, connectivityMode, customDestLabel, destination, gpsState.latestFix, origin],
++    [activeRouteEdges, connectivityMode, customDestLabel, destination, gpsState.latestFix, origin, navigating, navProgress],
+   )
+ 
+   // Refresh corridor weather automatically on route change or reconnect without restarting journey
+@@ -1469,6 +1464,12 @@
+     if (contextChanged) setCorridorWeather(null)
+     void refreshCorridorWeather(false)
+   }, [activeRouteEdges, connectivityMode, origin, destination, refreshCorridorWeather])
++  const latestWeatherRefresh = useRef(refreshCorridorWeather)
++  latestWeatherRefresh.current = refreshCorridorWeather
++  useEffect(() => {
++    const timer = window.setInterval(() => { void latestWeatherRefresh.current(false) }, (connectivityMode === 'ONLINE' ? 15 : 1) * 60_000)
++    return () => window.clearInterval(timer)
++  }, [connectivityMode])
+   useEffect(() => () => weatherRequestRef.current?.abort(), [])
+ 
+   const openPreview = useCallback(
+@@ -1632,6 +1633,7 @@
+     setPreviewActive(false)
+     setPreviewPlaying(false)
+     setNavigationPaused(false)
++    navigatingRef.current = true
+     setNavigating(true)
+     setFollowLocation(true)
+     setCameraMode((prev) => (prev === 'overview' || prev === 'free' ? 'heading_up' : prev))
+--- a/frontend/src/MapCanvas.tsx
++++ b/frontend/src/MapCanvas.tsx
+@@ -237,6 +237,42 @@
+       })
+     }
+   }, [operations, fastest, detour, remaining, completed, enabled])
++  return null
++}
++
++/** Read-only, local browser-test observation; enabled explicitly with ?audit=1.
++ * Does not mutate map, location, authentication, navigation or network state. */
++const MAP_AUDIT_ENABLED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('audit') === '1'
++function MapAuditBridge({planned}: {planned: GeoJSON.FeatureCollection}) {
++  const {operations}=useMap()
++  useEffect(()=>{
++    if (!operations || !MAP_AUDIT_ENABLED) return
++    const map=operations.getMap(), container=map.getContainer()
++    const observe=(event: Event)=>{
++      const detail=(event as CustomEvent<{result?:unknown}>).detail
++      if (!detail) return
++      try {
++        const ids=['primary-route-line','completed-route-line','service-points-circle','service-clusters','traffic-signals-dot']
++        const layers=ids.filter(id=>map.getLayer(id))
++        const rendered=layers.length ? map.queryRenderedFeatures({layers}) : []
++        const counts=Object.fromEntries(ids.map(id=>[id,rendered.filter(f=>f.layer.id===id).length]))
++        const servicePoints=rendered.filter(f=>f.layer.id==='service-points-circle' && f.geometry.type==='Point').map(f=>{
++          const coord=(f.geometry as GeoJSON.Point).coordinates
++          const point=map.project([coord[0],coord[1]])
++          return {placeId:f.properties?.placeId,layerKey:f.properties?.layerKey,x:point.x,y:point.y}
++        })
++        const center=map.getCenter()
++        const snapshot={counts,servicePoints,center:[center.lng,center.lat],planned:planned.features.filter(f=>f.geometry.type==='LineString').map(f=>(f.geometry as GeoJSON.LineString).coordinates)}
++        const source=map.getSource('nearby-services') as GeoJSONSource | undefined
++        const clusterIds=[...new Set(rendered.filter(f=>f.layer.id==='service-clusters').map(f=>Number(f.properties?.cluster_id)).filter(Number.isFinite))].slice(0,30)
++        detail.result=Promise.all(clusterIds.map(async id=>{
++          try {return (await source?.getClusterLeaves(id,1,0))?.[0]?.properties?.layerKey ?? null} catch {return null}
++        })).then(clusterCategories=>({...snapshot,clusterCategories}))
++      } catch {detail.result=null}
++    }
++    container.addEventListener('routeshield:inspect-map',observe)
++    return ()=>container.removeEventListener('routeshield:inspect-map',observe)
++  },[operations,planned])
+   return null
+ }
+ 
+@@ -810,6 +846,7 @@
+               role="img"
+               title={`My location (±${Math.round(userFix.accuracyM)}m, ${userFix.source})`}
+               aria-label="Current device location"
++              data-lon={userFix.lon} data-lat={userFix.lat} data-fix-timestamp={userFix.timestampMs}
+               className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--surface)] bg-[var(--location-selected)] shadow-[var(--shadow-md)]"
+               style={{
+                 transform: `rotate(${Math.round(headingArrowDeg ?? userFix.headingDeg ?? 0)}deg)`,
+@@ -824,6 +861,7 @@
+         )}
+ 
+         {children}
++        <MapAuditBridge planned={primaryRouteData} />
+         <FitRoute
+           fastest={fastest}
+           detour={detour}
+--- a/frontend/src/buildInfo.ts
++++ b/frontend/src/buildInfo.ts
+@@ -3,7 +3,7 @@
+ declare const __BUILD_TIME__: string | undefined;
+ 
+ export const APP_BUILD_INFO = {
+-  version: typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "6.2.1",
+-  commit: typeof __BUILD_COMMIT__ !== "undefined" ? __BUILD_COMMIT__ : "v6.2.1-rc",
++  version: typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "6.3.0",
++  commit: typeof __BUILD_COMMIT__ !== "undefined" ? __BUILD_COMMIT__ : "v6.3.0-rc",
+   builtAt: typeof __BUILD_TIME__ !== "undefined" ? __BUILD_TIME__ : "development",
+ } as const;
+--- a/frontend/src/components/MapHomeView.tsx
++++ b/frontend/src/components/MapHomeView.tsx
+@@ -25,8 +25,8 @@
+ import { OperationsMap, type MapCameraActions } from '../MapCanvas'
+ import { nearestHubForPosition, type PlaceSearchResult } from '../placeSearch'
+ import { QUICK_SERVICE_GROUPS, SERVICE_LAYER_CATALOG, matchPlaceToServiceLayer } from '../serviceLayersCatalog'
+-import { samplePreview } from '../previewPlayback'
+-import { buildCorridorSegments, isNearCorridor } from '../serviceGeometry'
++import { samplePreview, splitJourney } from '../previewPlayback'
++import { buildCorridorSegments, isNearCorridor, isAheadOnRoute, buildRouteProjectionIndex } from '../serviceGeometry'
+ import { Button, cn, MapBoundary, StatusTag } from '../ui'
+ import { AssistantPanel } from './AssistantPanel'
+ import { RouteSheet } from './RouteSheet'
+@@ -224,13 +224,11 @@
+     if (activeRouteEdges.length === 0) {
+       return { completedRoute: empty, remainingRoute: empty, highlightedSegment: empty }
+     }
+-    const splitIdx = previewActive
+-      ? Math.max(0, Math.min(activeRouteEdges.length, steps[previewStepIndex]?.kind === "arrive" ? activeRouteEdges.length : (steps[previewStepIndex]?.startEdgeIndex ?? 0)))
+-      : navProgress?.sessionState === "ARRIVED" && navigating
+-        ? activeRouteEdges.length
+-        : navigating ? Math.max(0, Math.min(activeRouteEdges.length, navProgress?.currentEdgeIndex ?? 0)) : 0
+-    const comp = splitIdx > 0 ? edgesToFeatureCollection(activeRouteEdges.slice(0, splitIdx)) : empty
+-    const rem = edgesToFeatureCollection(activeRouteEdges.slice(splitIdx))
++    const splitIdx = previewActive ? previewPosition?.edgeIndex ?? 0 : navigating ? (navProgress?.arrived ? activeRouteEdges.length : navProgress?.currentEdgeIndex ?? 0) : 0
++    const fraction = previewActive ? previewPosition?.edgeFraction ?? 0 : navigating ? navProgress?.lastEdgeT ?? 0 : 0
++    const split = splitJourney(activeRouteEdges,splitIdx,fraction)
++    const comp = edgesToFeatureCollection(split.completed)
++    const rem = edgesToFeatureCollection(split.remaining)
+     const focusStep = previewActive ? steps[previewStepIndex] : (navigating ? navProgress?.activeStep : null)
+     const hl = focusStep
+       ? edgesToFeatureCollection(
+@@ -241,7 +239,9 @@
+         )
+       : empty
+     return { completedRoute: comp, remainingRoute: rem, highlightedSegment: hl }
+-  }, [activeRouteEdges, navProgress?.activeStep, navProgress?.currentEdgeIndex, navProgress?.sessionState, navigating, previewActive, previewStepIndex, steps])
++  }, [activeRouteEdges, navProgress?.activeStep, navProgress?.currentEdgeIndex, navProgress?.sessionState, navProgress?.lastEdgeT, navProgress?.arrived, navigating, previewActive, previewStepIndex, previewPosition, steps])
++
++  const projectionIndex = useMemo(() => serviceLayerScope === 'ahead' ? buildRouteProjectionIndex(activeRouteEdges) : [], [activeRouteEdges,serviceLayerScope])
+ 
+   const loadedLayerCounts = useMemo<Record<ServiceLayerKey, number>>(() => {
+     const counts = Object.fromEntries(SERVICE_LAYER_CATALOG.map((c) => [c.key, 0])) as Record<ServiceLayerKey, number>
+@@ -264,8 +264,7 @@
+       return { servicesGeoJson: { type: 'FeatureCollection', features: [] }, matchingServicesTotal: 0 }
+     }
+     const routeSegments = serviceLayerScope === 'along_route' ? buildCorridorSegments(activeRouteEdges) : []
+-    const startEdgeIdx = navProgress?.currentEdgeIndex ?? 0
+-    const aheadSegments = serviceLayerScope === 'ahead' ? buildCorridorSegments(activeRouteEdges.slice(startEdgeIdx)) : []
++    const startEdgeIdx = navigating ? navProgress?.currentEdgeIndex ?? 0 : 0
+     const destPt =
+       activeRouteEdges.length > 0
+         ? activeRouteEdges[activeRouteEdges.length - 1].coords.slice(-1)[0]
+@@ -287,7 +286,7 @@
+       } else if (serviceLayerScope === 'nearby') {
+         keep = approxDistM(p.lon, p.lat, anchorPt[0], anchorPt[1]) <= 20_000
+       } else if (serviceLayerScope === 'ahead') {
+-        keep = isNearCorridor([p.lon, p.lat], aheadSegments)
++        keep = isAheadOnRoute([p.lon, p.lat], projectionIndex, navigating && navProgress?.arrived ? activeRouteEdges.length : startEdgeIdx, navigating ? navProgress?.lastEdgeT ?? 0 : 0)
+       } else if (serviceLayerScope === 'along_route') {
+         keep = isNearCorridor([p.lon, p.lat], routeSegments)
+       }
+@@ -312,23 +311,27 @@
+       servicesGeoJson: { type: 'FeatureCollection', features },
+       matchingServicesTotal: matchedTotal,
+     }
+-  }, [activeRouteEdges, destination, gpsState.latestFix, navProgress?.currentEdgeIndex, origin, placesIndex, serviceLayerScope, serviceLayers, viewport])
++  }, [activeRouteEdges, destination, gpsState.latestFix, navProgress?.currentEdgeIndex, navProgress?.lastEdgeT, navProgress?.arrived, navigating, projectionIndex, origin, placesIndex, serviceLayerScope, serviceLayers, viewport])
+ 
+   const trafficSignalsGeoJson = useMemo<GeoJSON.FeatureCollection>(() => {
+     if (!serviceLayers.traffic_signals || offlineJunctions.length === 0) {
+       return { type: 'FeatureCollection', features: [] }
+     }
++    const routeSegments = serviceLayerScope === 'along_route' ? buildCorridorSegments(activeRouteEdges) : []
++    const dest = activeRouteEdges.at(-1)?.coords.at(-1) ?? hubs[destination]
++    const anchor = gpsState.latestFix ? [gpsState.latestFix.lon,gpsState.latestFix.lat] : hubs[origin]
++    const inScope = (j: {lon:number;lat:number}) => serviceLayerScope === 'viewport' ? j.lon >= viewport[0] && j.lon <= viewport[2] && j.lat >= viewport[1] && j.lat <= viewport[3] : serviceLayerScope === 'near_destination' ? approxDistM(j.lon,j.lat,dest[0],dest[1]) <= 15000 : serviceLayerScope === 'nearby' ? approxDistM(j.lon,j.lat,anchor[0],anchor[1]) <= 20000 : serviceLayerScope === 'ahead' ? isAheadOnRoute([j.lon,j.lat],projectionIndex,navigating && navProgress?.arrived ? activeRouteEdges.length : navigating ? navProgress?.currentEdgeIndex ?? 0 : 0,navigating ? navProgress?.lastEdgeT ?? 0 : 0) : isNearCorridor([j.lon,j.lat],routeSegments)
+     return {
+       type: 'FeatureCollection',
+       features: offlineJunctions
+-        .filter((j) => j.control_type === 'traffic_signals' || j.control_type === 'stop')
++        .filter((j) => (j.control_type === 'traffic_signals' || j.control_type === 'stop') && inScope(j))
+         .map((j) => ({
+           type: 'Feature',
+           properties: { id: j.id, control_type: j.control_type, name: j.name || j.control_type },
+           geometry: { type: 'Point', coordinates: [j.lon, j.lat] },
+         })),
+     }
+-  }, [offlineJunctions, serviceLayers.traffic_signals])
++  }, [offlineJunctions, serviceLayers.traffic_signals, serviceLayerScope, activeRouteEdges, navProgress?.currentEdgeIndex, navProgress?.lastEdgeT, navProgress?.arrived, navigating, projectionIndex, destination, origin, gpsState.latestFix, viewport])
+ 
+   const fastestGeo = useMemo<Features>(() => {
+     if (offlineRoute?.fastest.edges.length) return edgesToFeatureCollection(offlineRoute.fastest.edges)
+--- a/frontend/src/components/RouteSheet.tsx
++++ b/frontend/src/components/RouteSheet.tsx
+@@ -24,7 +24,8 @@
+ import { hubNames, type Hub, type RoutingMode } from '../api'
+ import { discoverServicesAlongRoute } from '../routeServiceDiscovery'
+ import { samplePreview } from '../previewPlayback'
+-import { computePreviewStepMetrics } from '../turnByTurn'
++import { computePreviewStepMetrics, type TurnStep } from '../turnByTurn'
++import { fetchVerifiedPhoto } from '../verifiedPhoto'
+ import { Button, cn, StatusTag } from '../ui'
+ import { JunctionDiagramSvg } from './JunctionDiagramSvg'
+ 
+@@ -40,6 +41,25 @@
+   } catch {
+     return '—'
+   }
++}
++
++function JunctionPhoto({photo}: {photo: NonNullable<TurnStep['verifiedPhoto']>}) {
++  const [image, setImage] = useState<string | null>(null)
++  useEffect(() => {
++    const controller = new AbortController()
++    let url: string | null = null
++    setImage(null)
++    void fetchVerifiedPhoto(photo.url,photo.sha256,controller.signal).then(blob=>{
++      if (!blob || controller.signal.aborted) return
++      url=URL.createObjectURL(blob)
++      setImage(url)
++    })
++    return () => { controller.abort(); if(url) URL.revokeObjectURL(url) }
++  },[photo.url,photo.sha256])
++  return image ? <figure className="rounded border border-[var(--border)] p-2 text-[11px]">
++    <img src={image} onError={()=>setImage(null)} alt="Verified street-level junction reference" className="w-full max-h-48 object-contain rounded" />
++    <figcaption>{photo.attribution} · {photo.source} · {photo.license} · {photo.captureDate}</figcaption>
++  </figure> : <div className="text-[11px] text-[var(--text-secondary)]">Verified photo unavailable; using the topology diagram.</div>
+ }
+ 
+ export function RouteSheet({ compact = false }: { compact?: boolean }) {
+@@ -141,7 +161,7 @@
+       corridorWeather?.freshness === 'live'
+         ? 'Live weather'
+         : corridorWeather?.freshness === 'cached'
+-          ? `Cached weather (${corridorWeather.cachedAgeMin ?? 0} min ago)`
++          ? `Cached weather (${corridorWeather.cachedAgeMin === undefined ? "age unknown" : `${corridorWeather.cachedAgeMin} min ago`})`
+           : corridorWeather?.freshness === 'live_and_cached'
+             ? 'Live + cached'
+             : 'Weather unavailable offline'
+@@ -275,12 +295,7 @@
+ 
+         <div className="text-[11px] text-[var(--text-secondary)]">Planned arrival if starting here now: {formatClockTime(previewMetrics.estimatedArrivalTimeMs)} · Accelerated preview, not live tracking.</div>
+         {pStep.verifiedPhoto ? (
+-          <div className="rounded border border-[var(--border)] bg-[var(--surface)] p-2 text-[11px]">
+-            <div className="font-medium text-[var(--text-primary)]">Verified junction reference</div>
+-            <div className="text-[var(--text-secondary)]">
+-              {pStep.verifiedPhoto.source} · {pStep.verifiedPhoto.license} ({pStep.verifiedPhoto.captureDate})
+-            </div>
+-          </div>
++          <JunctionPhoto key={pStep.verifiedPhoto.sha256} photo={pStep.verifiedPhoto} />
+         ) : (
+           <div className="text-[11px] text-[var(--text-secondary)]">
+             Showing verified OSM topology diagram (no direction-matched licensed street photo available at this junction).
+@@ -435,7 +450,7 @@
+       alongRouteFuel.length > 0
+ 
+     return (
+-      <div className="flex h-full flex-col justify-between gap-3 p-4 overflow-y-auto">
++      <div data-testid="live-navigation-hud" data-session-state={sessionState} data-step-index={navProgress?.activeStepIndex ?? -1} data-remaining-m={remDist} data-remaining-sec={remEta} data-fix-timestamp={navProgress?.lastValidFixTimestampMs ?? 0} className="flex h-full flex-col justify-between gap-3 p-4 overflow-y-auto">
+         <div className="space-y-3">
+           {renderPendingConfirmation()}
+ 
+@@ -542,9 +557,7 @@
+                 />
+               </div>
+               {displayStep.verifiedPhoto && (
+-                <div className="rounded border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-[11px]">
+-                  Verified photo reference: {displayStep.verifiedPhoto.source} · {displayStep.verifiedPhoto.license} ({displayStep.verifiedPhoto.captureDate})
+-                </div>
++                <JunctionPhoto key={displayStep.verifiedPhoto.sha256} photo={displayStep.verifiedPhoto} />
+               )}
+             </div>
+           )}
+--- a/frontend/src/connectivityMode.ts
++++ b/frontend/src/connectivityMode.ts
+@@ -45,12 +45,13 @@
+   apiReachable: boolean;
+   probeLatencyMs: number | null;
+   consecutiveFailures: number;
++  geoServiceAvailable?: boolean;
+ }): OperatingConnectivityMode {
+   if (!params.navigatorOnline) return "OFFLINE";
+   if (!params.apiReachable) {
+-    return params.consecutiveFailures >= 2 ? "OFFLINE" : "DEGRADED_CONNECTION";
++    return "DEGRADED_CONNECTION";
+   }
+-  if (params.probeLatencyMs !== null && params.probeLatencyMs > 2500) {
++  if (params.geoServiceAvailable === false || (params.probeLatencyMs !== null && params.probeLatencyMs > 2500)) {
+     return "DEGRADED_CONNECTION";
+   }
+   return "ONLINE";
+@@ -107,7 +108,7 @@
+     }
+ 
+     return {
+-      mode: params.consecutiveFailures >= 2 && params.offlineReady ? "OFFLINE" : "DEGRADED_CONNECTION",
++      mode: classifyConnectivityMode(params),
+       detailedState,
+       userLabel,
+       detailMessage,
+@@ -171,8 +172,12 @@
+   }, timeoutMs);
+   try {
+     const res = await fetch("/healthz", { cache: "no-store", signal: ctrl.signal });
+-    const latencyMs = Math.round(performance.now() - t0);
+-    return { ok: res.ok, latencyMs, httpStatus: res.status, timedOut: false };
++    let healthy = false;
++    if (res.ok && /\bapplication\/json\b/i.test(res.headers.get("content-type") ?? "")) {
++      const body = await res.json().catch(() => null);
++      healthy = body?.status === "ok" && body?.db === true && typeof body?.model_loaded === "boolean";
++    }
++    return { ok: healthy && !ctrl.signal.aborted, latencyMs: Math.round(performance.now() - t0), httpStatus: res.status, timedOut };
+   } catch {
+     return { ok: false, latencyMs: Math.round(performance.now() - t0), httpStatus: null, timedOut };
+   } finally {
+--- a/frontend/src/offlineVoice.ts
++++ b/frontend/src/offlineVoice.ts
+@@ -79,7 +79,7 @@
+     const localVoice =
+       voices.find((v) => v.localService && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase())) ??
+       voices.find((v) => v.localService);
+-    if (isOffline && voices.length > 0 && !localVoice) {
++    if (isOffline && !localVoice) {
+       return false;
+     }
+     if (cancelPrior) synth.cancel();
+--- a/frontend/src/previewPlayback.ts
++++ b/frontend/src/previewPlayback.ts
+@@ -66,3 +66,40 @@
+   }
+   return null
+ }
++
++/** Split one route edge by physical polyline length, retaining the shared boundary. */
++export function splitEdge(edge: OfflineEdge, fraction: number): [OfflineEdge, OfflineEdge] {
++  const f = Number.isFinite(fraction) ? Math.max(0, Math.min(1, fraction)) : 0
++  const coords = edge.coords
++  const total = coords.slice(1).reduce((sum,p,i) => sum + geodesicDistanceM(...coords[i],...p),0)
++  const point = samplePolyline(coords,f)
++  let i = 0, travelled = 0
++  while (i+1 < coords.length-1 && travelled + geodesicDistanceM(...coords[i],...coords[i+1]) < total*f) {
++    travelled += geodesicDistanceM(...coords[i],...coords[i+1]); i++
++  }
++  const left = f === 0 || !point ? [] : f === 1 ? coords : [...coords.slice(0,i+1),point]
++  const right = f === 1 || !point ? [] : f === 0 ? coords : [point,...coords.slice(i+1)]
++  return [{...edge,coords:left,lengthM:edge.lengthM*f,travelSec:edge.travelSec*f}, {...edge,coords:right,lengthM:edge.lengthM*(1-f),travelSec:edge.travelSec*(1-f)}]
++}
++export function splitJourney(edges: readonly OfflineEdge[], index: number, fraction: number): { completed: OfflineEdge[]; remaining: OfflineEdge[] } {
++  const i = Math.max(0,Math.min(edges.length,Math.floor(Number.isFinite(index)?index:0)))
++  if (i === edges.length) return {completed:[...edges],remaining:[]}
++  const [before,after] = splitEdge(edges[i],fraction)
++  return {completed:[...edges.slice(0,i),...(before.coords.length >= 2 ? [before] : [])], remaining:[...(after.coords.length >= 2 ? [after] : []),...edges.slice(i+1)]}
++}
++
++/** Weather checkpoints derive from remaining edge duration, not the original journey. */
++export function remainingWeatherCheckpoints(edges: readonly OfflineEdge[], progress: {edgeIndex:number;fraction:number;arrived:boolean}|null, originLabel:string, destinationLabel:string): {label:string;lon:number;lat:number;eta_offset_sec:number}[] {
++  if (!edges.length) return []
++  const remaining=progress?splitJourney(edges,progress.arrived?edges.length:progress.edgeIndex,progress.fraction).remaining:[...edges]
++  const last=edges[edges.length-1].coords.at(-1)
++  const first=remaining[0]?.coords[0]??last
++  if(!first||!last)return []
++  const result=[{label:progress?'Current route position':`${originLabel} / Planned start`,lon:first[0],lat:first[1],eta_offset_sec:0}]
++  for(const fraction of [.35,.7]){
++    const i=Math.floor(remaining.length*fraction),point=remaining[i]?.coords[0]
++    if(i>0&&point&&!result.some(p=>p.lon===point[0]&&p.lat===point[1]))result.push({label:`Upcoming corridor ${Math.round(fraction*100)}%`,lon:point[0],lat:point[1],eta_offset_sec:Math.round(remaining.slice(0,i).reduce((a,e)=>a+e.travelSec,0))})
++  }
++  if(remaining.length)result.push({label:destinationLabel,lon:last[0],lat:last[1],eta_offset_sec:Math.round(remaining.reduce((a,e)=>a+e.travelSec,0))})
++  return result
++}
+--- a/frontend/src/serviceGeometry.ts
++++ b/frontend/src/serviceGeometry.ts
+@@ -1,5 +1,5 @@
+ import { pointToSegmentDistanceM } from './turnByTurn'
+-import type { OfflineEdge } from './offlineRouter'
++import { geodesicDistanceM, type OfflineEdge } from './offlineRouter'
+ 
+ type Point = [number, number]
+ export interface CorridorSegment { a: Point; b: Point; west: number; east: number; south: number; north: number }
+@@ -19,3 +19,33 @@
+ export function isNearCorridor(point: Point, segments: readonly CorridorSegment[], radiusM=8000): boolean {
+   return segments.some(s=>point[0]>=s.west&&point[0]<=s.east&&point[1]>=s.south&&point[1]<=s.north&&pointToSegmentDistanceM(point,s.a,s.b).distanceM<=radiusM)
+ }
++
++/** Precompute physical segment fractions once for an ahead-overlay scan. */
++export interface ProjectionSegment extends CorridorSegment {edgeIndex:number; startFraction:number; endFraction:number}
++export function buildRouteProjectionIndex(edges: readonly OfflineEdge[], radiusM=8000): ProjectionSegment[] {
++  const out: ProjectionSegment[]=[]
++  edges.forEach((edge,edgeIndex)=>{
++    const segments=buildCorridorSegments([edge],radiusM)
++    const lengths=segments.map(s=>geodesicDistanceM(...s.a,...s.b))
++    const total=lengths.reduce((a,b)=>a+b,0)
++    let prefix=0
++    segments.forEach((s,i)=>{
++      if (lengths[i]>0 && total>0) out.push({...s,edgeIndex,startFraction:prefix/total,endFraction:(prefix+lengths[i])/total})
++      prefix+=lengths[i]
++    })
++  })
++  return out
++}
++/** Nearest projection on the complete route must lie ahead. Ambiguous loops are excluded.
++ * This is a geographic overlay, not road-access verification. */
++export function isAheadOnRoute(point: Point, segments: readonly ProjectionSegment[], edgeIndex: number, edgeFraction: number, radiusM=8000): boolean {
++  let before=Infinity, after=Infinity
++  for (const s of segments) {
++    if (point[0]<s.west||point[0]>s.east||point[1]<s.south||point[1]>s.north) continue
++    const hit=pointToSegmentDistanceM(point,s.a,s.b)
++    const fraction=s.startFraction+(s.endFraction-s.startFraction)*hit.t
++    if (s.edgeIndex>edgeIndex || (s.edgeIndex===edgeIndex && fraction>=edgeFraction)) after=Math.min(after,hit.distanceM)
++    else before=Math.min(before,hit.distanceM)
++  }
++  return after<=radiusM && after+5<before
++}
+--- a/frontend/src/sw.ts
++++ b/frontend/src/sw.ts
+@@ -7,7 +7,7 @@
+   __WB_MANIFEST: Array<{ url: string; revision: string | null }>
+ }
+ 
+-const SW_REVISION = '6.2.1'
++const SW_REVISION = '6.3.0'
+ 
+ self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
+ self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
+--- a/frontend/src/turnByTurn.ts
++++ b/frontend/src/turnByTurn.ts
+@@ -1,3 +1,4 @@
++import { speakManeuverPriority } from "./offlineVoice";
+ /**
+  * V5 Intelligent Route Guidance, Corridor Consolidation & Full-Journey State Machine.
+  *
+@@ -101,6 +102,7 @@
+     attribution: string;
+     captureDate: string;
+     distanceM: number;
++    sha256: string;
+   } | null;
+ }
+ 
+@@ -745,6 +747,9 @@
+         capture_date: string;
+         distance_m: number;
+         local_file: string;
++        sha256?: string;
++        direction_matched?: boolean;
++        heading_deg?: number | null;
+       } | null;
+     }>,
+   ): void {
+@@ -767,7 +772,9 @@
+       let bestPhoto: TurnStep["verifiedPhoto"] = null;
+       let bestPhotoDist = 250;
+       for (const loc of imageryLocations) {
+-        if (!loc.imagery) continue;
++        if (!loc.imagery?.direction_matched || !loc.imagery.sha256 || !/^[a-f0-9]{64}$/i.test(loc.imagery.sha256) || !/^(?:CC BY(?:-SA)?(?: [234]\.0)?|CC0(?: 1\.0)?|Public Domain|PD)$/i.test(loc.imagery.license) || !loc.imagery.attribution || !loc.imagery.capture_date || !/^[a-zA-Z0-9_.-]+\.(?:jpe?g|png)$/i.test(loc.imagery.local_file)) continue;
++        const heading = loc.imagery.heading_deg;
++        if (typeof heading !== "number" || !Number.isFinite(heading) || Math.abs(((heading - s.junctionGeometry.inBearingDeg + 540) % 360) - 180) > 35) continue;
+         const d = geodesicDistanceM(mLon, mLat, loc.lon, loc.lat);
+         if (d <= bestPhotoDist) {
+           bestPhotoDist = d;
+@@ -778,6 +785,7 @@
+             attribution: loc.imagery.attribution,
+             captureDate: loc.imagery.capture_date,
+             distanceM: Math.round(d),
++            sha256: loc.imagery.sha256,
+           };
+         }
+       }
+@@ -1238,21 +1246,5 @@
+ }
+ 
+ export function speakInstructionSafe(text: string, lang = "en-IN"): boolean {
+-  try {
+-    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+-      return false;
+-    }
+-    const synth = window.speechSynthesis;
+-    if (!synth || typeof SpeechSynthesisUtterance === "undefined") {
+-      return false;
+-    }
+-    synth.cancel();
+-    const utter = new SpeechSynthesisUtterance(text);
+-    utter.lang = lang;
+-    utter.rate = 1.0;
+-    synth.speak(utter);
+-    return true;
+-  } catch {
+-    return false;
+-  }
+-}
++  return speakManeuverPriority(text, lang);
++}
+--- a/frontend/src/v6LiveNavigation.test.tsx
++++ b/frontend/src/v6LiveNavigation.test.tsx
+@@ -150,7 +150,9 @@
+           lon: 91.7458,
+           lat: 26.1445,
+           eta_offset_sec: 0,
+-          forecast_for_iso: '2026-11-28T07:00',
++          forecast_for_iso: new Date(Math.floor(Date.now()/3600000)*3600000).toISOString(),
++          issued_at_iso: new Date().toISOString(),
++          freshness: 'live' as const,
+           temperature_c: 22.4,
+           precipitation_mm: 2.6,
+           precipitation_probability_pct: 75,
+--- /dev/null
++++ b/frontend/src/verifiedPhoto.ts
+@@ -0,0 +1,19 @@
++/** Only expose image bytes if the path and the manifest hash match. */
++export async function fetchVerifiedPhoto(path: string, sha256: string, signal?: AbortSignal): Promise<Blob | null> {
++  try {
++    if (signal?.aborted || !/^\/api\/v1\/offline-imagery\/file\/[a-zA-Z0-9_.-]+$/.test(path) || !/^[a-f0-9]{64}$/i.test(sha256) || !globalThis.crypto?.subtle) return null
++    const res = await fetch(path,{signal,cache:'default'})
++    if (!res.ok || signal?.aborted || !/^image\/(?:jpeg|png)(?:;|$)/i.test(res.headers.get('content-type')??'')) return null
++    const limit=10*1024*1024
++    if (Number(res.headers.get('content-length')??0)>limit || !res.body) return null
++    const reader=res.body.getReader(),chunks:Uint8Array[]=[]
++    let total=0
++    try {
++      while(true){const {done,value}=await reader.read();if(done)break;if(!value)continue;total+=value.byteLength;if(total>limit||signal?.aborted){await reader.cancel();return null;}chunks.push(value);}
++    } finally {reader.releaseLock()}
++    const bytes=new Uint8Array(total);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
++    if (signal?.aborted) return null
++    const actual=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('')
++    return !signal?.aborted && actual===sha256.toLowerCase() ? new Blob([bytes],{type:res.headers.get('content-type')??'image/jpeg'}) : null
++  } catch {return null}
++}
+--- a/frontend/src/weatherClient.ts
++++ b/frontend/src/weatherClient.ts
+@@ -73,7 +73,7 @@
+ const JUNCTIONS_CACHE_KEY = "routeshield_offline_junctions_v6";
+ const IMAGERY_CACHE_KEY = "routeshield_offline_imagery_v6";
+ 
+-type WeatherRequestPoint = { label: string; lon: number; lat: number; eta_offset_sec: number };
++export type WeatherRequestPoint = { label: string; lon: number; lat: number; eta_offset_sec: number };
+ 
+ function sameWeatherCheckpoints(a: readonly WeatherRequestPoint[], b: readonly WeatherRequestPoint[]): boolean {
+   return a.length === b.length && a.every((p, i) =>
+@@ -81,14 +81,33 @@
+     Math.abs(p.eta_offset_sec - b[i].eta_offset_sec) <= 300);
+ }
+ 
++function utcTime(value: string | null | undefined): number {
++  if (!value) return NaN;
++  return Date.parse(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value) ? value : `${value}Z`);
++}
++
++function validWeather(data: CorridorWeatherResponse, expected: readonly WeatherRequestPoint[] | undefined, now = Date.now()): boolean {
++  if (!data || !Array.isArray(data.checkpoints) || !data.checkpoints.length) return false;
++  const age = now - utcTime(data.generated_at_iso);
++  if (!Number.isFinite(age) || age < -60_000 || age > 6 * 3600_000) return false;
++  if (expected && !sameWeatherCheckpoints(expected, data.checkpoints)) return false;
++  return data.checkpoints.every((c, i) => {
++    if (c.freshness === "unavailable") return true;
++    if (c.freshness !== "live" && c.freshness !== "cached") return false;
++    const issuedAge = now - utcTime(c.issued_at_iso);
++    const targetHour = Math.floor((now + (expected?.[i]?.eta_offset_sec ?? c.eta_offset_sec) * 1000) / 3600_000);
++    return Number.isFinite(issuedAge) && issuedAge >= -60_000 && issuedAge <= 6 * 3600_000 &&
++      Math.floor(utcTime(c.forecast_for_iso) / 3600_000) === targetHour;
++  });
++}
++
+ export function readCachedCorridorWeather(expected?: readonly WeatherRequestPoint[]): CorridorWeatherResponse | null {
+   try {
+     const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+     if (!raw) return null;
+     const parsed = JSON.parse(raw) as CorridorWeatherResponse;
+-    if (!parsed || !Array.isArray(parsed.checkpoints)) return null;
+-    if (expected && !sameWeatherCheckpoints(expected, parsed.checkpoints)) return null;
+-    const ageMs = Date.now() - Date.parse(parsed.generated_at_iso || "");
++    if (!validWeather(parsed, expected)) return null;
++    const ageMs = Math.max(Date.now() - utcTime(parsed.generated_at_iso), ...parsed.checkpoints.filter(c => c.freshness !== "unavailable").map(c => Date.now() - utcTime(c.issued_at_iso)));
+     const ageMin = Number.isFinite(ageMs) ? Math.max(0, Math.round(ageMs / 60000)) : undefined;
+     if (!Number.isFinite(ageMs) || ageMs < -60_000 || ageMs > 6 * 3600 * 1000) return null;
+     return {
+@@ -106,7 +125,7 @@
+   checkpoints: Array<{ label: string; lon: number; lat: number; eta_offset_sec: number }>,
+   opts: { online: boolean; forceRefresh?: boolean; signal?: AbortSignal },
+ ): Promise<CorridorWeatherResponse | null> {
+-  if (checkpoints.length === 0) return null;
++  if (checkpoints.length === 0 || opts.signal?.aborted) return null;
+   const requested = checkpoints.slice(0, 8);
+   if (!opts.online || typeof fetch !== "function") {
+     return readCachedCorridorWeather(requested);
+@@ -122,17 +141,18 @@
+     if (!res.ok) return readCachedCorridorWeather(requested);
+     const data = (await res.json()) as CorridorWeatherResponse;
+     if (opts.signal?.aborted) return null;
+-    if (data && Array.isArray(data.checkpoints) && data.checkpoints.length > 0 && sameWeatherCheckpoints(requested, data.checkpoints) && Number.isFinite(Date.parse(data.generated_at_iso)) && data.freshness !== "unavailable") {
++    if (validWeather(data, requested) && data.freshness !== "unavailable") {
+       try {
+         localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(data));
+       } catch {
+         // Ignore quota error
+       }
+-      return data;
++      const ages = data.checkpoints.filter(c => c.freshness === "cached").map(c => Math.max(0,Date.now()-utcTime(c.issued_at_iso)));
++      return ages.length ? {...data,cachedAgeMin:Math.round(Math.max(...ages)/60000)} : data;
+     }
+     return readCachedCorridorWeather(requested) ?? (data && data.freshness === "unavailable" && Array.isArray(data.checkpoints) && sameWeatherCheckpoints(requested, data.checkpoints) ? data : null);
+   } catch {
+-    return readCachedCorridorWeather(requested);
++    return opts.signal?.aborted ? null : readCachedCorridorWeather(requested);
+   }
+ }
+ 
+@@ -147,49 +167,41 @@
+   }
+ }
+ 
+-export async function syncOfflineJunctionsAndImagery(): Promise<{
++type MetadataEnvelope<T> = {version: string; revision: string; records: T[]};
++function validPoint(p: {lon?: unknown; lat?: unknown} | null): boolean {
++  return !!p && typeof p.lon === "number" && Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 && typeof p.lat === "number" && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90;
++}
++async function fetchMetadata<T>(url: string, key: string, recordsKey: string, timeKey: string, validate: (x: T) => boolean, signal?: AbortSignal): Promise<T[] | null> {
++  try {
++    const response = await fetch(url, {signal, cache:"no-store"});
++    if (!response.ok || signal?.aborted) return null;
++    const expectedHash = response.headers.get("X-Resource-SHA256") ?? "";
++    if (!/^[a-f0-9]{64}$/i.test(expectedHash) || !globalThis.crypto?.subtle) return null;
++    const bytes = await response.arrayBuffer();
++    const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
++    if (hash.toLowerCase() !== expectedHash.toLowerCase() || signal?.aborted) return null;
++    const data = JSON.parse(new TextDecoder().decode(bytes));
++    const records = data?.[recordsKey];
++    const revision = data?.[timeKey];
++    const stamp = utcTime(revision);
++    if (data?.version !== "6.0" || !Number.isFinite(stamp) || stamp > Date.now()+60_000 || !Array.isArray(records) || !records.every(validate)) return null;
++    // Read the most recent committed revision after the fetch, not before it.
++    let prior: MetadataEnvelope<T> | null = null;
++    try { prior = JSON.parse(localStorage.getItem(key) ?? "null") as MetadataEnvelope<T> | null; } catch { /* corrupt cache: replace with verified data */ }
++    if (prior?.revision && stamp < utcTime(prior.revision)) return null;
++    if (signal?.aborted) return null;
++    localStorage.setItem(key,JSON.stringify({version:data.version, revision, records, [recordsKey]:records}));
++    return records;
++  } catch { return null; }
++}
++export async function syncOfflineJunctionsAndImagery(signal?: AbortSignal): Promise<{
+   junctions: JunctionControlRecord[];
+   imagery: CorridorImageryRecord[];
+ }> {
+-  let junctions = loadCachedJunctions();
+-  let imagery = loadCachedImagery();
+-  if (typeof fetch !== "function") return { junctions, imagery };
+-
+-  try {
+-    const jRes = await fetch("/api/v1/offline-junctions");
+-    if (jRes.ok) {
+-      const data = (await jRes.json()) as { junctions?: JunctionControlRecord[] };
+-      if (Array.isArray(data.junctions) && data.junctions.length > 0) {
+-        junctions = data.junctions;
+-        try {
+-          localStorage.setItem(JUNCTIONS_CACHE_KEY, JSON.stringify({ junctions: data.junctions }));
+-        } catch {
+-          // Ignore quota overflow
+-        }
+-      }
+-    }
+-  } catch {
+-    // Keep cached junctions cleanly
+-  }
+-
+-  try {
+-    const iRes = await fetch("/api/v1/offline-imagery");
+-    if (iRes.ok) {
+-      const data = (await iRes.json()) as { locations?: CorridorImageryRecord[] };
+-      if (Array.isArray(data.locations) && data.locations.length > 0) {
+-        imagery = data.locations;
+-        try {
+-          localStorage.setItem(IMAGERY_CACHE_KEY, JSON.stringify({ locations: data.locations }));
+-        } catch {
+-          // Ignore quota overflow
+-        }
+-      }
+-    }
+-  } catch {
+-    // Keep cached imagery manifest cleanly
+-  }
+-
+-  return { junctions, imagery };
++  if (typeof fetch !== "function" || signal?.aborted) return {junctions:loadCachedJunctions(), imagery:loadCachedImagery()};
++  const junctions = await fetchMetadata<JunctionControlRecord>("/api/v1/offline-junctions", JUNCTIONS_CACHE_KEY, "junctions", "generated_at", j => validPoint(j) && typeof j.id === "string" && ["traffic_signals","stop","give_way","roundabout","highway_exit","marked_crossing"].includes(j.control_type),signal);
++  const imagery = await fetchMetadata<CorridorImageryRecord>("/api/v1/offline-imagery", IMAGERY_CACHE_KEY, "locations", "audited_at", i => validPoint(i) && typeof i.label === "string" && (i.imagery === null || (i.imagery?.direction_matched === true && typeof i.imagery.local_file === "string" && /^[a-f0-9]{64}$/i.test(i.imagery.sha256))),signal);
++  return {junctions:junctions ?? loadCachedJunctions(), imagery:imagery ?? loadCachedImagery()};
+ }
+ 
+ export function loadCachedImagery(): CorridorImageryRecord[] {
+--- a/frontend/vite.config.ts
++++ b/frontend/vite.config.ts
+@@ -5,14 +5,15 @@
+ 
+ function safeGitCommit(): string {
+   try {
+-    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'v6.2.1-rc'
++    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'v6.3.0-rc'
+   } catch {
+-    return 'v6.2.1-rc'
++    return 'v6.3.0-rc'
+   }
+ }
+ 
+ const proxy = {
+   '/api': { target: 'http://127.0.0.1:8000' },
++  '/healthz': { target: 'http://127.0.0.1:8000' },
+   '/docs': { target: 'http://127.0.0.1:8000' },
+   '/redoc': { target: 'http://127.0.0.1:8000' },
+   '/openapi.json': { target: 'http://127.0.0.1:8000' },
+@@ -21,7 +22,7 @@
+ 
+ export default defineConfig({
+   define: {
+-    __APP_VERSION__: JSON.stringify('6.2.1'),
++    __APP_VERSION__: JSON.stringify('6.3.0'),
+     __BUILD_COMMIT__: JSON.stringify(safeGitCommit()),
+     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+   },
+--- a/backend/ner/contracts.py
++++ b/backend/ner/contracts.py
+@@ -183,7 +183,7 @@
+     model_loaded: bool
+     scenario_available: bool
+     hubs: dict[str, Coordinate]
+-    backend_version: str = "6.2.1"
++    backend_version: str = "6.3.0"
+ 
+ 
+ class OfflineTileManifest(Contract):
+--- a/backend/ner/main.py
++++ b/backend/ner/main.py
+@@ -452,7 +452,7 @@
+     return NetworkStatus(**values, hubs=HUBS, risk_alert=RISK_ALERT,
+                          model_loaded=state.model is not None, weather_fresh=wetness > 0,
+                          scenario_available=state.model is not None and wetness > 0 and mismatches == 0,
+-                         backend_version="6.2.1")
++                         backend_version="6.3.0")
+ 
+ 
+ def scenario_model(state: Runtime, snapshot: Snapshot) -> tuple[Any, str]:
+@@ -1498,11 +1498,9 @@
+     """Serve geofabrik OSM-extracted traffic signals, stop/give-way controls, roundabouts, and lane metadata."""
+     j_path = _v5_data_dir() / "ner_junctions_v6.json"
+     if not j_path.is_file():
+-        return Response(
+-            content=json.dumps({"version": "6.0", "total_junctions": 0, "junctions": [], "way_metadata": {}, "sha256": ""}, separators=(",", ":")),
+-            media_type="application/json",
+-        )
+-    return Response(content=j_path.read_bytes(), media_type="application/json", headers={"Cache-Control": "private, max-age=120"})
++        raise HTTPException(503, "Offline metadata resource unavailable")
++    raw = j_path.read_bytes()
++    return Response(content=raw, media_type="application/json", headers={"Cache-Control": "private, max-age=120", "X-Resource-SHA256": hashlib.sha256(raw).hexdigest()})
+ 
+ 
+ @app.get("/api/v1/offline-imagery")
+@@ -1510,11 +1508,9 @@
+     """Serve verified CC BY-SA / CC BY street-level imagery coverage manifest for NER corridors."""
+     m_path = _v5_data_dir() / "ner_imagery_manifest.json"
+     if not m_path.is_file():
+-        return Response(
+-            content=json.dumps({"version": "6.0", "total_maneuvers_inspected": 0, "licensed_offline_coverage_pct": 0.0, "locations": []}),
+-            media_type="application/json",
+-        )
+-    return Response(content=m_path.read_bytes(), media_type="application/json", headers={"Cache-Control": "private, max-age=120"})
++        raise HTTPException(503, "Offline metadata resource unavailable")
++    raw = m_path.read_bytes()
++    return Response(content=raw, media_type="application/json", headers={"Cache-Control": "private, max-age=120", "X-Resource-SHA256": hashlib.sha256(raw).hexdigest()})
+ 
+ 
+ @app.get("/api/v1/offline-imagery/file/{filename:path}")
+@@ -1524,7 +1520,10 @@
+     target = (img_dir / filename).resolve()
+     if target == img_dir or not target.is_relative_to(img_dir) or not target.is_file():
+         raise HTTPException(404, "Imagery artifact not found")
+-    return FileResponse(path=str(target), media_type="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
++    mime = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}.get(target.suffix.lower())
++    if mime is None:
++        raise HTTPException(404, "Unsupported imagery format")
++    return FileResponse(path=str(target), media_type=mime, headers={"Cache-Control": "public, max-age=86400"})
+ 
+ 
+ @app.get("/api/v1/tiles/{z}/{x}/{y}.pbf")
+--- a/backend/ner/weather_service.py
++++ b/backend/ner/weather_service.py
+@@ -69,7 +69,7 @@
+                 best_i = idx
+         except (ValueError, TypeError, AttributeError):
+             continue
+-    return best_i if best_diff <= 1800 else None
++    return best_i if best_diff <= 1 else None
+ 
+ 
+ def _build_unavailable(label: str, lon: float, lat: float, eta_offset_sec: int, target_dt: datetime, reason: str) -> dict[str, Any]:
+@@ -185,7 +185,7 @@
+                         "lon": round(cp["lon"], 5),
+                         "lat": round(cp["lat"], 5),
+                         "eta_offset_sec": cp["eta_offset_sec"],
+-                        "forecast_for_iso": times[h_idx],
++                        "forecast_for_iso": target_dt.isoformat(),
+                         "issued_at_iso": now_dt.isoformat(),
+                         "freshness": "live",
+                         "source": "Open-Meteo (CC BY 4.0)",
+--- a/scripts/build_v6_junctions_and_imagery.py
++++ b/scripts/build_v6_junctions_and_imagery.py
+@@ -6,6 +6,7 @@
+ 
+ import hashlib
+ import json
++import re
+ import math
+ import time
+ import urllib.parse
+@@ -152,6 +153,8 @@
+ 
+ 
+ def extract_junctions() -> dict[str, Any]:
++    if not all(p.is_file() for p in (RAW_PBF_NER, RAW_PBF_EAST)):
++        raise FileNotFoundError("Both regional PBF inputs are required; refusing to publish an incomplete junction generation")
+     seen: set[str] = set()
+     handler = JunctionExtractor(seen)
+     for pbf in (RAW_PBF_NER, RAW_PBF_EAST):
+@@ -195,7 +198,7 @@
+ 
+ def is_open_license(lic: str) -> bool:
+     up = lic.upper()
+-    return any(tok in up for tok in ("CC-BY-SA", "CC BY-SA", "CC-BY", "CC BY", "CC0", "PUBLIC DOMAIN", "PD-"))
++    return bool(re.fullmatch(r"(?:CC[ -]BY(?:[ -]SA)?(?: [234]\.0)?|CC0(?: 1\.0)?|PUBLIC DOMAIN|PD)", up.strip()))
+ 
+ 
+ def download_verified_thumb(url: str, dest: Path) -> str | None:
+@@ -295,7 +298,12 @@
+                 p_lon = float(item.get("lng") or 0.0)
+                 dist = haversine_m(lon, lat, p_lon, p_lat)
+                 thumb_url = item.get("fileurlTh") or item.get("fileurl")
+-                if thumb_url and dist <= 250:
++                # A geographic sample is not a direction-labelled maneuver. Only use an
++                # explicitly supplied approach bearing from a verified route sample.
++                approach = pt.get("approach_heading_deg")
++                heading = item.get("heading")
++                aligned = isinstance(approach, (int,float)) and isinstance(heading, (int,float)) and abs((heading-approach+540)%360-180) <= 35
++                if thumb_url and dist <= 250 and aligned:
+                     fname = f"kv_{idx}_{item.get('id', idx)}.jpg"
+                     sha = download_verified_thumb(thumb_url, OUT_IMAGERY_DIR / fname)
+                     if sha:
+@@ -335,24 +343,10 @@
+                     p_lat = float(coords_list[0].get("lat")) if coords_list else lat
+                     p_lon = float(coords_list[0].get("lon")) if coords_list else lon
+                     dist = haversine_m(lon, lat, p_lon, p_lat)
+-                    if thumb_url and is_open_license(lic) and dist <= 1500 and str(thumb_url).lower().endswith((".jpg", ".jpeg", ".png")):
+-                        fname = f"wm_{idx}_{p.get('pageid', idx)}.jpg"
+-                        sha = download_verified_thumb(thumb_url, OUT_IMAGERY_DIR / fname)
+-                        if sha:
+-                            with_licensed_offline += 1
+-                            artist_raw = str(meta.get("Artist", {}).get("value") or "Wikimedia Commons contributor")
+-                            best_match = {
+-                                "source": "Wikimedia Commons",
+-                                "license": lic,
+-                                "attribution": artist_raw[:120],
+-                                "capture_date": str(meta.get("DateTimeOriginal", {}).get("value") or info.get("timestamp") or "Unknown")[:20],
+-                                "heading_deg": None,
+-                                "distance_m": round(dist, 1),
+-                                "local_file": fname,
+-                                "sha256": sha,
+-                                "direction_matched": False,
+-                            }
+-                            break
++                    # Count only as a candidate; this API result has no verified approach bearing.
++                    # No offline navigation photo is downloaded or claimed here.
++                    if thumb_url and coords_list and is_open_license(lic) and dist <= 1500:
++                        break
+ 
+         if best_match is None:
+             without_suitable += 1
+--- a/scripts/test_v621_core.mjs
++++ b/scripts/test_v621_core.mjs
+@@ -45,7 +45,7 @@
+   assert.equal(validatePositionFix({...raw,speedMps:1000},null,now).fix.speedMps,null);
+   const store=new Map();global.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+   const points=[{label:'Fixture A',lon:91,lat:26,eta_offset_sec:0}];
+-  const payload={generated_at_iso:new Date().toISOString(),freshness:'live',checkpoints:[{...points[0],freshness:'live',precipitation_mm:2}]};
++  const payload={generated_at_iso:new Date().toISOString(),freshness:'live',checkpoints:[{...points[0],freshness:'live',precipitation_mm:2,issued_at_iso:new Date().toISOString(),forecast_for_iso:new Date(Math.floor(Date.now()/3600000)*3600000).toISOString()}]};
+   global.fetch=async()=>({ok:true,json:async()=>payload});
+   assert.equal((await fetchCorridorWeather(points,{online:true})).freshness,'live');
+   assert.equal((await fetchCorridorWeather(points,{online:false})).freshness,'cached');
+--- /dev/null
++++ b/scripts/test_v63_regressions.mjs
+@@ -0,0 +1,47 @@
++import assert from 'node:assert/strict';
++import {execFileSync} from 'node:child_process';
++import {createRequire} from 'node:module';
++import {mkdtempSync,rmSync,writeFileSync,existsSync,readFileSync} from 'node:fs';
++import {tmpdir} from 'node:os';
++import path from 'node:path';
++import {createHash} from 'node:crypto';
++const root=path.resolve(process.argv[2]??'.'), temp=mkdtempSync(path.join(tmpdir(),'rs63-'));
++let failed=0,passed=0;
++const check=async(name,fn)=>{try{await fn();console.log('PASS',name);passed++;}catch(e){console.log('FAIL',name,String(e?.message??e));failed++;}};
++try{
++ const names=['connectivityMode','weatherClient','offlineVoice','turnByTurn','previewPlayback','serviceGeometry','verifiedPhoto'];
++ const files=names.map(n=>path.join(root,'frontend/src',n+'.ts')).filter(existsSync);
++ execFileSync('tsc',['--strict','--skipLibCheck','--target','ES2022','--module','commonjs','--lib','ES2022,DOM','--outDir',temp,...files],{stdio:'inherit'});
++ writeFileSync(path.join(temp,'package.json'),'{"type":"commonjs"}');
++ const req=createRequire(path.join(temp,'package.json'));
++ const conn=req('./connectivityMode.js'),weather=req('./weatherClient.js'),voice=req('./offlineVoice.js'),turn=req('./turnByTurn.js'),preview=req('./previewPlayback.js'),geo=req('./serviceGeometry.js');
++ const store=new Map();globalThis.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
++ const health=(body,headers={'Content-Type':'application/json'},status=200)=>async()=>new Response(body,{headers,status});
++ await check('BUG-0001 health proxy matchers',()=>{assert(readFileSync(path.join(root,'frontend/vite.config.ts'),'utf8').includes("'/healthz'"));assert.match(readFileSync(path.join(root,'frontend/Caddyfile'),'utf8'),/@api path[^\n]*\/healthz/);});
++ await check('BUG-0002 rejects 200 HTML',async()=>{globalThis.fetch=health('<html>SPA</html>',{'Content-Type':'text/html'});assert.equal((await conn.probeApiHealth()).ok,false);});
++ await check('BUG-0002 healthy schema and degraded/malformed JSON',async()=>{for(const [value,expected] of [[{status:'ok',db:true,model_loaded:false},true],[{status:'ok',db:false,model_loaded:false},false],[{status:'degraded',db:false,model_loaded:false},false],[{hello:true},false]]){globalThis.fetch=health(JSON.stringify(value));assert.equal((await conn.probeApiHealth()).ok,expected);}globalThis.fetch=health('{oops');assert.equal((await conn.probeApiHealth()).ok,false);});
++ await check('BUG-0002 HTTP statuses and abort timeout',async()=>{for(const status of [401,429,503]){globalThis.fetch=health('{}',{'Content-Type':'application/json'},status);assert.equal((await conn.probeApiHealth()).ok,false);}globalThis.fetch=async(_,o)=>new Promise((_,reject)=>o.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));assert.equal((await conn.probeApiHealth(5)).timedOut,true);});
++ await check('BUG-0003 policy allows same-origin mic, retains camera restriction',()=>{for(const f of ['frontend/Caddyfile','deploy/caddy/Caddyfile.prod']){const s=readFileSync(path.join(root,f),'utf8');assert(s.includes('microphone=(self)'));assert(s.includes('camera=()'));}});
++ const now=Date.now(), hour=new Date(Math.floor(now/3600000)*3600000).toISOString(),points=[{label:'Fixture',lon:91,lat:26,eta_offset_sec:0}];
++ const payload={freshness:'live',generated_at_iso:new Date(now).toISOString(),checkpoints:[{...points[0],issued_at_iso:new Date(now).toISOString(),forecast_for_iso:hour,freshness:'live',precipitation_mm:0}]};
++ const key='routeshield_corridor_weather_v6';
++ await check('BUG-0006 rejects expired checkpoint in fresh envelope',()=>{store.set(key,JSON.stringify({...payload,checkpoints:[{...payload.checkpoints[0],issued_at_iso:new Date(now-7*3600000).toISOString()}]}));assert.equal(weather.readCachedCorridorWeather(points),null);});
++ await check('BUG-0006 rejects wrong forecast hour and preserves zero rainfall',()=>{store.set(key,JSON.stringify({...payload,checkpoints:[{...payload.checkpoints[0],forecast_for_iso:new Date(Date.parse(hour)-3600000).toISOString()}]}));assert.equal(weather.readCachedCorridorWeather(points),null);store.set(key,JSON.stringify(payload));assert.equal(weather.readCachedCorridorWeather(points).checkpoints[0].precipitation_mm,0);});
++ await check('BUG-0007 abort before request / in-flight with cache',async()=>{store.set(key,JSON.stringify(payload));const c=new AbortController();c.abort();assert.equal(await weather.fetchCorridorWeather(points,{online:false,signal:c.signal}),null);const d=new AbortController();globalThis.fetch=async()=>{d.abort();throw new DOMException('Abort','AbortError')};assert.equal(await weather.fetchCorridorWeather(points,{online:true,signal:d.signal}),null);});
++ const jkey='routeshield_offline_junctions_v6',ikey='routeshield_offline_imagery_v6';
++ const older=new Date(now-3600000).toISOString();
++ const seed=()=>{store.set(jkey,JSON.stringify({revision:older,junctions:[{id:'old'}]}));store.set(ikey,JSON.stringify({revision:older,locations:[{label:'old'}]}));};
++ const metadataResponse=(url,stamp= new Date(now).toISOString(),corrupt=false)=>{const obj=url.includes('junctions')?{version:'6.0',generated_at:stamp,junctions:[]}:{version:'6.0',audited_at:stamp,locations:[]};const body=JSON.stringify(obj);return new Response(body,{headers:{'Content-Type':'application/json','X-Resource-SHA256':corrupt?'0'.repeat(64):createHash('sha256').update(body).digest('hex')}});};
++ await check('BUG-0008 authoritative verified empty update clears stale metadata',async()=>{seed();globalThis.fetch=async u=>metadataResponse(u);const r=await weather.syncOfflineJunctionsAndImagery();assert.deepEqual(r,{junctions:[],imagery:[]});assert.equal(weather.loadCachedJunctions().length,0);});
++ await check('BUG-0008 missing, corrupt and older metadata retain prior data',async()=>{seed();globalThis.fetch=async()=>new Response('{}',{status:503});assert.equal((await weather.syncOfflineJunctionsAndImagery()).junctions.length,1);globalThis.fetch=async u=>metadataResponse(u,undefined,true);assert.equal((await weather.syncOfflineJunctionsAndImagery()).imagery.length,1);globalThis.fetch=async u=>metadataResponse(u,new Date(now-7200000).toISOString());assert.equal((await weather.syncOfflineJunctionsAndImagery()).junctions.length,1);});
++ await check('BUG-0009 consistent connectivity truth table',()=>{for(const navigatorOnline of [false,true])for(const apiReachable of [false,true])for(const geoServiceAvailable of [false,true])for(const offlineReady of [false,true])for(const consecutiveFailures of [0,2]){const p={navigatorOnline,apiReachable,geoServiceAvailable,offlineReady,consecutiveFailures,probeLatencyMs:20};assert.equal(conn.classifyConnectivityMode(p),conn.diagnoseConnection(p).mode);if(navigatorOnline&&!apiReachable)assert.equal(conn.classifyConnectivityMode(p),'DEGRADED_CONNECTION');}});
++ const edge={id:1,u:1,v:2,coords:[[91,26],[91.0001,26],[91.01,26]],lengthM:1000,travelSec:100};
++ await check('BUG-0004 remaining journey weather uses fractional edge duration and arrival',()=>{const edges=[edge,{...edge,id:2,coords:[[91.01,26],[91.02,26]],travelSec:300}];let r=preview.remainingWeatherCheckpoints(edges,{edgeIndex:0,fraction:.5,arrived:false},'Origin','Destination');assert(Math.abs(r[0].lon-91.005)<1e-8);assert.equal(r.at(-1).eta_offset_sec,350);r=preview.remainingWeatherCheckpoints(edges,{edgeIndex:1,fraction:.5,arrived:false},'Origin','Destination');assert.equal(r.at(-1).eta_offset_sec,150);r=preview.remainingWeatherCheckpoints(edges,{edgeIndex:1,fraction:1,arrived:true},'Origin','Destination');assert.equal(r.length,1);assert.equal(r[0].eta_offset_sec,0);});
++ await check('BUG-0011 fractional split continuity, conservation and boundaries',()=>{for(let i=0;i<=1000;i++){const f=i/1000,{completed,remaining}=preview.splitJourney([edge],0,f);const m=[...completed,...remaining].reduce((sum,e)=>sum+e.lengthM,0);const t=[...completed,...remaining].reduce((sum,e)=>sum+e.travelSec,0);assert(Math.abs(m-1000)<1e-8);assert(Math.abs(t-100)<1e-8);if(f>0&&f<1){assert.deepEqual(completed.at(-1).coords.at(-1),remaining[0].coords[0]);assert.deepEqual(completed.at(-1).coords.at(-1),preview.samplePolyline(edge.coords,f));}}assert.equal(preview.splitJourney([edge],1,1).remaining.length,0);});
++ await check('BUG-0012 behind same edge excluded, ahead retained, ambiguous reversed loop excluded',()=>{const idx=geo.buildRouteProjectionIndex([edge]);assert.equal(geo.isAheadOnRoute([91.002,26],idx,0,.5),false);assert.equal(geo.isAheadOnRoute([91.008,26],idx,0,.5),true);const loop=geo.buildRouteProjectionIndex([edge,{...edge,coords:[...edge.coords].reverse()}]);assert.equal(geo.isAheadOnRoute([91.002,26],loop,0,.5),false);});
++ await check('BUG-0014 photo bytes must match SHA and image MIME',async()=>{const photo=req('./verifiedPhoto.js');const bytes=new Uint8Array([255,216,255,217]);const sha=createHash('sha256').update(bytes).digest('hex');globalThis.fetch=async()=>new Response(bytes,{headers:{'Content-Type':'image/jpeg'}});assert((await photo.fetchVerifiedPhoto('/api/v1/offline-imagery/file/example.jpg',sha)) instanceof Blob);assert.equal(await photo.fetchVerifiedPhoto('/api/v1/offline-imagery/file/example.jpg','0'.repeat(64)),null);globalThis.fetch=async()=>new Response(bytes,{headers:{'Content-Type':'text/html'}});assert.equal(await photo.fetchVerifiedPhoto('/api/v1/offline-imagery/file/example.jpg',sha),null);});
++ await check('BUG-0020 offline no voices or remote only: both speech paths refuse; local voice works',()=>{Object.defineProperty(globalThis,'navigator',{value:{onLine:false},configurable:true});let calls=0,voices=[];globalThis.window={speechSynthesis:{getVoices:()=>voices,cancel:()=>{},speak:()=>calls++}};globalThis.SpeechSynthesisUtterance=class{};assert.equal(voice.speakManeuverPriority('turn'),false);assert.equal(turn.speakInstructionSafe('turn'),false);voices=[{localService:false,lang:'en-IN'}];assert.equal(turn.speakInstructionSafe('turn'),false);assert.equal(calls,0);voices=[{localService:true,lang:'en-IN'}];assert.equal(turn.speakInstructionSafe('turn'),true);assert.equal(calls,1);});
++ if(existsSync(path.join(root,'scripts/v63_release_gates.mjs'))){const {evaluateBrowserGate}=await import(path.join(root,'scripts/v63_release_gates.mjs'));await check('BUG-0018 missing or false gate fails; fully true synthetic gate permits browser scope only',()=>{const empty=evaluateBrowserGate({});assert.equal(empty.browserSoftware.status,'FAIL');const r={v61Features:{},assistantQueries:{},zeroConnectivityProof:{},crossBrowser:{},accessibility:{darkCriticalSerious:[]},pageErrors:[],consoleErrors:[]};for(const k of Object.keys(empty.browserSoftware.checks)){r.v61Features[k]=r.assistantQueries[k]=r.zeroConnectivityProof[k]=true;}for(const b of ['chromium','firefox','webkit'])r.crossBrowser[b]={loaded:true,desktopOverflowPx:0,mobileOverflowPx:0,axeLightCriticalSerious:[],pageErrors:[]};assert.equal(evaluateBrowserGate(r).browserSoftware.status,'PASS');assert.equal(evaluateBrowserGate(r).publicResearchRelease.status,'NOT QUALIFIED');r.v61Features.fullLiveJourney=false;assert.equal(evaluateBrowserGate(r).browserSoftware.status,'FAIL');});}
++ if(existsSync(path.join(root,'scripts/v63_browser_checks.mjs'))){const {traceFromGeometry}=await import(path.join(root,'scripts/v63_browser_checks.mjs'));await check('BUG-0016 independent controlled trace generator: complete fixture, disconnected rejection',()=>{const t=traceFromGeometry([edge.coords],100);assert(t.fixes.length>2);assert.equal(t.fixes.at(-1).lon,91.01);assert(Math.abs(t.fixes.at(-1).travelled-t.total)<1e-6);assert.throws(()=>traceFromGeometry([edge.coords,[[92,26],[92.01,26]]]));});}
++ console.log(`RESULT: ${passed} passed, ${failed} failed; isolated tests only, not complete app verification.`);process.exitCode=failed?1:0;
++}finally{rmSync(temp,{recursive:true,force:true});}
+--- /dev/null
++++ b/scripts/v63_browser_checks.mjs
+@@ -0,0 +1,83 @@
++/** Browser-only controlled tests. No application production position-injection hook. */
++import assert from 'node:assert/strict';
++
++export async function readMap(page) {
++  return page.evaluate(() => {
++    const map=document.querySelector('.maplibregl-map');
++    if (!map) return null;
++    const detail={result:null};
++    map.dispatchEvent(new CustomEvent('routeshield:inspect-map',{detail}));
++    return detail.result;
++  });
++}
++export async function waitMap(page, predicate, timeout=15000) {
++  const start=Date.now();
++  while(Date.now()-start<timeout){const snap=await readMap(page);if(snap&&predicate(snap))return snap;await page.waitForTimeout(200);}
++  throw new Error('Actual MapLibre observation failed to meet assertion');
++}
++export async function installControlledWatch(page) {
++  await page.addInitScript(() => {
++    const watchers=new Map(); let id=0;
++    Object.defineProperty(navigator.geolocation,'watchPosition',{configurable:true,value:success=>{watchers.set(++id,success);return id;}});
++    Object.defineProperty(navigator.geolocation,'clearWatch',{configurable:true,value:key=>watchers.delete(key)});
++    // This function exists only in the isolated Playwright-controlled page.
++    window.__rsAuditEmitFix=fix=>{
++      if (!watchers.size) throw new Error('Start navigation did not register a location watch');
++      const pos={timestamp:Date.now(),coords:{longitude:fix.lon,latitude:fix.lat,accuracy:5,altitude:null,altitudeAccuracy:null,heading:fix.heading,speed:fix.speed}};
++      for(const callback of watchers.values())callback(pos);
++      return pos.timestamp;
++    };
++  });
++}
++const rad=x=>x*Math.PI/180;
++export function distanceM(a,b){const q=Math.sin(rad(b[1]-a[1])/2)**2+Math.cos(rad(a[1]))*Math.cos(rad(b[1]))*Math.sin(rad(b[0]-a[0])/2)**2;return 6371000*2*Math.asin(Math.min(1,Math.sqrt(q)));}
++function heading(a,b){const dl=rad(b[0]-a[0]);const la=rad(a[1]),lb=rad(b[1]);return (Math.atan2(Math.sin(dl)*Math.cos(lb),Math.cos(la)*Math.sin(lb)-Math.sin(la)*Math.cos(lb)*Math.cos(dl))*180/Math.PI+360)%360;}
++export function traceFromGeometry(lines, spacingM=120){
++  const fixes=[];let total=0;
++  for(const line of lines){if(line.length<2)continue;
++    if(!fixes.length)fixes.push({lon:line[0][0],lat:line[0][1],heading:heading(line[0],line[1]),speed:15,travelled:0});
++    const last=fixes.at(-1);assert(distanceM([last.lon,last.lat],line[0])<50,'Disconnected displayed route geometry');
++    for(let i=1;i<line.length;i++){
++      const a=line[i-1],b=line[i],d=distanceM(a,b);if(d<.01)continue;
++      const n=Math.ceil(d/spacingM);
++      for(let j=1;j<=n;j++){const f=j/n;fixes.push({lon:a[0]+(b[0]-a[0])*f,lat:a[1]+(b[1]-a[1])*f,heading:heading(a,b),speed:15,travelled:total+d*f});} total+=d;
++    }
++  }
++  assert(fixes.length>2&&total>0,'Route trace has insufficient real geometry');
++  return {fixes,total};
++}
++export async function replayCompleteJourney(page, totalSteps){
++  const snap=await waitMap(page,s=>s.planned?.length>0&&s.counts['primary-route-line']>0);
++  const {fixes,total}=traceFromGeometry(snap.planned);
++  // Explicit synthetic browser clock + browser location callbacks, never RF/GNSS evidence.
++  let clock=Date.now();await page.clock.install({time:new Date(clock)});
++  const hud=page.getByTestId('live-navigation-hud');
++  const start=page.getByRole('button',{name:/Start navigation|Start live/i}).first();await start.click();await hud.waitFor();
++  const read=async()=>({remaining:Number(await hud.getAttribute('data-remaining-m')),sec:Number(await hud.getAttribute('data-remaining-sec')),step:Number(await hud.getAttribute('data-step-index')),state:await hud.getAttribute('data-session-state')});
++  const initial=await read();assert(initial.remaining>0&&initial.sec>0);
++  const seen=new Set();let last=0,prevRemaining=initial.remaining,previousStep=-1,maxError=0;
++  const push=async(fix)=>{
++    clock+=Math.max(1200,Math.ceil((fix.travelled-last)/15*1000));last=fix.travelled;
++    await page.clock.setSystemTime(new Date(clock));
++    const ts=await page.evaluate(f=>window.__rsAuditEmitFix(f),fix);
++    const marker=page.getByRole('img',{name:'Current device location'});
++    await page.waitForFunction(t=>Number(document.querySelector('[aria-label="Current device location"]')?.getAttribute('data-fix-timestamp'))===t,ts,{timeout:5000});
++    assert(Math.abs(Number(await marker.getAttribute('data-lon'))-fix.lon)<1e-7&&Math.abs(Number(await marker.getAttribute('data-lat'))-fix.lat)<1e-7,'Marker does not match controlled observation');
++    await page.waitForFunction(t=>{const h=document.querySelector('[data-testid="live-navigation-hud"]');return Number(h?.getAttribute('data-fix-timestamp'))===t||h?.getAttribute('data-session-state')==='ARRIVED';},ts,{timeout:5000});
++    const current=await read();assert(Number.isFinite(current.remaining)&&current.remaining>=0&&Number.isFinite(current.sec)&&current.sec>=0);assert(current.remaining<=prevRemaining+10,'Remaining distance regressed');assert(current.step>=previousStep,'Maneuver went backwards');
++    const expected=initial.remaining*Math.max(0,1-fix.travelled/total);const err=Math.abs(current.remaining-expected);maxError=Math.max(maxError,err);
++    // Route edge metadata distances and independently measured geographic length differ; explicit bounded comparison.
++    assert(err<=Math.max(150,initial.remaining*.015),`Remaining distance deviates from independent polyline progress: ${err} m`);
++    if(current.step!==previousStep){seen.add(current.step);const m=await waitMap(page,s=>distanceM(s.center,[fix.lon,fix.lat])<400,5000);assert(m);}
++    prevRemaining=current.remaining;previousStep=current.step;
++    return current;
++  };
++  for(const fix of fixes)await push(fix);
++  let result=await read();
++  for(let i=0;i<3&&result.state!=='ARRIVED';i++)result=await push({...fixes.at(-1),speed:0});
++  assert.equal(result.state,'ARRIVED');assert.equal(result.remaining,0);assert.equal(result.sec,0);
++  assert.equal(seen.size,totalSteps,'Not every actual maneuver was visited by the controlled trace');
++  const end=await waitMap(page,s=>s.counts['completed-route-line']>0&&s.counts['primary-route-line']===0);
++  assert(end);
++  return {passed:true,tracePoints:fixes.length,visitedManeuvers:seen.size,expectedManeuvers:totalSteps,geodesicDistanceM:total,maxRemainingDistanceErrorM:maxError,source:'controlled browser geolocation and clock; no physical RF evidence'};
++}
+--- /dev/null
++++ b/scripts/v63_release_gates.mjs
+@@ -0,0 +1,11 @@
++/** Browser software gate; separate public/field release qualification is deliberately fail-closed. */
++export function evaluateBrowserGate(report) {
++  const required={essentialProvisioningReady:report.v61Features?.essentialProvisioningReady,settingsAboutRevision61:report.v61Features?.settingsAboutRevision61,weatherAboveFold:report.v61Features?.weatherAboveFold,weatherAttributed:report.v61Features?.weatherAttributed,routePreviewFullStepped:report.v61Features?.routePreviewFullStepped,renderedRoute:report.v61Features?.renderedRoute,renderedHospital:report.v61Features?.renderedHospital,renderedFuel:report.v61Features?.renderedFuel,layers18Present:report.v61Features?.layers18Present,emptyCategoryHonestNotice:report.v61Features?.emptyCategoryHonestNotice,assistantQ4InstalledInBrowser:report.v61Features?.assistantQ4InstalledInBrowser,facilityPopupVisible:report.v61Features?.facilityPopupVisible,fullLiveJourney:report.v61Features?.fullLiveJourney,showHospitalsTriggered:report.assistantQueries?.showHospitalsTriggered,showFuelOnRouteTriggered:report.assistantQueries?.showFuelOnRouteTriggered,telephoneHonest:report.assistantQueries?.telephoneHonest,multiIntentFuelAndHospital:report.assistantQueries?.multiIntentFuelAndHospital,places11267LoadedOffline:report.zeroConnectivityProof?.places11267LoadedOffline,unknownAbstained:report.zeroConnectivityProof?.unknownAbstained,reconnectedOnline:report.zeroConnectivityProof?.reconnectedOnline,coldRestartGenerative:report.zeroConnectivityProof?.coldRestartGenerative};
++  for(const b of ['chromium','firefox','webkit']){const r=report.crossBrowser?.[b];required[`crossBrowser_${b}`]=r? r.loaded===true&&r.desktopOverflowPx===0&&r.mobileOverflowPx===0&&r.axeLightCriticalSerious?.length===0&&r.pageErrors?.length===0:undefined;}
++  required.darkAccessibility=Array.isArray(report.accessibility?.darkCriticalSerious)?report.accessibility.darkCriticalSerious.length===0:undefined;
++  required.noPageErrors=Array.isArray(report.pageErrors)?report.pageErrors.length===0:undefined;
++  required.noConsoleErrors=Array.isArray(report.consoleErrors)?report.consoleErrors.length===0:undefined;
++  const checks=Object.fromEntries(Object.entries(required).map(([k,v])=>[k,v===true?'PASS':v===false?'FAIL':'NOT RUN']));
++  const status=Object.values(checks).every(v=>v==='PASS')?'PASS':'FAIL';
++  return {browserSoftware:{status,checks},nativeSafari:{status:report.safariMacOs?.tested===true&&report.safariMacOs?.searchPresent===true&&report.safariMacOs?.versionShown==='6.3.0'?'PARTIAL':'BLOCKED'},publicResearchRelease:{status:'NOT QUALIFIED',reason:'Independent full-source, resource, security, physical-scope and exact-distribution qualification are separate gates.'},physicalPilot:{status:'BLOCKED'},fieldCertified:{status:'NOT CERTIFIED'}};
++}
+--- /dev/null
++++ b/scripts/verify_v63_acceptance.mjs
+@@ -0,0 +1,556 @@
++import http from 'node:http';
++import fs from 'node:fs';
++import path from 'node:path';
++import os from 'node:os';
++import assert from 'node:assert/strict';
++import { createRequire } from 'node:module';
++import { execFileSync, spawn } from 'node:child_process';
++
++import { fileURLToPath } from 'node:url';
++import { attachWebsocketProxy } from './v62_websocket_proxy.mjs';
++import { waitMap, installControlledWatch, replayCompleteJourney } from './v63_browser_checks.mjs';
++import { evaluateBrowserGate } from './v63_release_gates.mjs';
++const ROOT = fileURLToPath(new URL('../', import.meta.url));
++const DIST = path.join(ROOT, 'frontend', 'dist');
++const ART = path.join(ROOT, 'artifacts', 'v63-acceptance');
++const SHOTS = path.join(ART, 'screenshots');
++fs.rmSync(ART, { recursive: true, force: true });
++fs.mkdirSync(SHOTS, { recursive: true });
++
++const requireFromFrontend = createRequire(path.join(ROOT, 'frontend', 'package.json'));
++const { chromium, firefox, webkit } = requireFromFrontend('playwright');
++const axePath = requireFromFrontend.resolve('axe-core');
++
++const MIME = {
++  '.html': 'text/html; charset=utf-8',
++  '.js': 'application/javascript; charset=utf-8',
++  '.mjs': 'application/javascript; charset=utf-8',
++  '.css': 'text/css; charset=utf-8',
++  '.json': 'application/json; charset=utf-8',
++  '.svg': 'image/svg+xml',
++  '.png': 'image/png',
++  '.woff2': 'font/woff2',
++  '.woff': 'font/woff',
++  '.wasm': 'application/wasm',
++  '.onnx': 'application/octet-stream',
++  '.webmanifest': 'application/manifest+json',
++};
++
++async function runAxe(page) {
++  await page.addScriptTag({ path: axePath });
++  return page.evaluate(async () => await window.axe.run());
++}
++
++async function startBackend(port = 18491) {
++  const proc = spawn(
++    path.join(ROOT, 'backend', '.venv', 'bin', 'uvicorn'),
++    ['ner.main:app', '--host', '127.0.0.1', '--port', String(port), '--log-level', 'warning'],
++    {
++      cwd: path.join(ROOT, 'backend'),
++      env: {
++        ...process.env,
++        DATABASE_URL: process.env.NER_TEST_DATABASE_URL || process.env.DATABASE_URL,
++        NER_ALLOW_DEV_DEFAULTS: '1',
++      },
++      stdio: 'ignore',
++    },
++  );
++  for (let i = 0; i < 60; i++) {
++    try {
++      const r = await fetch(`http://127.0.0.1:${port}/healthz`);
++      if (r.ok) return proc;
++    } catch {}
++    await new Promise((r) => setTimeout(r, 300));
++  }
++  proc.kill();
++  throw new Error('Backend failed to start');
++}
++
++function createServer(apiPort, httpPort) {
++  let backendUp = true;
++  const server = http.createServer((req, res) => {
++    const reqUrl = (req.url || '/').split('?')[0];
++    if ((req.url || '').startsWith('/api/') || (req.url || '').startsWith('/openapi')) {
++      if (!backendUp) {
++        res.writeHead(503, { 'Content-Type': 'application/json' });
++        res.end(JSON.stringify({ detail: 'Simulated zero-connectivity offline' }));
++        return;
++      }
++      const headers = { ...req.headers };
++      delete headers['host'];
++      const up = http.request({ host: '127.0.0.1', port: apiPort, path: req.url, method: req.method, headers }, (upRes) => {
++        const outH = { ...upRes.headers };
++        delete outH['transfer-encoding'];
++        res.writeHead(upRes.statusCode || 502, outH);
++        upRes.pipe(res);
++      });
++      up.on('error', (err) => {
++        if (!res.headersSent) res.writeHead(502);
++        res.end(String(err));
++      });
++      req.pipe(up);
++      return;
++    }
++    let fp = path.join(DIST, reqUrl === '/' ? 'index.html' : reqUrl);
++    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) fp = path.join(DIST, 'index.html');
++    const isFresh = reqUrl === '/' || reqUrl === '/index.html' || reqUrl === '/sw.js' || reqUrl === '/sw.mjs';
++    res.writeHead(200, {
++      'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream',
++      ...(isFresh ? { 'Cache-Control': 'no-cache, no-store, must-revalidate' } : {}),
++    });
++    fs.createReadStream(fp).pipe(res);
++  });
++  const closeWebSockets = attachWebsocketProxy(server, apiPort, () => backendUp);
++  return {
++    setBackendUp: (v) => { backendUp = v; },
++    start: () => new Promise((r) => server.listen(httpPort, '127.0.0.1', r)),
++    stop: () => { closeWebSockets(); server.closeAllConnections?.(); return new Promise((r) => server.close(r)); },
++  };
++}
++
++async function checkRealMacOsSafari(baseUrl) {
++  const wdPort = 18445;
++  const driver = spawn('safaridriver', ['-p', String(wdPort)], { stdio: 'ignore' });
++  driver.on('error', () => {});
++  const out = { tested: false, available: false, error: null, versionShown: null, searchPresent: false };
++  try {
++    for (let i = 0; i < 20; i++) {
++      try {
++        const st = await fetch(`http://127.0.0.1:${wdPort}/status`);
++        if (st.ok) {
++          out.available = true;
++          break;
++        }
++      } catch {}
++      await new Promise((r) => setTimeout(r, 250));
++    }
++    if (!out.available) return out;
++    const sessRes = await fetch(`http://127.0.0.1:${wdPort}/session`, {
++      method: 'POST',
++      headers: { 'Content-Type': 'application/json' },
++      body: JSON.stringify({ capabilities: { alwaysMatch: { browserName: 'safari' } } }),
++    });
++    const sessJson = await sessRes.json();
++    if (!sessRes.ok || !sessJson?.value?.sessionId) {
++      out.error = sessJson?.value?.message || `HTTP ${sessRes.status}`;
++      return out;
++    }
++    const sid = sessJson.value.sessionId;
++    try {
++      await fetch(`http://127.0.0.1:${wdPort}/session/${sid}/window/rect`, {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({ width: 1280, height: 800, x: 20, y: 20 }),
++      });
++      await fetch(`http://127.0.0.1:${wdPort}/session/${sid}/url`, {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({ url: baseUrl }),
++      });
++      await new Promise((r) => setTimeout(r, 2500));
++      const execRes = await fetch(`http://127.0.0.1:${wdPort}/session/${sid}/execute/sync`, {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({
++          script: `return { search: Boolean(document.querySelector('#global-place-search')), sw: window.__ROUTESHIELD_SW_STATE__ || null, bodyLen: document.body.innerText.length }`,
++          args: [],
++        }),
++      });
++      const execJson = await execRes.json();
++      out.tested = true;
++      out.searchPresent = Boolean(execJson?.value?.search);
++      out.swState = execJson?.value?.sw;
++      // Navigate to Settings -> About check
++      await fetch(`http://127.0.0.1:${wdPort}/session/${sid}/execute/sync`, {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({
++          script: `const btn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.trim() === 'Settings'); if (btn) btn.click();`,
++          args: [],
++        }),
++      });
++      await new Promise((r) => setTimeout(r, 800));
++      const verRes = await fetch(`http://127.0.0.1:${wdPort}/session/${sid}/execute/sync`, {
++        method: 'POST',
++        headers: { 'Content-Type': 'application/json' },
++        body: JSON.stringify({
++          script: `return document.querySelector('#settings-about')?.innerText || document.body.innerText.slice(0, 600)`,
++          args: [],
++        }),
++      });
++      const verJson = await verRes.json();
++      out.versionShown = String(verJson?.value || '').includes('6.3.0') ? '6.3.0' : String(verJson?.value || '').slice(0, 200);
++      const shotRes = await fetch(`http://127.0.0.1:${wdPort}/session/${sid}/screenshot`);
++      const shotJson = await shotRes.json();
++      if (shotJson?.value) {
++        fs.writeFileSync(path.join(SHOTS, '05_macos_safari_live.png'), Buffer.from(shotJson.value, 'base64'));
++      }
++    } finally {
++      await fetch(`http://127.0.0.1:${wdPort}/session/${sid}`, { method: 'DELETE' }).catch(() => {});
++    }
++    return out;
++  } catch (e) {
++    out.error = String(e);
++    return out;
++  } finally {
++    driver.kill('SIGKILL');
++  }
++}
++
++async function checkCrossBrowser(baseUrl) {
++  const res = {};
++  const deskShotNames = {
++    chromium: '01_desktop_chromium.png',
++    firefox: '03_desktop_firefox.png',
++    webkit: '04_desktop_webkit.png',
++  };
++  for (const [bName, bType] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]) {
++    const browser = await bType.launch({ headless: true });
++    try {
++      const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
++      const page = await ctx.newPage();
++      const errs = [];
++      page.on('pageerror', (e) => errs.push(e.message));
++      await page.addInitScript(() => {
++        localStorage.setItem('routeshield_onboarding_dismissed_v2', '1');
++      });
++      await page.goto(baseUrl, { waitUntil: 'domcontentloaded' });
++      await page.waitForSelector('#global-place-search', { timeout: 15_000 });
++      await page.waitForTimeout(800);
++      const desktopOverflowPx = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
++      const axeLight = await runAxe(page);
++      const axeLightCriticalSerious = axeLight.violations
++        .filter((v) => v.impact === 'critical' || v.impact === 'serious')
++        .map((v) => `${v.id}: ${v.nodes.map((n) => n.html).slice(0, 2).join(' | ')}`);
++      await page.screenshot({ path: path.join(SHOTS, deskShotNames[bName]) });
++      await page.setViewportSize({ width: 390, height: 844 });
++      await page.waitForTimeout(300);
++      const mobileOverflowPx = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
++      if (bName === 'chromium') {
++        await page.screenshot({ path: path.join(SHOTS, '02_mobile_chromium.png') });
++      } else if (bName === 'webkit') {
++        await page.screenshot({ path: path.join(SHOTS, '05_mobile_webkit_safari_engine.png') });
++      }
++      res[bName] = { loaded: true, desktopOverflowPx, mobileOverflowPx, axeLightCriticalSerious, pageErrors: errs };
++    } finally {
++      await browser.close();
++    }
++  }
++  return res;
++}
++
++async function run() {
++  const apiPort = 18491;
++  const httpPort = 18492;
++  const baseUrl = `http://127.0.0.1:${httpPort}`;
++  let backendProc = await startBackend(apiPort);
++  const proxy = createServer(apiPort, httpPort);
++  await proxy.start();
++
++  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'routeshield_v62_'));
++  fs.rmSync(userDataDir, { recursive: true, force: true });
++
++  const report = {
++    startedAt: new Date().toISOString(),
++    crossBrowser: {},
++    safariMacOs: null,
++    v61Features: {},
++    assistantQueries: {},
++    zeroConnectivityProof: {},
++    accessibility: {},
++    consoleErrors: [],
++    pageErrors: [],
++    screenshotCount: 0,
++  };
++
++  try {
++    report.crossBrowser = await checkCrossBrowser(baseUrl);
++    report.safariMacOs = await checkRealMacOsSafari(baseUrl);
++
++    const ctxOnline = await chromium.launchPersistentContext(userDataDir, {
++      headless: true,
++      viewport: { width: 1280, height: 800 },
++      recordVideo: { dir: ART, size: { width: 1280, height: 720 } },
++    });
++    const pageA = await ctxOnline.newPage();
++    pageA.on('pageerror', (e) => report.pageErrors.push(e.message));
++    pageA.on('console', (m) => {
++      if (m.type() === 'error') report.consoleErrors.push(m.text());
++    });
++
++    await installControlledWatch(pageA);
++    await ctxOnline.grantPermissions(['geolocation']);
++    await pageA.goto(baseUrl+'?audit=1', { waitUntil: 'domcontentloaded' });
++    await pageA.waitForSelector('#v5-setup-title', { timeout: 10_000 });
++    await pageA.screenshot({ path: path.join(SHOTS, '06_setup_modal_fresh.png') });
++
++    await pageA.locator('[aria-labelledby="v5-setup-title"]').getByRole('button', { name: 'Essential offline setup', exact: true }).click();
++    let provDone = false;
++    for (let s = 0; s < 150; s++) {
++      await pageA.waitForTimeout(1000);
++      const t = await pageA.locator('[data-testid="provisioning-status-banner"]').innerText().catch(() => '');
++      if (s % 15 === 0) console.log(`[v61-prov ${s}s]`, t.replace(/\n+/g, ' | '));
++      if (t.includes('Setup state: READY')) {
++        provDone = true;
++        break;
++      }
++      if (t.includes('Setup state: FAILED')) {
++        throw new Error('Provisioning failed: ' + t);
++      }
++    }
++    report.v61Features.essentialProvisioningReady = provDone;
++    await pageA.screenshot({ path: path.join(SHOTS, '07_essential_setup_ready.png') });
++    await pageA.locator('[aria-labelledby="v5-setup-title"]').getByRole('button', { name: /^Close$/i }).click();
++    await pageA.waitForTimeout(800);
++
++    // Check Settings -> About V6.1 telemetry
++    await pageA.getByRole('button', { name: /^Settings$/i }).click();
++    await pageA.waitForSelector('#settings-about', { timeout: 6000 });
++    const aboutTxt = await pageA.locator('#settings-about').innerText();
++    report.v61Features.settingsAboutRevision61 = aboutTxt.includes('6.3.0') && aboutTxt.includes('Frontend / Backend:');
++    await pageA.screenshot({ path: path.join(SHOTS, '08_settings_about_diagnostics.png') });
++    await pageA.getByRole('button', { name: /^Explore$/i }).click();
++    await pageA.waitForTimeout(700);
++
++    // Route options & Weather visible above the fold
++    const weatherEl = pageA.locator('[data-testid="corridor-weather-panel"]');
++    await weatherEl.waitFor({ timeout: 10_000 });
++    const weatherVisibleBox = await weatherEl.boundingBox();
++    const weatherTxt = await weatherEl.innerText();
++    report.v61Features.weatherAboveFold = Boolean(weatherVisibleBox && weatherVisibleBox.y < 760);
++    report.v61Features.weatherAttributed = weatherTxt.includes('Corridor weather forecast');
++    await pageA.screenshot({ path: path.join(SHOTS, '09_route_weather_planning.png') });
++
++    // Switch origin/dest to Guwahati -> Shillong & compute locally so preview steps are deterministic (and inspect ALL steps)
++    await pageA.getByRole('button', { name: /Compute locally/i }).first().click().catch(() => {});
++    await pageA.waitForTimeout(700);
++    await pageA.getByRole('button', { name: /Preview route/i }).first().click();
++    await pageA.waitForSelector('[data-testid="complete-route-preview"]', { timeout: 8000 });
++    const pvBox = pageA.locator('[data-testid="complete-route-preview"]').first();
++    const total = Number(await pvBox.getAttribute('data-total-steps'));
++    assert(Number.isInteger(total) && total > 1 && total < 10000);
++    const read = async () => ({ index: Number(await pvBox.getAttribute('data-step-index')), remaining: Number(await pvBox.getAttribute('data-remaining-m')), seconds: Number(await pvBox.getAttribute('data-remaining-sec')) });
++    let old = await read();
++    assert.equal(old.index, 0);
++    for (let k = 1; k < total; k++) {
++      await pvBox.getByRole('button', { name: /^Next$/i }).click();
++      await pageA.waitForFunction((i) => Number(document.querySelector('[data-testid="complete-route-preview"]')?.getAttribute('data-step-index')) === i, k);
++      const next = await read();
++      assert(next.remaining <= old.remaining && next.seconds <= old.seconds);
++      assert(await pageA.getByRole('img', {name: 'Simulated route preview position'}).isVisible());
++      old = next;
++    }
++    assert.equal(old.remaining, 0); assert.equal(old.seconds, 0);
++    assert(await pvBox.getByRole('button', {name: /^Next$/i}).isDisabled());
++    for (let k = total - 2; k >= 0; k--) {
++      await pvBox.getByRole('button', {name: /^Prev$/i}).click();
++      await pageA.waitForFunction((i) => Number(document.querySelector('[data-testid="complete-route-preview"]')?.getAttribute('data-step-index')) === i, k);
++      const next = await read(); assert(next.remaining >= old.remaining && next.seconds >= old.seconds); old = next;
++    }
++    assert(await pvBox.getByRole('button', {name: /^Prev$/i}).isDisabled());
++    report.v61Features.routePreviewFullStepped = true;
++    await pageA.screenshot({ path: path.join(SHOTS, '10_route_preview_steps.png') });
++    const closePvBtn = pageA.getByRole('button', { name: /Close route preview/i }).first();
++    if (await closePvBtn.isVisible().catch(() => false)) {
++      await closePvBtn.click();
++    }
++
++    // Route overview fit action
++    await pageA.getByRole('button', { name: /Route overview/i }).click();
++    await pageA.waitForTimeout(500);
++    await pageA.screenshot({ path: path.join(SHOTS, '11_route_line_overview.png') });
++
++    report.v61Features.renderedRoute=Boolean(await waitMap(pageA,s=>s.counts['primary-route-line']>0));
++    // Nearby Services Bar & 18 Selectable Layers
++    if (await pageA.locator('[data-testid="nearby-chip-hospitals"]').getAttribute('aria-pressed') !== 'true') await pageA.locator('[data-testid="nearby-chip-hospitals"]').click();
++    if (await pageA.locator('[data-testid="nearby-chip-fuel"]').getAttribute('aria-pressed') !== 'true') await pageA.locator('[data-testid="nearby-chip-fuel"]').click();
++    const services=await waitMap(pageA,s=>s.counts['service-points-circle']+s.counts['service-clusters']>0);
++    // Independently enable each category: a rendered cluster must actually contain that sole category.
++    await pageA.locator('[data-testid="nearby-chip-fuel"]').click();
++    report.v61Features.renderedHospital=Boolean(await waitMap(pageA,s=>s.servicePoints.some(p=>p.layerKey==='hospital')||s.clusterCategories.includes('hospital')));
++    await pageA.locator('[data-testid="nearby-chip-hospitals"]').click();
++    await pageA.locator('[data-testid="nearby-chip-fuel"]').click();
++    report.v61Features.renderedFuel=Boolean(await waitMap(pageA,s=>s.servicePoints.some(p=>p.layerKey==='fuel')||s.clusterCategories.includes('fuel')));
++    await pageA.locator('[data-testid="nearby-chip-hospitals"]').click();
++    await pageA.screenshot({ path: path.join(SHOTS, '12_map_hospitals_fuel.png') });
++
++    await pageA.locator('[data-testid="nearby-chip-phone"]').click();
++    await pageA.locator('[data-testid="nearby-chip-emergency"]').click();
++    await pageA.waitForTimeout(450);
++    await pageA.screenshot({ path: path.join(SHOTS, '13_map_phone_emergency_layers.png') });
++
++    await pageA.getByRole('button', { name: /^Layers$/i }).click();
++    await pageA.waitForSelector('div[aria-label="Map layers"]');
++    const layerText = await pageA.locator('div[aria-label="Map layers"]').innerText();
++    report.v61Features.layers18Present = layerText.includes('Nearby services (18)') && layerText.includes('Ambulance & rescue');
++    await pageA.getByRole('button', { name: /Hide all/i }).click();
++    await pageA.getByLabel(/Ambulance & rescue/i).check();
++    await pageA.waitForTimeout(250);
++    const emptyNotice = await pageA.locator('[data-testid="service-empty-notice"], div[aria-label="Map layers"]').allInnerTexts();
++    report.v61Features.emptyCategoryHonestNotice = emptyNotice.join(' ').includes('No mapped locations in this area.');
++    await pageA.screenshot({ path: path.join(SHOTS, '14_layers_18_and_empty_honesty.png') });
++    await pageA.locator('div[aria-label="Map layers"]').getByRole('button', { name: /^Restore$/i }).click();
++    await pageA.getByRole('button', { name: /Close layers/i }).click();
++
++    // Test scope dropdown & Assistant installation + map binding
++    await pageA.getByRole('button', { name: /^Assistant$/i }).click();
++    await pageA.waitForSelector('aside[aria-label="RouteShield travel assistant"]');
++    await pageA.getByText(/AI readiness:/).click();
++    await pageA.waitForSelector('[data-testid="ai-readiness-matrix"]');
++    await pageA.screenshot({ path: path.join(SHOTS, '16_assistant_readiness_before.png') });
++
++    // Install real offline Q4 ONNX assistant via UI button
++    await pageA.locator('[data-testid="install-offline-ai-btn"]').click();
++    let aiInstalled = false;
++    for (let s = 0; s < 180; s++) {
++      await pageA.waitForTimeout(1000);
++      const rTxt = await pageA.locator('[data-testid="ai-readiness-bar"]').innerText().catch(() => '');
++      if (s % 15 === 0) console.log(`[v61-ai-install ${s}s]`, rTxt.replace(/\n+/g, ' | ').slice(0, 140));
++      if (rTxt.includes('Full Q4 AI ready')) {
++        aiInstalled = true;
++        break;
++      }
++      if (rTxt.toLowerCase().includes('failed')) break;
++    }
++    report.v61Features.assistantQ4InstalledInBrowser = aiInstalled;
++    await pageA.screenshot({ path: path.join(SHOTS, '17_assistant_onnx_q4_ready.png') });
++
++    const askA = async (q) => {
++      const panel = pageA.locator('aside[aria-label="RouteShield travel assistant"]');
++      const replies = panel.getByTestId('assistant-reply');
++      const ids = await replies.evaluateAll(nodes => nodes.map(n => n.getAttribute('data-reply-id')));
++      const inp = panel.locator('input[type="text"]'); await inp.fill(q); await inp.press('Enter');
++      await pageA.waitForFunction(old => Array.from(document.querySelectorAll('[data-testid="assistant-reply"]')).some(n => !old.includes(n.getAttribute('data-reply-id'))), ids, {timeout:120000});
++      return await replies.last().innerText();
++    };
++    const hospitalReply = await askA('Show hospitals on my map');
++    const fuelReply = await askA('Show fuel stations on my route');
++    const phoneReply = await askA('Show emergency telephone locations');
++    await pageA.screenshot({ path: path.join(SHOTS, '18_assistant_map_binding_queries.png') });
++
++    // Verify facility card "View on map" + clicking highlighted marker opens rich popup with Copy location
++    await askA('Show hospitals on my map');
++    const viewBtn = pageA.locator('aside[aria-label="RouteShield travel assistant"]').getByRole('button', { name: /View on map/i }).last();
++    if (await viewBtn.isVisible()) {
++      await viewBtn.click();
++      await pageA.waitForTimeout(350);
++    }
++    const hlMarker = pageA.locator('button[title*="(hospital)"]').first();
++    if ((await hlMarker.count()) > 0) {
++      await hlMarker.click({ force: true }).catch(() => {});
++      await pageA.waitForTimeout(350);
++    }
++    const popupVisible = await pageA.locator('div[aria-label="Selected facility details"]').isVisible().catch(() => false);
++    report.v61Features.facilityPopupVisible = popupVisible;
++    await pageA.screenshot({ path: path.join(SHOTS, '15_facility_popup_details.png') });
++
++    const multiReply = await askA('Find fuel and a hospital');
++    await askA('Which is closest by road?');
++    await askA('Show the next junction');
++    await pageA.waitForTimeout(500);
++    await pageA.screenshot({ path: path.join(SHOTS, '19_assistant_multiturn_junction.png') });
++
++    const chatTextA = await pageA.locator('aside[aria-label="RouteShield travel assistant"]').innerText();
++    report.assistantQueries.showHospitalsTriggered = /Found/i.test(hospitalReply) && /hospital/i.test(hospitalReply);
++    report.assistantQueries.showFuelOnRouteTriggered = /fuel|petrol/i.test(fuelReply) && /Found/i.test(fuelReply);
++    report.assistantQueries.telephoneHonest = /telephone|112/i.test(phoneReply);
++    report.assistantQueries.multiIntentFuelAndHospital = multiReply.includes('[2/2]');
++
++    // Full controlled movement using the actual selected rendered route, not a single location fix.
++    await pageA.getByRole('button', { name: /Close travel assistant/i }).click();
++    report.liveJourneyEvidence=await replayCompleteJourney(pageA,total);
++    report.v61Features.fullLiveJourney=report.liveJourneyEvidence.passed;
++    await pageA.screenshot({path:path.join(SHOTS,'21_full_controlled_journey_arrived.png')});
++    const stop=pageA.getByRole('button',{name:/^Stop$|Stop navigation/i}).first();
++    if(await stop.isVisible())await stop.click();
++
++    const rawVideo = await pageA.video()?.path();
++    await ctxOnline.close();
++
++    // Zero-Connectivity Cold Restart
++    backendProc.kill('SIGKILL');
++    await new Promise((r) => setTimeout(r, 700));
++    proxy.setBackendUp(false);
++
++    const ctxOff = await chromium.launchPersistentContext(userDataDir, { headless: true, viewport: { width: 1280, height: 800 }, offline: true });
++    const pageB = await ctxOff.newPage();
++    pageB.on('pageerror', (e) => report.pageErrors.push(e.message));
++    await pageB.goto(baseUrl, { waitUntil: 'domcontentloaded' });
++    await pageB.waitForSelector('#global-place-search');
++    await pageB.waitForTimeout(1000);
++    await pageB.getByRole('button', { name: /Compute locally/i }).click();
++    await pageB.waitForTimeout(700);
++    await pageB.getByRole('button', { name: /Dark theme/i }).click();
++    await pageB.waitForTimeout(350);
++    const axeDark = await runAxe(pageB);
++    report.accessibility.darkCriticalSerious = axeDark.violations
++      .filter((v) => v.impact === 'critical' || v.impact === 'serious')
++      .map((v) => `${v.id}: ${v.nodes.map((n) => n.html).slice(0, 2).join(' | ')}`);
++    await pageB.screenshot({ path: path.join(SHOTS, '23_offline_cold_dark_verified.png') });
++
++    await pageB.getByRole('button', { name: /^Assistant$/i }).click();
++    await pageB.waitForSelector('aside[aria-label="RouteShield travel assistant"]');
++    const askB = async (q) => {
++      const panel=pageB.locator('aside[aria-label="RouteShield travel assistant"]');
++      const replies=panel.getByTestId('assistant-reply');
++      const old=await replies.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-reply-id')));
++      const inp=panel.locator('input[type="text"]');await inp.fill(q);await inp.press('Enter');
++      await pageB.waitForFunction(ids=>Array.from(document.querySelectorAll('[data-testid="assistant-reply"]')).some(n=>!ids.includes(n.getAttribute('data-reply-id'))),old,{timeout:120000});
++      return {id:await replies.last().getAttribute('data-reply-id'),runtime:await replies.last().getAttribute('data-runtime'),text:await replies.last().innerText()};
++    };
++    await askB('hi');
++    const coldReplies=[];
++    coldReplies.push(await askB('Where is the nearest reachable hospital?'));
++    coldReplies.push(await askB('Find a petrol station ahead on my route'));
++    coldReplies.push(await askB('Is rain expected along my journey?'));
++    const unknown=await askB('Find Atlantis Super Hospital in Assam');
++    report.coldRuntimeEvidence=coldReplies.map(({id,runtime})=>({id,runtime}));
++    report.zeroConnectivityProof.coldRestartGenerative=coldReplies.some(r=>r.runtime==='onnx_local_slm');
++    await pageB.screenshot({path:path.join(SHOTS,'24_offline_assistant_queries.png')});
++    const offTxt=await pageB.locator('aside[aria-label="RouteShield travel assistant"]').innerText();
++    report.zeroConnectivityProof.places11267LoadedOffline=offTxt.includes('11,267 local places');
++    report.zeroConnectivityProof.unknownAbstained=unknown.text.includes('No matching facility named "Atlantis Super Hospital"');
++    await ctxOff.close();
++
++    // Online Reconnect & Weather Auto-Refresh
++    backendProc = await startBackend(apiPort);
++    proxy.setBackendUp(true);
++    const ctxRec = await chromium.launchPersistentContext(userDataDir, { headless: true, viewport: { width: 1280, height: 800 } });
++    const pageC = await ctxRec.newPage();
++    await pageC.goto(baseUrl, { waitUntil: 'domcontentloaded' });
++    await pageC.waitForSelector('#global-place-search');
++    await pageC.waitForTimeout(1500);
++    const hdr = await pageC.locator('header').innerText();
++    report.zeroConnectivityProof.reconnectedOnline = hdr.includes('Online');
++    await pageC.screenshot({ path: path.join(SHOTS, '25_reconnected_online_weather.png') });
++    await ctxRec.close();
++
++    if (rawVideo && fs.existsSync(rawVideo)) {
++      const mp4 = path.join(ART, 'routeshield_v61_walkthrough.mp4');
++      try {
++        execFileSync('ffmpeg', ['-y', '-i', rawVideo, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4], { stdio: 'ignore' });
++        report.videoMp4 = mp4;
++      } catch {
++        report.videoWebm = rawVideo;
++      }
++      fs.rmSync(rawVideo, { force: true });
++    }
++
++    report.screenshotCount = fs.readdirSync(SHOTS).filter((f) => f.endsWith('.png')).length;
++    fs.writeFileSync(path.join(ART, 'v61_e2e_acceptance_report.json'), JSON.stringify(report, null, 2));
++    console.log(JSON.stringify(report, null, 2));
++    report.releaseGates=evaluateBrowserGate(report);
++    fs.writeFileSync(path.join(ART,'v63_e2e_acceptance_report.json'),JSON.stringify(report,null,2));
++    if(report.releaseGates.browserSoftware.status!=='PASS')throw new Error('Browser acceptance failed: '+JSON.stringify(report.releaseGates.browserSoftware.checks));
++    console.log('Browser software suite passed; separate release, native field and security gates remain independent.');
++  } finally {
++    await proxy.stop();
++    backendProc?.kill('SIGKILL');
++    fs.rmSync(userDataDir, { recursive: true, force: true });
++  }
++}
++
++run().catch((e) => {
++  console.error(e);
++  process.exit(1);
++});
+--- /dev/null
++++ b/scripts/verify_v63_local.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env bash
++# Scoped repeatable checks, NOT a public-release qualification.
++set -euo pipefail
++cd "$(dirname "$0")/.."
++node scripts/audit_v621_source.mjs
++python3 - <<'PY'
++import ast,pathlib
++files=[p for d in ['backend','scripts','ml-assistant'] for p in pathlib.Path(d).rglob('*.py') if not any(x in p.parts for x in ['.venv','__pycache__'])]
++for p in files:ast.parse(p.read_text(),filename=str(p))
++print('Python syntax:',len(files),'files')
++PY
++node scripts/test_v63_regressions.mjs
++node scripts/test_v621_core.mjs
++python3 scripts/test_v621_weather.py
++node scripts/test_v62_source.mjs
++node scripts/test_v62_proxy.mjs
++node --check scripts/verify_v63_acceptance.mjs
++python3 scripts/check_v62_resources.py --bundled-only
++printf '\nScoped local checks passed. Full resource preflight, full build, full backend/browser tests, native device and release gates remain separate.\n'
+--- a/deploy/caddy/Caddyfile.prod
++++ b/deploy/caddy/Caddyfile.prod
+@@ -12,7 +12,7 @@
+ 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+ 		X-Content-Type-Options "nosniff"
+ 		Referrer-Policy "strict-origin-when-cross-origin"
+-		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
++		Permissions-Policy "geolocation=(self), camera=(), microphone=(self)"
+ 		X-Frame-Options "DENY"
+ 		Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'"
+ 		-Server

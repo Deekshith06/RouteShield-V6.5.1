@@ -1,0 +1,60 @@
+FAIL pack metadata without actual tile cache cannot qualify maps Expected values to be strictly equal:
+
+true !== false
+
+FAIL missing CacheStorage cannot qualify maps Expected values to be strictly equal:
+
+true !== false
+
+FAIL registration without controlling service worker is not ready Expected values to be strictly equal:
+
+true !== false
+
+FAIL unsigned places bundle fails integrity Expected values to be strictly equal:
+
+false !== true
+
+FAIL v5.1 bundle cannot pass with legacy-only digest Expected values to be strictly equal:
+
+false !== true
+
+FAIL regional readiness cannot count another region Expected values to be strictly equal:
+
+true !== false
+
+FAIL local TTS does not establish offline speech recognition Expected values to be strictly equal:
+
+true !== false
+
+PASS valid signed selected region remains available
+FAIL wrong region places payload cannot be stored Missing expected rejection.
+FAIL missing places digest cannot be stored Missing expected rejection.
+FAIL wrong places count cannot be stored Missing expected rejection.
+PASS valid signed places payload is stored
+FAIL model cancellation stops publication and later file requests Expected values to be strictly equal:
+
+true !== false
+
+FAIL failed model shard cannot publish a complete manifest The expression evaluated to a falsy value:
+
+  assert(!m.writes.includes('/manifest'))
+
+FAIL unavailable hash cannot be accepted as verified model Expected values to be strictly equal:
+
+true !== false
+
+FAIL checksum mismatch does not delete unrelated existing model cache Expected values to be strictly equal:
+
+1 !== 0
+
+FAIL successful fixture publishes manifest after files Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
++   '/manifest',
+    '/api/v1/offline-slm/config.json',
+    '/api/v1/offline-slm/tokenizer.json',
+-   '/manifest'
+  ]
+
+RESULT 2 passed, 15 failed; actual source functions, controlled dependencies

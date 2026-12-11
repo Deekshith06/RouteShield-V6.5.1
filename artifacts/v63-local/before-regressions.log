@@ -1,0 +1,119 @@
+FAIL BUG-0001 health proxy matchers The expression evaluated to a falsy value:
+
+  assert(readFileSync(path.join(root,'frontend/vite.config.ts'),'utf8').includes("'/healthz'"))
+
+FAIL BUG-0002 rejects 200 HTML Expected values to be strictly equal:
+
+true !== false
+
+FAIL BUG-0002 healthy schema and degraded/malformed JSON Expected values to be strictly equal:
+
+true !== false
+
+PASS BUG-0002 HTTP statuses and abort timeout
+FAIL BUG-0003 policy allows same-origin mic, retains camera restriction The expression evaluated to a falsy value:
+
+  assert(s.includes('microphone=(self)'))
+
+FAIL BUG-0006 rejects expired checkpoint in fresh envelope Expected values to be strictly equal:
++ actual - expected
+
++ {
++   cachedAgeMin: 0,
++   checkpoints: [
++     {
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T09:00:00.000Z',
++       freshness: 'cached',
++       issued_at_iso: '2026-11-28T02:57:27.829Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0
++     }
++   ],
++   freshness: 'cached',
++   generated_at_iso: '2026-11-28T09:57:27.829Z'
++ }
+- null
+
+FAIL BUG-0006 rejects wrong forecast hour and preserves zero rainfall Expected values to be strictly equal:
++ actual - expected
+
++ {
++   cachedAgeMin: 0,
++   checkpoints: [
++     {
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T08:00:00.000Z',
++       freshness: 'cached',
++       issued_at_iso: '2026-11-28T09:57:27.829Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0
++     }
++   ],
++   freshness: 'cached',
++   generated_at_iso: '2026-11-28T09:57:27.829Z'
++ }
+- null
+
+FAIL BUG-0007 abort before request / in-flight with cache Expected values to be strictly equal:
++ actual - expected
+
++ {
++   cachedAgeMin: 0,
++   checkpoints: [
++     {
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T09:00:00.000Z',
++       freshness: 'cached',
++       issued_at_iso: '2026-11-28T09:57:27.829Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0
++     }
++   ],
++   freshness: 'cached',
++   generated_at_iso: '2026-11-28T09:57:27.829Z'
++ }
+- null
+
+FAIL BUG-0008 authoritative verified empty update clears stale metadata Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   imagery: [
++     {
++       label: 'old'
++     }
++   ],
++   junctions: [
++     {
++       id: 'old'
++     }
++   ]
+-   imagery: [],
+-   junctions: []
+  }
+
+PASS BUG-0008 missing, corrupt and older metadata retain prior data
+FAIL BUG-0009 consistent connectivity truth table Expected values to be strictly equal:
++ actual - expected
+
++ 'OFFLINE'
+- 'DEGRADED_CONNECTION'
+
+FAIL BUG-0004 remaining journey weather uses fractional edge duration and arrival preview.remainingWeatherCheckpoints is not a function
+FAIL BUG-0011 fractional split continuity, conservation and boundaries preview.splitJourney is not a function
+FAIL BUG-0012 behind same edge excluded, ahead retained, ambiguous reversed loop excluded geo.buildRouteProjectionIndex is not a function
+FAIL BUG-0014 photo bytes must match SHA and image MIME Cannot find module './verifiedPhoto.js'
+Require stack:
+- /tmp/rs63-VGN4fG/package.json
+FAIL BUG-0020 offline no voices or remote only: both speech paths refuse; local voice works Expected values to be strictly equal:
+
+true !== false
+
+RESULT: 2 passed, 14 failed; isolated tests only, not complete app verification.

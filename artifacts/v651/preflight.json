@@ -1,0 +1,156 @@
+{
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "required_tools": {
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node",
+    "npm": "/opt/nvm/versions/node/v22.16.0/bin/npm",
+    "docker": null,
+    "psql": null
+  },
+  "python_packages": {
+    "fastapi": {
+      "version": "0.128.2",
+      "satisfies": true
+    },
+    "uvicorn": {
+      "version": "0.48.0",
+      "satisfies": true
+    },
+    "pydantic": {
+      "version": "2.13.5",
+      "satisfies": true
+    },
+    "python-multipart": {
+      "version": "0.0.29",
+      "satisfies": true
+    },
+    "asyncpg": {
+      "version": null,
+      "satisfies": false
+    },
+    "SQLAlchemy": {
+      "version": "2.0.50",
+      "satisfies": true
+    },
+    "GeoAlchemy2": {
+      "version": null,
+      "satisfies": false
+    },
+    "networkx": {
+      "version": "3.6.1",
+      "satisfies": true
+    },
+    "osmnx": {
+      "version": null,
+      "satisfies": false
+    },
+    "osmium": {
+      "version": null,
+      "satisfies": false
+    },
+    "numpy": {
+      "version": "2.3.5",
+      "satisfies": true
+    },
+    "rasterio": {
+      "version": "1.5.0",
+      "satisfies": true
+    },
+    "pyproj": {
+      "version": "3.7.2",
+      "satisfies": true
+    },
+    "shapely": {
+      "version": "2.1.2",
+      "satisfies": true
+    },
+    "httpx": {
+      "version": "0.28.1",
+      "satisfies": true
+    },
+    "httpx2": {
+      "version": null,
+      "satisfies": false
+    },
+    "scikit-learn": {
+      "version": "1.8.0",
+      "satisfies": true
+    },
+    "skops": {
+      "version": null,
+      "satisfies": false
+    },
+    "xgboost": {
+      "version": "3.1.3",
+      "satisfies": true
+    },
+    "scipy": {
+      "version": "1.17.0",
+      "satisfies": true
+    },
+    "Pillow": {
+      "version": "12.3.0",
+      "satisfies": false
+    },
+    "requests": {
+      "version": "2.32.5",
+      "satisfies": true
+    },
+    "mapbox-vector-tile": {
+      "version": null,
+      "satisfies": false
+    },
+    "pytest": {
+      "version": "9.0.2",
+      "satisfies": true
+    },
+    "hypothesis": {
+      "version": null,
+      "satisfies": false
+    }
+  },
+  "node_packages": {
+    "@fontsource/ibm-plex-sans": null,
+    "@fontsource/inter": null,
+    "@fontsource/jetbrains-mono": null,
+    "@huggingface/transformers": null,
+    "@mlc-ai/web-llm": null,
+    "@playwright/test": null,
+    "@radix-ui/react-slot": null,
+    "@sqlite.org/sqlite-wasm": null,
+    "@testing-library/jest-dom": null,
+    "@testing-library/react": null,
+    "@types/geojson": null,
+    "@types/node": null,
+    "@types/react": null,
+    "@types/react-dom": null,
+    "@vitejs/plugin-react": null,
+    "autoprefixer": null,
+    "axe-core": null,
+    "clsx": null,
+    "dexie": null,
+    "dexie-react-hooks": null,
+    "fake-indexeddb": null,
+    "fast-check": null,
+    "jsdom": null,
+    "lucide-react": null,
+    "maplibre-gl": null,
+    "postcss": null,
+    "react": null,
+    "react-dom": null,
+    "react-map-gl": null,
+    "tailwind-merge": null,
+    "tailwindcss": null,
+    "typescript": null,
+    "vite": null,
+    "vite-plugin-pwa": null,
+    "vitest": null,
+    "workbox-precaching": null,
+    "workbox-routing": null
+  },
+  "resources": {
+    "exit_code": 1,
+    "output": "SQLite integrity: ok records: 11267\nBundled data failures: []\nMissing external artifacts: [\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/config.json\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/generation_config.json\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/merges.txt\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/onnx/model_q4.onnx\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/special_tokens_map.json\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer.json\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer_config.json\",\n  \"data/v5/routeshield-qwen05b-v51-browser-onnx/vocab.json\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/added_tokens.json\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/chat_template.jinja\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/genai_config.json\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/merges.txt\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx.data\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/special_tokens_map.json\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer.json\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer_config.json\",\n  \"data/v5/routeshield-qwen05b-v51-onnx-int4/vocab.json\",\n  \"data/v5/ner_junctions_v6.json\",\n  \"data/v5/ner_imagery_manifest.json\"\n]\nRoad graph/PostGIS generation and runtime/browser gates require independent verification; this script does not qualify them.\n",
+    "error": ""
+  },
+  "status": "BLOCKED"
+}

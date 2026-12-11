@@ -1,0 +1,87 @@
+{
+  "version": "1.0",
+  "disclaimer": "Official public Indian emergency & disaster helpline contacts. Voice calls, SMS, and dispatch require active cellular/telecommunications coverage; GNSS satellite reception alone cannot transmit emergency calls or messages. This directory does not replace certified emergency dispatch or medical triage.",
+  "verified_at": "2026-11-27",
+  "national": [
+    {
+      "id": "erss-112",
+      "scope": "National (All NER States & Union Territories)",
+      "label": "Emergency Response Support System (Police, Fire, Medical)",
+      "number": "112",
+      "type": "emergency_unified",
+      "source_url": "https://www.mha.gov.in/emergency-response-support-system-erss",
+      "authority": "Ministry of Home Affairs, Government of India"
+    },
+    {
+      "id": "ambulance-108",
+      "scope": "National / Assam, Meghalaya & participating states",
+      "label": "Emergency Ambulance Service",
+      "number": "108",
+      "type": "medical_ambulance",
+      "source_url": "https://www.nhm.gov.in/",
+      "authority": "National Health Mission / State Health Departments"
+    },
+    {
+      "id": "fire-101",
+      "scope": "National",
+      "label": "Fire Service Emergency",
+      "number": "101",
+      "type": "fire",
+      "source_url": "https://www.mha.gov.in/",
+      "authority": "Ministry of Home Affairs, Government of India"
+    },
+    {
+      "id": "ndma-control",
+      "scope": "National",
+      "label": "NDMA Disaster Control Room",
+      "number": "011-26701728",
+      "type": "disaster_authority",
+      "source_url": "https://ndma.gov.in/",
+      "authority": "National Disaster Management Authority"
+    },
+    {
+      "id": "ndrf-helpline",
+      "scope": "National",
+      "label": "NDRF Disaster Response Helpline",
+      "number": "011-24363260",
+      "type": "rescue_authority",
+      "source_url": "https://ndrf.gov.in/",
+      "authority": "National Disaster Response Force"
+    }
+  ],
+  "states": {
+    "Arunachal Pradesh": [
+      { "id": "ap-seoc", "label": "Arunachal Pradesh SEOC Toll-Free", "number": "1070", "type": "seoc", "source_url": "https://sdma-arunachal.in/", "authority": "Arunachal Pradesh SDMA" },
+      { "id": "ap-ctrl", "label": "Arunachal Pradesh SEOC Helpline", "number": "+91-9436074396", "type": "seoc_mobile", "source_url": "https://sdma-arunachal.in/", "authority": "Arunachal Pradesh SDMA" }
+    ],
+    "Assam": [
+      { "id": "as-seoc", "label": "ASDMA State Emergency Operations Centre", "number": "1070", "type": "seoc", "source_url": "https://asdma.gov.in/", "authority": "Assam State Disaster Management Authority" },
+      { "id": "as-deoc", "label": "Assam District Emergency Operations Centre", "number": "1077", "type": "deoc", "source_url": "https://asdma.gov.in/", "authority": "ASDMA" },
+      { "id": "as-ctrl", "label": "ASDMA Control Room", "number": "0361-2237219", "type": "seoc_landline", "source_url": "https://asdma.gov.in/", "authority": "ASDMA" }
+    ],
+    "Manipur": [
+      { "id": "mn-erss", "label": "Manipur ERSS Unified Helpline", "number": "112", "type": "emergency_unified", "source_url": "https://ndma.gov.in/", "authority": "Government of Manipur / MHA" },
+      { "id": "mn-ctrl", "label": "Manipur State Relief & Disaster Control Room", "number": "0385-2443441", "type": "seoc_landline", "source_url": "https://ndma.gov.in/", "authority": "NDMA / Manipur Relief & DM" }
+    ],
+    "Meghalaya": [
+      { "id": "ml-ctrl", "label": "Meghalaya SDMA Control Room", "number": "0364-2502098", "type": "seoc_landline", "source_url": "https://ndma.gov.in/", "authority": "Meghalaya SDMA" },
+      { "id": "ml-deoc", "label": "Meghalaya District Emergency Operations Centre", "number": "1077", "type": "deoc", "source_url": "https://ndma.gov.in/", "authority": "Meghalaya SDMA" }
+    ],
+    "Mizoram": [
+      { "id": "mz-ctrl", "label": "Mizoram DM&R Control Room", "number": "0389-2322411", "type": "seoc_landline", "source_url": "https://ndma.gov.in/", "authority": "Mizoram Dept. of Disaster Management & Rehabilitation" }
+    ],
+    "Nagaland": [
+      { "id": "nl-seoc", "label": "Nagaland State Emergency Operations Centre", "number": "1070", "type": "seoc", "source_url": "https://nagaland.gov.in/", "authority": "Nagaland SDMA" },
+      { "id": "nl-ctrl", "label": "Nagaland SEOC Landline", "number": "0370-2291120", "type": "seoc_landline", "source_url": "https://nagaland.gov.in/", "authority": "Nagaland SDMA" }
+    ],
+    "Sikkim": [
+      { "id": "sk-erss", "label": "Sikkim ERSS Emergency Helpline", "number": "112", "type": "emergency_unified", "source_url": "https://www.mha.gov.in/", "authority": "Government of Sikkim / MHA" },
+      { "id": "sk-deoc", "label": "Sikkim District Emergency Helpline", "number": "1077", "type": "deoc", "source_url": "https://ndma.gov.in/", "authority": "Sikkim SDMA" }
+    ],
+    "Tripura": [
+      { "id": "tr-seoc", "label": "Tripura State Emergency Operations Centre", "number": "1070", "type": "seoc", "source_url": "https://northtripura.nic.in/", "authority": "Tripura SDMA" },
+      { "id": "tr-deoc", "label": "Tripura District Emergency Operations Centre", "number": "1077", "type": "deoc", "source_url": "https://northtripura.nic.in/", "authority": "Tripura SDMA" },
+      { "id": "tr-ctrl", "label": "Tripura SEOC Control Line", "number": "0381-2416045", "type": "seoc_landline", "source_url": "https://northtripura.nic.in/", "authority": "Tripura SDMA" }
+    ]
+  }
+}

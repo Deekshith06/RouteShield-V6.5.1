@@ -1,0 +1,793 @@
+--- V6.5/backend/ner/main.py
++++ V6.5.1/backend/ner/main.py
+@@ -453,7 +453,7 @@
+     return NetworkStatus(**values, hubs=HUBS, risk_alert=RISK_ALERT,
+                          model_loaded=state.model is not None, weather_fresh=wetness > 0,
+                          scenario_available=state.model is not None and wetness > 0 and mismatches == 0,
+-                         backend_version="6.5.0")
++                         backend_version="6.5.1")
+ 
+ 
+ def scenario_model(state: Runtime, snapshot: Snapshot) -> tuple[Any, str]:
+--- V6.5/backend/tests/test_v61_runtime_remediation.py
++++ V6.5.1/backend/tests/test_v61_runtime_remediation.py
+@@ -8,7 +8,7 @@
+         res = client.get("/api/v1/status")
+         assert res.status_code == 200
+         body = res.json()
+-        assert body["backend_version"] == "6.5.0"
++        assert body["backend_version"] == "6.5.1"
+ 
+ 
+ def test_v61_offline_slm_manifest_contract() -> None:
+--- V6.5/frontend/src/AppContext.tsx
++++ V6.5.1/frontend/src/AppContext.tsx
+@@ -1292,7 +1292,7 @@
+   const [readiness, setReadiness] = useState<OfflineReadinessReport | null>(null)
+   const [offlineRoute, setOfflineRoute] = useState<OfflineRouteResult | null>(null)
+   const [offlineRouteError, setOfflineRouteError] = useState<string | null>(null)
+-  offlineReadyRef.current = loadedRegion !== null || placesStatus === 'ready'
++  offlineReadyRef.current = Boolean(loadedRegion && readiness?.mapsInstalled && readiness.routingAvailable && readiness.placesInstalled && readiness.serviceWorkerReady && readiness.installedRegions.some(m => m.region === loadedRegion))
+ 
+   const refreshPacks = useCallback(async () => {
+     const list = await listStoredRegionPacks().catch(() => [])
+--- V6.5/frontend/src/buildInfo.ts
++++ V6.5.1/frontend/src/buildInfo.ts
+@@ -3,7 +3,7 @@
+ declare const __BUILD_TIME__: string | undefined;
+ 
+ export const APP_BUILD_INFO = {
+-  version: typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "6.5.0",
+-  commit: typeof __BUILD_COMMIT__ !== "undefined" ? __BUILD_COMMIT__ : "v6.5.0-rc",
++  version: typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "6.5.1",
++  commit: typeof __BUILD_COMMIT__ !== "undefined" ? __BUILD_COMMIT__ : "v6.5.1-rc",
+   builtAt: typeof __BUILD_TIME__ !== "undefined" ? __BUILD_TIME__ : "development",
+ } as const;
+--- V6.5/frontend/src/classicPremiumUi.test.tsx
++++ V6.5.1/frontend/src/classicPremiumUi.test.tsx
+@@ -158,7 +158,7 @@
+     expect((await loadRegionPack('assam'))?.meta.generation).toBe(5)
+ 
+     const report = await runOfflineReadinessCheck({ generation: 6 })
+-    expect(report.mapsInstalled).toBe(true)
++    expect(report.mapsInstalled).toBe(false) // No actual tile cache was installed by this fixture
+     expect(report.routingAvailable).toBe(false) // 0 edges in dummy test graph
+     expect(report.generationConsistent).toBe(false)
+     expect(report.updateRecommended).toBe(true)
+--- V6.5/frontend/src/components/OfflineSetupModal.tsx
++++ V6.5.1/frontend/src/components/OfflineSetupModal.tsx
+@@ -46,6 +46,7 @@
+       region: 'ner-all',
+       profile,
+       includeConversationalAi: withOptionalAi && !aiInstalled,
++      includeOfflineVoice: false,
+       userConsented: true,
+     })
+     void updated
+@@ -54,6 +55,7 @@
+         region: 'ner-all',
+         profile,
+         includeConversationalAi: withOptionalAi && !aiInstalled,
++        includeOfflineVoice: false,
+         userConsented: true,
+       })
+       .then(async (finalState) => {
+@@ -130,7 +132,7 @@
+           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12px]">
+             <div className="rounded-md border border-[var(--border)] p-3 space-y-1">
+               <div className="inline-flex items-center gap-1.5 font-semibold text-[var(--status-safe)]">
+-                <CheckCircle2 size={14} /> Works 100% offline
++                <CheckCircle2 size={14} /> Designed for offline use after verification
+               </div>
+               <p className="text-[var(--text-secondary)]">
+                 Vector maps, A* turn-by-turn navigation, automatic rerouting, SVG junction diagrams, nearby hospitals/fuel/repair/stay search, and 112/SEOC lookup.
+@@ -169,17 +171,17 @@
+             <label className="flex items-start gap-2.5 rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-3 text-[12px] cursor-pointer">
+               <input
+                 type="checkbox"
+-                checked={selection.includeOfflineVoice}
+-                onChange={(e) => provisioningCoordinator.updateSelection({ includeOfflineVoice: e.target.checked })}
++                checked={false}
++                disabled
+                 className="mt-0.5"
+               />
+               <div>
+                 <div className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
+                   <Volume2 size={14} />
+-                  Include optional offline speech recognition pack (~45 MB Vosk EN-IN)
++                  Offline speech recognition pack (not available in browser)
+                 </div>
+                 <div className="mt-0.5 text-[var(--text-secondary)]">
+-                  Explicit opt-in only. Enables offline spoken query recognition alongside native Web Speech / Android Vosk companion.
++                  Browser offline speech recognition is not verified or installable here. Use typed queries; local system voices may support spoken guidance.
+                 </div>
+               </div>
+             </label>
+--- V6.5/frontend/src/localAiClient.ts
++++ V6.5.1/frontend/src/localAiClient.ts
+@@ -302,12 +302,14 @@
+ 
+ export async function installOptionalWebLlmModel(
+   onProgress?: (pct: number, text: string) => void,
++  signal?: AbortSignal,
+ ): Promise<{ ok: boolean; message: string }> {
+   const gpu = await detectWebGpuSupport();
+   const devicePref: "webgpu" | "wasm" = gpu.supported ? "webgpu" : "wasm";
+   try {
++    signal?.throwIfAborted();
+     onProgress?.(5, "Fetching RouteShield fine-tuned ONNX Q4 manifest...");
+-    const mRes = await fetch(ROUTESHIELD_FINE_TUNED_ONNX_MANIFEST_PATH);
++    const mRes = await fetch(ROUTESHIELD_FINE_TUNED_ONNX_MANIFEST_PATH, { signal });
+     if (!mRes.ok) {
+       return { ok: false, message: `Offline SLM manifest unavailable (HTTP ${mRes.status}); Tier 1 classifier active.` };
+     }
+@@ -317,6 +319,7 @@
+       files?: Record<string, { sha256: string; size_bytes: number }>;
+     };
+     const entries = Object.entries(manifest.files ?? {});
++    signal?.throwIfAborted();
+     if (!manifest.available || entries.length === 0) {
+       return { ok: false, message: "Fine-tuned RouteShield ONNX weights not provisioned on server yet." };
+     }
+@@ -324,20 +327,19 @@
+       return { ok: false, message: "Browser CacheStorage unavailable for persistent offline model storage." };
+     }
+     const cache = await caches.open(SLM_CACHE_NAME);
+-    await cache.put(ROUTESHIELD_FINE_TUNED_ONNX_MANIFEST_PATH, new Response(manifestText, { status: 200, headers: { "Content-Type": "application/json" } }));
+ 
+     for (let i = 0; i < entries.length; i++) {
+       const [relPath, meta] = entries[i];
+       const urlKey = `/api/v1/offline-slm/${relPath}`;
+       onProgress?.(Math.min(82, 10 + Math.round((i / entries.length) * 72)), `Downloading & verifying ${relPath}...`);
+-      const fRes = await fetch(urlKey);
++      const fRes = await fetch(urlKey, { signal });
+       if (!fRes.ok) {
+         return { ok: false, message: `Failed fetching SLM file ${relPath} (HTTP ${fRes.status}).` };
+       }
+       const cacheClone = fRes.clone();
+       const digest = await sha256ResponseHex(fRes);
+-      if (digest && meta.sha256 && digest !== meta.sha256) {
+-        await caches.delete(SLM_CACHE_NAME).catch(() => false);
++      signal?.throwIfAborted();
++      if (!digest || !/^[a-f0-9]{64}$/i.test(meta.sha256 ?? "") || digest.toLowerCase() !== meta.sha256.toLowerCase()) {
+         return { ok: false, message: `SHA-256 integrity verification failed on ${relPath}.` };
+       }
+       const typedResp = new Response(cacheClone.body, {
+@@ -348,8 +350,12 @@
+       });
+       await cache.put(urlKey, cacheClone.body ? typedResp : cacheClone);
+     }
++    signal?.throwIfAborted();
++    await cache.put(ROUTESHIELD_FINE_TUNED_ONNX_MANIFEST_PATH, new Response(manifestText, { status: 200, headers: { "Content-Type": "application/json" } }));
++    signal?.throwIfAborted();
+     onProgress?.(90, `Initializing RouteShield fine-tuned ONNX Q4 (${devicePref.toUpperCase()}) self-test...`);
+     const initRes = await initVerifiedOnnxSlmFromCache(devicePref);
++    signal?.throwIfAborted();
+     onProgress?.(initRes.ok ? 100 : 90, initRes.detail);
+     return { ok: initRes.ok, message: initRes.detail };
+   } catch (err) {
+--- V6.5/frontend/src/offlineDownloadManager.ts
++++ V6.5.1/frontend/src/offlineDownloadManager.ts
+@@ -44,7 +44,8 @@
+         // Automatically resume waiting jobs cleanly when network recovers
+         for (const job of this.jobs.values()) {
+           if (job.status === 'waiting_retry') {
+-            void this.startOrResume(job.region)
++            // Active downloads already retry internally; do not start a second job with lost selection.
++            if (!this.activePromises.has(job.region)) this.jobs.set(job.region, { ...job, status: 'paused', message: 'Resume the selected package to retry.' })
+           }
+         }
+       })
+@@ -132,6 +133,7 @@
+       profile: options.profile,
+       requireEssentialPlaces: options.requireEssentialPlaces,
+       onProgress: (prog: PackDownloadProgress) => {
++        if (controller.signal.aborted) return
+         const total = Math.max(1, prog.totalTiles)
+         const pct = prog.phase === 'done' ? 100 : Math.min(99, Math.round((prog.doneTiles / total) * 100))
+         const status: QueueJobStatus =
+@@ -158,6 +160,7 @@
+       },
+     })
+       .then((meta) => {
++        controller.signal.throwIfAborted()
+         this.jobs.set(region, {
+           region,
+           status: 'completed',
+@@ -227,6 +230,7 @@
+       })
+     }
+     this.controllers.get(region)?.abort()
++    await this.activePromises.get(region)?.catch(() => {})
+     clearDownloadCheckpoint(region)
+     this.jobs.delete(region)
+     this.emit()
+--- V6.5/frontend/src/offlineStorage.ts
++++ V6.5.1/frontend/src/offlineStorage.ts
+@@ -22,7 +22,6 @@
+ } from './offlineSearch'
+ import { inspectOfflineVoiceCapabilities } from './offlineVoice'
+ import {
+-  isClassifierSelfTestVerified,
+   verifyClassifierReadiness,
+   getVerifiedLocalAiRuntimeState,
+ } from './localAiClient'
+@@ -542,17 +541,15 @@
+       emergency_contacts?: EmergencyDirectoryBundle
+       places?: EssentialPlaceRecord[]
+     }
+-    if (!Array.isArray(payload.places)) {
+-      if (requirePlaces) {
+-        throw new Error(`Essential services bundle missing 'places' array for '${region}'`)
+-      }
+-      return null
++    if (payload.region !== region || (payload.version !== '5.0' && payload.version !== '5.1') || !Array.isArray(payload.places) || payload.count !== payload.places.length || !/^[a-f0-9]{64}$/i.test(payload.sha256 ?? '')) {
++      throw new Error(`Integrity check failed for essential places manifest '${region}'`)
+     }
+     const ver = payload.version === '5.0' ? '5.0' : '5.1'
+     const expectedSha = await sha256PlacesHex(payload.places, payload.emergency_contacts, ver)
+-    if (payload.sha256 && payload.sha256 !== expectedSha) {
++    if (payload.sha256 !== expectedSha) {
+       throw new Error(`Integrity check failed for essential places bundle '${region}'`)
+     }
++    signal?.throwIfAborted()
+     if (payload.emergency_contacts) {
+       saveEmergencyDirectory(payload.emergency_contacts)
+     } else if (requirePlaces) {
+@@ -656,6 +653,9 @@
+     urls: string[]
+     estimated_bytes?: number
+   }
++  if (manifest.region !== region || !Number.isInteger(manifest.generation) || manifest.generation < 1 || !Array.isArray(manifest.urls) || (manifest.estimated_bytes !== undefined && (!Number.isFinite(manifest.estimated_bytes) || manifest.estimated_bytes < 0)) || (options.fetchTiles !== false && (manifest.urls.length === 0 || typeof caches === 'undefined')) || manifest.urls.some(u => typeof u !== 'string' || !/^\/api\/v1\/tiles\/\d+\/\d+\/\d+\.pbf$/.test(u))) {
++    throw new Error(`Invalid or unavailable tile manifest for '${region}'`)
++  }
+   const estBytes = (manifest.estimated_bytes ?? manifest.urls.length * 14_000) + 6_000_000
+   const quota = await checkStorageQuotaSufficient(estBytes)
+   if (!quota.ok) {
+@@ -671,6 +671,7 @@
+   }
+   const graphBytesHeader = Number(graphRes.headers.get('content-length') || 0)
+   const pack = (await graphRes.json()) as OfflineGraphPack
++  if (pack.region !== region) throw new Error(`Graph region mismatch for ${region}`)
+   if (pack.generation !== manifest.generation) {
+     throw new Error(
+       `Generation mismatch between tile manifest (${manifest.generation}) and graph (${pack.generation}); retry download.`,
+@@ -782,16 +783,18 @@
+               )
+               attempt += 1
+               await new Promise<void>((resolve, reject) => {
+-                const t = setTimeout(resolve, waitMs)
+-                options.signal?.addEventListener(
+-                  'abort',
+-                  () => {
+-                    clearTimeout(t)
+-                    abortedForPause = true
+-                    reject(new DOMException('Download paused or cancelled', 'AbortError'))
+-                  },
+-                  { once: true },
+-                )
++                const cancel = () => {
++                  clearTimeout(t)
++                  options.signal?.removeEventListener('abort', cancel)
++                  abortedForPause = true
++                  reject(new DOMException('Download paused or cancelled', 'AbortError'))
++                }
++                const t = setTimeout(() => {
++                  options.signal?.removeEventListener('abort', cancel)
++                  resolve()
++                }, waitMs)
++                if (options.signal?.aborted) cancel()
++                else options.signal?.addEventListener('abort', cancel, { once: true })
+               })
+               continue
+             }
+@@ -837,16 +840,18 @@
+               )
+               attempt += 1
+               await new Promise<void>((resolve, reject) => {
+-                const t = setTimeout(resolve, waitMs)
+-                options.signal?.addEventListener(
+-                  'abort',
+-                  () => {
+-                    clearTimeout(t)
+-                    abortedForPause = true
+-                    reject(new DOMException('Download paused or cancelled', 'AbortError'))
+-                  },
+-                  { once: true },
+-                )
++                const cancel = () => {
++                  clearTimeout(t)
++                  options.signal?.removeEventListener('abort', cancel)
++                  abortedForPause = true
++                  reject(new DOMException('Download paused or cancelled', 'AbortError'))
++                }
++                const t = setTimeout(() => {
++                  options.signal?.removeEventListener('abort', cancel)
++                  resolve()
++                }, waitMs)
++                if (options.signal?.aborted) cancel()
++                else options.signal?.addEventListener('abort', cancel, { once: true })
+               })
+               continue
+             }
+@@ -856,14 +861,21 @@
+         }
+       }
+ 
++      let workerFailed = false
+       const worker = async () => {
+-        while (idx < pendingUrls.length) {
+-          const nextPath = pendingUrls[idx++]
+-          await fetchSingleTile(nextPath)
++        try {
++          while (!workerFailed && idx < pendingUrls.length) {
++            const nextPath = pendingUrls[idx++]
++            await fetchSingleTile(nextPath)
++          }
++        } catch (err) {
++          workerFailed = true
++          throw err
+         }
+       }
+-
+-      await Promise.all(Array.from({ length: Math.min(concurrency, Math.max(1, pendingUrls.length)) }, () => worker()))
++      const results = await Promise.allSettled(Array.from({ length: Math.min(concurrency, Math.max(1, pendingUrls.length)) }, () => worker()))
++      const failed = results.find((r): r is PromiseRejectedResult => r.status === 'rejected')
++      if (failed) throw failed.reason
+ 
+       const verifiedAll = await Promise.all(manifest.urls.map((u) => cache.match(u.split('?')[0])))
+       if (!verifiedAll.every(Boolean)) {
+@@ -871,6 +883,7 @@
+       }
+     }
+ 
++    options.signal?.throwIfAborted()
+     emit('committing', downloadedTiles, manifest.urls.length, 'Downloading essential services & activating package...', {
+       downloadedBytes,
+       totalBytes: totalEstimatedBytes,
+@@ -902,6 +915,7 @@
+       }
+     }
+ 
++    options.signal?.throwIfAborted()
+     if (placesErr && requireEssential) {
+       // Preserve verified tiles & graph as maps_only partial package (NEVER mark complete!) so user can retry ONLY missing places.
+       const partialMeta = await saveVerifiedRegionPack(
+@@ -984,7 +998,7 @@
+     )
+     return meta
+   } finally {
+-    const keepStaged = Boolean(options.keepStagingOnAbort && abortedForPause)
++    const keepStaged = Boolean(options.keepStagingOnAbort && (abortedForPause || options.signal?.aborted))
+     if (!promoted && !keepStaged && stagedCacheName && typeof caches !== 'undefined' && typeof caches.delete === 'function') {
+       await caches.delete(stagedCacheName).catch(() => false)
+     }
+@@ -994,13 +1008,13 @@
+ export async function runOfflineReadinessCheck(serverStatus?: {
+   generation?: number
+   weather_at?: string | null
+-} | null): Promise<OfflineReadinessReport> {
+-  const installed = await listStoredRegionPacks().catch(() => [])
+-  const checkpoints = listDownloadCheckpoints()
++} | null, region?: string): Promise<OfflineReadinessReport> {
++  const installed = (await listStoredRegionPacks().catch(() => [])).filter(m => !region || m.region === region)
++  const checkpoints = listDownloadCheckpoints().filter(m => !region || m.region === region)
+   const swReady =
+     typeof navigator !== 'undefined' &&
+     'serviceWorker' in navigator &&
+-    Boolean(navigator.serviceWorker.controller || (await navigator.serviceWorker.getRegistration().catch(() => null)))
++    Boolean(navigator.serviceWorker.controller)
+   let storagePersisted: boolean | null = null
+   let availableBytes: number | null = null
+   let usedBytes: number | null = null
+@@ -1031,8 +1045,11 @@
+       integrityFailed = true
+       partialResourcesMissing.push(`Routing graph (${meta.region})`)
+     }
+-    if (meta.tileCacheName && typeof caches !== 'undefined') {
+-      const hasCache = await caches.has(meta.tileCacheName).catch(() => false)
++    if (!meta.tileCacheName || typeof caches === 'undefined' || meta.tileCount <= 0 || meta.resourcesStatus?.tiles === 'not_selected') {
++      tileIncomplete = true
++      partialResourcesMissing.push(`Map tiles unavailable (${meta.region})`)
++    } else {
++      const hasCache = await Promise.resolve().then(() => caches.has(meta.tileCacheName!)).catch(() => false)
+       if (!hasCache) {
+         tileIncomplete = true
+         partialResourcesMissing.push(`Map tile cache (${meta.region})`)
+@@ -1055,6 +1072,7 @@
+         }
+       }
+     }
++    if (meta.edgeCount <= 0) partialResourcesMissing.push(`Empty routing graph (${meta.region})`)
+     if (meta.partialFailureReason || meta.resourcesStatus?.places === 'failed') {
+       partialResourcesMissing.push(`Essential services (${meta.region})`)
+     }
+@@ -1067,15 +1085,13 @@
+     }
+   }
+ 
+-  const placeBundles = await listEssentialPlacesBundles().catch(() => [])
++  const placeBundles = (await listEssentialPlacesBundles().catch(() => [])).filter(b => !region || b.region === region)
+   const emergencyDir = loadEmergencyDirectory()
+   let verifiedPlacesCount = 0
+   for (const b of placeBundles) {
+     const ver = b.version === '5.0' ? '5.0' : '5.1'
+     const digest = await sha256PlacesHex(b.places, emergencyDir, ver).catch(() => '')
+-    const legacyDigest =
+-      ver === '5.1' && !digest ? '' : await sha256PlacesHex(b.places, undefined, '5.0').catch(() => '')
+-    if (b.sha256 && b.sha256 !== digest && b.sha256 !== legacyDigest) {
++    if ((b.version !== '5.0' && b.version !== '5.1') || !Array.isArray(b.places) || b.count !== b.places.length || !b.sha256 || !/^[a-f0-9]{64}$/i.test(b.sha256) || b.sha256 !== digest) {
+       placesCorrupted = true
+       integrityFailed = true
+       partialResourcesMissing.push(`Corrupted essential places bundle (${b.region})`)
+@@ -1085,11 +1101,11 @@
+   const mergedPlaces = placesCorrupted
+     ? { places: [], regions: [], bundleCount: 0 }
+     : await loadAllEssentialPlacesMerged().catch(() => ({ places: [], regions: [], bundleCount: 0 }))
+-  verifiedPlacesCount = mergedPlaces.places.length
++  verifiedPlacesCount = region ? (placesCorrupted ? 0 : placeBundles.reduce((total, b) => total + b.places.length, 0)) : mergedPlaces.places.length
+   const placesInstalled = !placesCorrupted && verifiedPlacesCount > 0
+ 
+   const classifierState = await verifyClassifierReadiness().catch(() => ({
+-    ready: isClassifierSelfTestVerified(),
++    ready: false,
+     detail: 'Classifier verification failed',
+   }))
+   const localSlmState = await getVerifiedLocalAiRuntimeState().catch(() => ({
+@@ -1212,7 +1228,7 @@
+   const voiceCaps = inspectOfflineVoiceCapabilities()
+   checks.push({
+     label: 'Offline speech & voice guidance',
+-    ok: voiceCaps.speechSynthesisSupported || voiceCaps.speechRecognitionPresent,
++    ok: voiceCaps.offlineLocalVoiceAvailable,
+     detail: voiceCaps.capabilityNote,
+   })
+ 
+@@ -1252,8 +1268,8 @@
+       essentialServicesDb: placesInstalled && !placesCorrupted,
+       intentClassifier: classifierState.ready,
+       conversationalModel: aiAssistantReady,
+-      voiceRecognition: voiceCaps.speechRecognitionPresent && voiceCaps.offlineLocalVoiceAvailable,
+-      textToSpeech: voiceCaps.speechSynthesisSupported,
++      voiceRecognition: voiceCaps.browserSttGuaranteedOffline,
++      textToSpeech: voiceCaps.offlineLocalVoiceAvailable,
+     },
+   }
+ }
+--- V6.5/frontend/src/provisioningCoordinator.ts
++++ V6.5.1/frontend/src/provisioningCoordinator.ts
+@@ -15,7 +15,6 @@
+ import {
+   checkStorageQuotaSufficient,
+   loadRegionPack,
+-  retryEssentialPlacesForRegion,
+   runOfflineReadinessCheck,
+   type BundleResourcesStatus,
+   type OfflinePackageProfile,
+@@ -76,7 +75,7 @@
+ 
+ export function estimateSelectionBytes(sel: ProvisioningSelection): number {
+   let bytes = sel.profile === 'maps_only' ? 28_000_000 : 42_000_000
+-  if (sel.includeConversationalAi) bytes += 340_000_000
++  if (sel.includeConversationalAi) bytes += 785_480_088
+   if (sel.includeOfflineVoice) bytes += 45_000_000
+   return bytes
+ }
+@@ -86,6 +85,8 @@
+   private readonly listeners = new Set<(state: ProvisioningCoordinatorState) => void>()
+   private running = false
+   private abortCtrl: AbortController | null = null
++  private resetPending = false
++  private activeRegion: string | null = null
+ 
+   constructor() {
+     this.state = this.loadPersisted()
+@@ -104,15 +105,16 @@
+             parsed.phase === 'ACTIVATING' ||
+             parsed.phase === 'SELF_TEST' ||
+             parsed.phase === 'STORAGE_CHECK' ||
+-            parsed.phase === 'QUEUED'
++            parsed.phase === 'QUEUED' || parsed.phase === 'RETRYING' || parsed.phase === 'READY'
+           ) {
+             return {
+               ...parsed,
+               phase: 'PAUSED',
+-              message: 'Previous setup session was interrupted. Resume setup when ready.',
++              message: 'Verify local resources again before resuming setup.',
++              selection: { ...parsed.selection, userConsented: false },
+             }
+           }
+-          return parsed
++          return { ...parsed, selection: { ...parsed.selection, userConsented: false } }
+         }
+       }
+     } catch {
+@@ -170,7 +172,11 @@
+   }
+ 
+   updateSelection(patch: Partial<ProvisioningSelection>): ProvisioningCoordinatorState {
++    if (this.running || this.resetPending) return this.state
+     const nextSel: ProvisioningSelection = { ...this.state.selection, ...patch }
++    if (nextSel.region !== this.state.selection.region || nextSel.profile !== this.state.selection.profile || nextSel.includeConversationalAi !== this.state.selection.includeConversationalAi || nextSel.includeOfflineVoice !== this.state.selection.includeOfflineVoice) {
++      nextSel.userConsented = patch.userConsented === true
++    }
+     this.setState({
+       selection: nextSel,
+       totalBytes: estimateSelectionBytes(nextSel),
+@@ -180,7 +186,7 @@
+ 
+   pause(): void {
+     this.abortCtrl?.abort()
+-    offlineDownloadManager.pause(this.state.selection.region)
++    if (this.activeRegion) offlineDownloadManager.pause(this.activeRegion)
+     if (this.running) {
+       this.setState({
+         phase: 'PAUSED',
+@@ -190,24 +196,35 @@
+   }
+ 
+   async reset(): Promise<void> {
++    this.resetPending = true
+     this.pause()
+-    await offlineDownloadManager.cancel(this.state.selection.region).catch(() => {})
+-    this.setState({
+-      phase: 'CONSENT_REQUIRED',
+-      percent: 0,
+-      downloadedBytes: 0,
+-      error: null,
+-      missingResources: [],
+-      resourcesStatus: defaultResourcesStatus(),
+-      message: 'Select an offline package and confirm storage download.',
+-    })
++    const region = this.activeRegion ?? this.state.selection.region
++    try {
++      await offlineDownloadManager.cancel(region)
++    } finally {
++      this.setState({
++        phase: 'CONSENT_REQUIRED',
++        selection: { ...this.state.selection, userConsented: false },
++        percent: 0,
++        downloadedBytes: 0,
++        error: null,
++        missingResources: [],
++        lastReadiness: null,
++        resourcesStatus: defaultResourcesStatus(),
++        message: 'Select an offline package and confirm storage download.',
++      })
++      this.resetPending = false
++    }
+   }
+ 
+   async start(selectionOverride?: Partial<ProvisioningSelection>): Promise<ProvisioningCoordinatorState> {
++    if (this.running || this.resetPending) return this.state
+     const sel: ProvisioningSelection = {
+       ...this.state.selection,
+       ...selectionOverride,
+     }
++    const changed = sel.region !== this.state.selection.region || sel.profile !== this.state.selection.profile || sel.includeConversationalAi !== this.state.selection.includeConversationalAi || sel.includeOfflineVoice !== this.state.selection.includeOfflineVoice
++    if (changed && selectionOverride?.userConsented !== true) sel.userConsented = false
+     if (!sel.userConsented) {
+       this.setState({
+         phase: 'CONSENT_REQUIRED',
+@@ -217,10 +234,11 @@
+       })
+       return this.state
+     }
+-    if (this.running) return this.state
+-
+     this.running = true
+     this.abortCtrl = new AbortController()
++    this.activeRegion = sel.region
++    const signal = this.abortCtrl.signal
++    const checkActive = () => signal.throwIfAborted()
+     const totalEstimated = estimateSelectionBytes(sel)
+ 
+     try {
+@@ -234,6 +252,7 @@
+       })
+ 
+       const quota = await checkStorageQuotaSufficient(totalEstimated)
++      checkActive()
+       if (!quota.ok) {
+         this.setState({
+           phase: 'FAILED',
+@@ -252,7 +271,7 @@
+       // Track download job progress while downloading
+       const unsub = offlineDownloadManager.subscribe(() => {
+         const job = offlineDownloadManager.getJob(sel.region)
+-        if (!job) return
++        if (!job || signal.aborted) return
+         const nextPhase: ProvisioningPhase =
+           job.status === 'waiting_retry'
+             ? 'RETRYING'
+@@ -275,6 +294,7 @@
+         })
+       } catch (err) {
+         unsub()
++        checkActive()
+         if (err instanceof DOMException && err.name === 'AbortError') {
+           this.setState({
+             phase: 'PAUSED',
+@@ -284,6 +304,7 @@
+         }
+         const msg = err instanceof Error ? err.message : 'Provisioning download failed'
+         const readiness = await runOfflineReadinessCheck().catch(() => null)
++        checkActive()
+         const isPartial = Boolean(readiness && readiness.mapsInstalled && msg.includes('PARTIAL'))
+         this.setState({
+           phase: isPartial ? 'PARTIALLY_READY' : 'FAILED',
+@@ -297,6 +318,7 @@
+         return this.state
+       }
+       unsub()
++      checkActive()
+ 
+       // Optional large conversational AI (ONLY if user explicitly consented!)
+       let localAiStatus: BundleResourcesStatus['localAi'] = sel.includeConversationalAi ? 'missing' : 'not_selected'
+@@ -307,12 +329,14 @@
+           message: 'Installing local generative AI model weights (explicitly selected)...',
+         })
+         const aiRes = await installOptionalWebLlmModel((pct, text) => {
++          if (signal.aborted) return
+           this.setState({
+             phase: 'DOWNLOADING',
+             percent: Math.min(90, 82 + Math.round(pct * 0.08)),
+             message: text,
+           })
+-        })
++        }, signal)
++        checkActive()
+         localAiStatus = aiRes.ok ? 'verified' : 'failed'
+         if (!aiRes.ok) {
+           console.warn('[ProvisioningCoordinator] Local AI setup note:', aiRes.message)
+@@ -334,6 +358,7 @@
+         detail: 'Classifier check failed',
+       }))
+ 
++      checkActive()
+       this.setState({
+         phase: 'ACTIVATING',
+         percent: 95,
+@@ -346,12 +371,18 @@
+         message: 'Running live offline readiness & routing self-test...',
+       })
+ 
+-      const readiness = await runOfflineReadinessCheck()
++      const readiness = await runOfflineReadinessCheck(null, sel.region)
++      checkActive()
+       const missing: string[] = [...readiness.partialResourcesMissing]
++      if (!stored || !readiness.mapsInstalled) missing.push('Selected region map tiles')
++      if (!readiness.routingAvailable) missing.push('Selected region routing graph')
++      if (!readiness.serviceWorkerReady) missing.push('Active offline service worker')
++      if (sel.profile !== 'maps_only' && (!readiness.placesInstalled || !readiness.capabilities?.emergencyContacts)) missing.push('Selected region essential services and emergency contacts')
++      if (sel.includeOfflineVoice) missing.push('Offline speech recognition runtime (not implemented in browser)')
+       if (sel.includeConversationalAi && localAiStatus !== 'verified') {
+         missing.push('Local generative AI weights')
+       }
+-      if (!clfSelfTest.ready && sel.profile === 'complete_offline_package') {
++      if (!clfSelfTest.ready && sel.profile !== 'maps_only') {
+         missing.push('Local intent classifier self-test')
+       }
+ 
+@@ -367,11 +398,11 @@
+         percent: finalPhase === 'READY' ? 100 : 90,
+         missingResources: missing,
+         lastReadiness: readiness,
+-        resourcesStatus: stored?.meta.resourcesStatus ?? {
++        resourcesStatus: {
+           graph: readiness.routingAvailable ? 'verified' : 'missing',
+           tiles: readiness.mapsInstalled ? 'verified' : 'missing',
+           places: readiness.placesInstalled ? 'verified' : 'missing',
+-          emergencyContacts: readiness.placesInstalled ? 'verified' : 'missing',
++          emergencyContacts: readiness.capabilities?.emergencyContacts ? 'verified' : 'missing',
+           classifier: clfSelfTest.ready ? 'verified' : 'missing',
+           localAi: localAiStatus,
+           voice: voiceStatus,
+@@ -383,45 +414,19 @@
+             : `Partially ready — missing: ${missing.join(', ') || 'essential resources'}`,
+       })
+       return this.state
++    } catch (err) {
++      if (!signal.aborted) this.setState({ phase: 'FAILED', error: err instanceof Error ? err.message : 'Setup failed', message: 'Offline setup failed; retry when ready.' })
++      return this.state
+     } finally {
+       this.running = false
+       this.abortCtrl = null
++      this.activeRegion = null
+     }
+   }
+ 
+   async retryMissingResources(): Promise<ProvisioningCoordinatorState> {
+-    const region = this.state.selection.region
+-    this.setState({
+-      phase: 'RETRYING',
+-      error: null,
+-      message: `Retrying missing essential resources for '${region}' (preserving verified tiles)...`,
+-    })
+-    try {
+-      await retryEssentialPlacesForRegion(region)
+-      const readiness = await runOfflineReadinessCheck()
+-      const missing = readiness.partialResourcesMissing
+-      const nextPhase: ProvisioningPhase =
+-        missing.length === 0 && readiness.placesInstalled ? 'READY' : 'PARTIALLY_READY'
+-      this.setState({
+-        phase: nextPhase,
+-        percent: nextPhase === 'READY' ? 100 : 90,
+-        missingResources: missing,
+-        lastReadiness: readiness,
+-        error: nextPhase === 'READY' ? null : readiness.headline,
+-        message:
+-          nextPhase === 'READY'
+-            ? 'Missing resources recovered and verified.'
+-            : `Still missing: ${missing.join(', ')}`,
+-      })
+-    } catch (err) {
+-      const msg = err instanceof Error ? err.message : 'Retry failed'
+-      this.setState({
+-        phase: 'PARTIALLY_READY',
+-        error: msg,
+-        message: msg,
+-      })
+-    }
+-    return this.state
++    // Recheck the entire selected package, including optional resources, not just places.
++    return this.start()
+   }
+ }
+ 
+--- V6.5/frontend/src/sw.ts
++++ V6.5.1/frontend/src/sw.ts
+@@ -7,7 +7,7 @@
+   __WB_MANIFEST: Array<{ url: string; revision: string | null }>
+ }
+ 
+-const SW_REVISION = '6.5.0'
++const SW_REVISION = '6.5.1'
+ 
+ self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
+ self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
+--- V6.5/frontend/vite.config.ts
++++ V6.5.1/frontend/vite.config.ts
+@@ -5,9 +5,9 @@
+ 
+ function safeGitCommit(): string {
+   try {
+-    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'v6.5.0-rc'
++    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'v6.5.1-rc'
+   } catch {
+-    return 'v6.5.0-rc'
++    return 'v6.5.1-rc'
+   }
+ }
+ 
+@@ -22,7 +22,7 @@
+ 
+ export default defineConfig({
+   define: {
+-    __APP_VERSION__: JSON.stringify('6.5.0'),
++    __APP_VERSION__: JSON.stringify('6.5.1'),
+     __BUILD_COMMIT__: JSON.stringify(safeGitCommit()),
+     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+   },
+--- V6.5/README.md
++++ V6.5.1/README.md
+@@ -81,3 +81,8 @@
+ 
+ ### V6.4 candidate verification
+ Run `bash scripts/verify_v64_local.sh` for scoped checks. Full resource and runtime gates remain blocked; see [V6.4 evidence and limitations](docs/V64_REMEDIATION_AND_PROOF.md).
++
++
++## V6.5.1 scoped provisioning remediation
++
++See `docs/V651_REMEDIATION.md` and `artifacts/v651/`. Scoped verification passes 106 checks; full runtime remains blocked.
+--- V6.5/CHANGELOG.md
++++ V6.5.1/CHANGELOG.md
+@@ -151,3 +151,8 @@
+ 
+ ## 6.4.0 — scoped remediation candidate
+ See docs/V64_REMEDIATION_AND_PROOF.md. No public-release qualification.
++
++
++## V6.5.1 scoped provisioning remediation
++
++See `docs/V651_REMEDIATION.md` and `artifacts/v651/`. Scoped verification passes 106 checks; full runtime remains blocked.

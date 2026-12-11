@@ -1,0 +1,53 @@
+Reviewed parser/import coverage: 71 TypeScript files, 24410 source lines; 0 errors
+Python syntax: 54 files
+PASS BUG-0001 health proxy matchers
+PASS BUG-0002 rejects 200 HTML
+PASS BUG-0002 healthy schema and degraded/malformed JSON
+PASS BUG-0002 HTTP statuses and abort timeout
+PASS BUG-0003 policy allows same-origin mic, retains camera restriction
+PASS BUG-0006 rejects expired checkpoint in fresh envelope
+PASS BUG-0006 rejects wrong forecast hour and preserves zero rainfall
+PASS BUG-0007 abort before request / in-flight with cache
+PASS BUG-0008 authoritative verified empty update clears stale metadata
+PASS BUG-0008 missing, corrupt and older metadata retain prior data
+PASS BUG-0009 consistent connectivity truth table
+PASS BUG-0004 remaining journey weather uses fractional edge duration and arrival
+PASS BUG-0011 fractional split continuity, conservation and boundaries
+PASS BUG-0012 behind same edge excluded, ahead retained, ambiguous reversed loop excluded
+PASS BUG-0014 photo bytes must match SHA and image MIME
+PASS BUG-0020 offline no voices or remote only: both speech paths refuse; local voice works
+PASS BUG-0018 missing or false gate fails; fully true synthetic gate permits browser scope only
+PASS BUG-0016 independent controlled trace generator: complete fixture, disconnected rejection
+RESULT: 18 passed, 0 failed; isolated tests only, not complete app verification.
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+Missing external artifacts: [
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/generation_config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/merges.txt",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/onnx/model_q4.onnx",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/special_tokens_map.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer_config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/vocab.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/added_tokens.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/chat_template.jinja",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/genai_config.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/merges.txt",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx.data",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/special_tokens_map.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer_config.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/vocab.json",
+  "data/v5/ner_junctions_v6.json",
+  "data/v5/ner_imagery_manifest.json"
+]
+Road graph/PostGIS generation and runtime/browser gates require independent verification; this script does not qualify them.
+
+Scoped local checks passed. Full resource preflight, full build, full backend/browser tests, native device and release gates remain separate.

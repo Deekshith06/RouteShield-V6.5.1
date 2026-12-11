@@ -1,0 +1,1 @@
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.

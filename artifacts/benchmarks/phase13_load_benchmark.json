@@ -1,0 +1,98 @@
+{
+  "generated_at": "2026-11-26T18:28:51Z",
+  "status_concurrency_sweep": [
+    {
+      "endpoint": "GET /api/v1/status",
+      "concurrency": 1,
+      "wall_sec": 0.085,
+      "rps": 11.8,
+      "statuses": {
+        "200": 1
+      },
+      "p50_ms": 84.87,
+      "p95_ms": 84.87,
+      "max_ms": 84.87
+    },
+    {
+      "endpoint": "GET /api/v1/status",
+      "concurrency": 25,
+      "wall_sec": 0.679,
+      "rps": 36.8,
+      "statuses": {
+        "200": 25
+      },
+      "p50_ms": 540.88,
+      "p95_ms": 671.85,
+      "max_ms": 674.35
+    },
+    {
+      "endpoint": "GET /api/v1/status",
+      "concurrency": 100,
+      "wall_sec": 1.512,
+      "rps": 66.2,
+      "statuses": {
+        "200": 100
+      },
+      "p50_ms": 1003.69,
+      "p95_ms": 1401.43,
+      "max_ms": 1439.01
+    },
+    {
+      "endpoint": "GET /api/v1/status",
+      "concurrency": 500,
+      "wall_sec": 8.49,
+      "rps": 58.9,
+      "statuses": {
+        "200": 500
+      },
+      "p50_ms": 4503.35,
+      "p95_ms": 7470.27,
+      "max_ms": 8242.94
+    }
+  ],
+  "route_concurrency_and_ratelimit": [
+    {
+      "endpoint": "POST /api/v1/route",
+      "concurrency": 1,
+      "wall_sec": 3.588,
+      "rps": 0.3,
+      "statuses": {
+        "200": 1
+      },
+      "p50_ms": 3588.11,
+      "p95_ms": 3588.11,
+      "max_ms": 3588.11
+    },
+    {
+      "endpoint": "POST /api/v1/route",
+      "concurrency": 25,
+      "wall_sec": 0.246,
+      "rps": 101.7,
+      "statuses": {
+        "503": 21,
+        "200": 4
+      },
+      "p50_ms": 197.24,
+      "p95_ms": 232.97,
+      "max_ms": 243.75
+    },
+    {
+      "endpoint": "POST /api/v1/route",
+      "concurrency": 100,
+      "wall_sec": 0.523,
+      "rps": 191.2,
+      "statuses": {
+        "429": 6,
+        "200": 8,
+        "503": 86
+      },
+      "p50_ms": 351.02,
+      "p95_ms": 447.48,
+      "max_ms": 495.27
+    }
+  ],
+  "chaos_checks": {
+    "unknown_hub_status": 429,
+    "unauth_audit_status": 401
+  }
+}

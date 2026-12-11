@@ -1,0 +1,148 @@
+{
+  "healthz": {
+    "status": "ok",
+    "db": true,
+    "model_loaded": true
+  },
+  "status_c100": {
+    "endpoint": "GET /api/v1/status",
+    "concurrency": 100,
+    "wall_sec": 5.299,
+    "rps": 18.9,
+    "statuses": {
+      "200": 100
+    },
+    "p50_ms": 3651.62,
+    "p95_ms": 5264.52,
+    "max_ms": 5282.29
+  },
+  "route_c50": {
+    "endpoint": "POST /api/v1/route",
+    "concurrency": 50,
+    "wall_sec": 1.255,
+    "rps": 39.8,
+    "statuses": {
+      "200": 50
+    },
+    "p50_ms": 835.07,
+    "p95_ms": 1156.61,
+    "max_ms": 1199.72
+  },
+  "route_c100": {
+    "endpoint": "POST /api/v1/route",
+    "concurrency": 100,
+    "wall_sec": 2.108,
+    "rps": 47.4,
+    "statuses": {
+      "200": 100
+    },
+    "p50_ms": 1300.98,
+    "p95_ms": 1920.98,
+    "max_ms": 2063.46
+  },
+  "tiles_c100": {
+    "endpoint": "GET /api/v1/tiles/7/96/54.pbf",
+    "concurrency": 100,
+    "wall_sec": 1.483,
+    "rps": 67.4,
+    "statuses": {
+      "200": 100
+    },
+    "p50_ms": 1301.93,
+    "p95_ms": 1407.23,
+    "max_ms": 1464.55
+  },
+  "offline_graph_c20": {
+    "endpoint": "GET /api/v1/offline-graph?region=sikkim",
+    "concurrency": 20,
+    "wall_sec": 0.549,
+    "rps": 36.4,
+    "statuses": {
+      "200": 20
+    },
+    "p50_ms": 460.02,
+    "p95_ms": 491.6,
+    "max_ms": 492.25
+  },
+  "security_probes": {
+    "telemetry_live_unauth": 401,
+    "incidents_post_unauth": 401,
+    "audit_logs_unauth": 401,
+    "healthz_headers": {
+      "date": "Fri, 27 Nov 2026 07:12:11 GMT",
+      "server": "uvicorn",
+      "content-length": "45",
+      "content-type": "application/json",
+      "x-content-type-options": "nosniff",
+      "x-frame-options": "DENY",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' ws: wss:; frame-ancestors 'none'; base-uri 'self'",
+      "x-request-id": "0cc5de6fbf479a49"
+    }
+  },
+  "metrics": {
+    "service": "RouteShield NER",
+    "version": "2.0.0",
+    "model_digest": "90231cb3c596daaad2c9385e839c23158b3f2eafdbaa80257cdaf4cd5ccf6375",
+    "telemetry_mode": "simulated_fleet_plus_optional_live_device",
+    "counters": {
+      "requests_total": 376,
+      "errors_5xx": 0,
+      "rate_limited": 0,
+      "route_cache_hits": 149,
+      "route_cache_misses": 1
+    },
+    "cache_sizes": {
+      "route_cache": 1,
+      "tile_cache": 1,
+      "offline_graph_cache": 1,
+      "ws_subscribers": 0
+    },
+    "evaluation": {
+      "selected_model": "random_forest",
+      "chronological_holdout": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8557,
+        "recall": 0.6385,
+        "f1": 0.7313,
+        "roc_auc": 0.9395,
+        "pr_auc": 0.8901,
+        "roc_auc_ci95": [
+          0.9108,
+          0.963
+        ],
+        "pr_auc_ci95": [
+          0.8354,
+          0.9346
+        ],
+        "brier": 0.1021,
+        "ece": 0.0899,
+        "fnr": 0.3615,
+        "confusion_matrix": {
+          "tn": 273,
+          "fp": 14,
+          "fn": 47,
+          "tp": 83
+        }
+      },
+      "dataset": {
+        "coolr_sha256": "2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04",
+        "coolr_stats": {
+          "total_rows": 11033,
+          "invalid_coords": 0,
+          "invalid_timestamp": 0,
+          "out_of_scope": 10566,
+          "duplicates_removed": 0,
+          "kept": 467
+        },
+        "era5_cells": 119,
+        "total_samples": 2335,
+        "positives": 467,
+        "background": 1868,
+        "buffer_rule": "spatiotemporal exclusion: >=30 km OR >14 days from any COOLR event"
+      }
+    }
+  }
+}

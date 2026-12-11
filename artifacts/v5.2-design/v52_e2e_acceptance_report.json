@@ -1,0 +1,57 @@
+{
+  "startedAt": "2026-11-27T21:04:40.272Z",
+  "crossBrowser": {
+    "chromium": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "firefox": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "webkit": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    }
+  },
+  "acceptanceTests": {
+    "testA_greetingBeforeSetup": true,
+    "testB_missingDbShowsRecovery": true,
+    "noRawDegradedStringInUi": true,
+    "zeroHorizontalChipScrollbar": true,
+    "testC_onlineFallbackWorksWithZeroLocal": true,
+    "testD_essentialProvisioningReady": true,
+    "testE_sameSessionNonZeroPlaces": true,
+    "sameSessionFuelWorks": true,
+    "settingsAboutShowsVersionAndCommit": true
+  },
+  "zeroConnectivityProof": {
+    "testF_coldRestartRestored11267": true,
+    "greetingWorkedOffline": true,
+    "testG_fuelAheadFound": true,
+    "testH_hospitalFound": true,
+    "multiTurnFollowUpWorked": true,
+    "accommodationFoodRepairWorked": true,
+    "testM_unknownFacilityAbstained": true,
+    "emergency112WorkedOffline": true,
+    "zeroRemoteApiResponses": true,
+    "abortedApiAttemptsDuringOffline": 3,
+    "testK_missingGpsHonest": true,
+    "activeGuidanceWithControlledFix": true,
+    "restoredConnectivityToOnline": true
+  },
+  "accessibility": {
+    "darkCriticalSerious": []
+  },
+  "pageErrors": [],
+  "videoMp4": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/v5.2-design/routeshield_v52_walkthrough.mp4"
+}

@@ -1,0 +1,51 @@
+id,status,v65_evidence
+BUG-0001,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0002,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0003,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0004,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0005,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0006,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0007,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0008,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0009,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0010,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0011,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0012,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0013,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0014,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0015,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0016,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0017,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0018,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0019,BLOCKED,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0020,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0021,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0022,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0023,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0024,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0025,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0026,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0027,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0028,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0029,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0030,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0031,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0032,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0033,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0034,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0035,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+BUG-0036,TARGETED HISTORY / FULL INTEGRATION PENDING,V6.4.1 scoped suite rerun; additional gateway/model path checks where applicable
+V641-RECHECK-01,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-02,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-03,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-04,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-05,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-06,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-07,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-08,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V641-RECHECK-09,TARGETED CHECKS RERUN / FULL INTEGRATION PENDING,"See V641_RECHECK_AND_PROOF.md and previous-regressions.log; local tracking labels, not new defect IDs"
+V65-01,TARGETED CHECKS / FULL INTEGRATION PENDING,Gateway missing assets/deep links
+V65-02,TARGETED CHECKS / FULL INTEGRATION PENDING,Gateway path and method validation
+V65-03,TARGETED CHECKS / FULL INTEGRATION PENDING,Bundled hazard model path
+V65-04,TARGETED CHECKS / FULL INTEGRATION PENDING,Acceptance startup/evidence
+V65-05,STATIC CORRECTION / API TEST BLOCKED,Stale version assertion

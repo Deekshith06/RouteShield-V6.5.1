@@ -1,0 +1,11 @@
+{
+  "ticks": 10000,
+  "simulatedMinutes": 33.3,
+  "routeEdges": 200,
+  "routeDistanceM": 56000,
+  "stepsGenerated": 2,
+  "elapsedMs": 108.6,
+  "rssBeforeMb": 92.1,
+  "rssAfterMb": 96.1,
+  "rssDeltaMb": 4
+}

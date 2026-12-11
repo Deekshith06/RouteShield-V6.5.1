@@ -1,0 +1,47 @@
+{
+  "startedAt": "2026-11-28T07:43:57.705Z",
+  "crossBrowser": {
+    "chromium": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "firefox": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "webkit": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    }
+  },
+  "v6Features": {
+    "provisioningReady": true,
+    "weatherStripRendered": true,
+    "routePreviewInteractive": true,
+    "serviceLayers14AndRestore": true
+  },
+  "zeroConnectivityProof": {
+    "waitingForFixHonest": true,
+    "activeGuidanceWithClockEtaAndDisclosure": true,
+    "pauseSuspendVerified": true,
+    "coldOffline11267Places": true,
+    "weatherForecastOfflineCached": true,
+    "etaDistanceAnswered": true,
+    "unknownFacilityAbstained": true,
+    "restoredOnline": true
+  },
+  "accessibility": {
+    "darkCriticalSerious": []
+  },
+  "pageErrors": [],
+  "videoMp4": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/v6-acceptance/routeshield_v6_walkthrough.mp4"
+}

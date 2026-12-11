@@ -1,0 +1,1699 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a21bc1-3745-765c-b121-88c8200c2d17",
+  "CreatedAt": "2026-11-27T12:16:17.157418+05:30",
+  "ArtifactID": "sha256:cba81ac17db04bc11fd6d7a19f1ab10d441761e2d0dcdf96b054177668f85d32",
+  "ArtifactName": ".",
+  "ArtifactType": "repository",
+  "Metadata": {
+    "Branch": "dev/public-release",
+    "Commit": "475e1f073f8dc544eb55f964961c9d98cf414725",
+    "CommitMsg": "Harden public release security, routing parity, offline versioning, Android companion, and licensing (PUBLIC-001..016)",
+    "Author": "Deekshith06 \u003c148767347+Deekshith06@users.noreply.github.com\u003e",
+    "Committer": "Deekshith06 \u003c148767347+Deekshith06@users.noreply.github.com\u003e"
+  },
+  "Results": [
+    {
+      "Target": "frontend/package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@fontsource/inter@5.3.0",
+          "Name": "@fontsource/inter",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource/inter@5.3.0",
+            "UID": "2741c67e86e2b0b8"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 2327,
+              "EndLine": 2335
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@fontsource/jetbrains-mono@5.3.0",
+          "Name": "@fontsource/jetbrains-mono",
+          "Identifier": {
+            "PURL": "pkg:npm/%40fontsource/jetbrains-mono@5.3.0",
+            "UID": "77bdb43b95389d37"
+          },
+          "Version": "5.3.0",
+          "Licenses": [
+            "OFL-1.1"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 2336,
+              "EndLine": 2344
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-slot@1.5.0",
+          "Name": "@radix-ui/react-slot",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-slot@1.5.0",
+            "UID": "2fee2d10ff98856"
+          },
+          "Version": "1.5.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@radix-ui/react-compose-refs@1.1.5",
+            "@types/react@18.3.31",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2574,
+              "EndLine": 2591
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/geojson@7946.0.16",
+          "Name": "@types/geojson",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/geojson@7946.0.16",
+            "UID": "3cdf74f6fce58d71"
+          },
+          "Version": "7946.0.16",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 3275,
+              "EndLine": 3280
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react@18.3.31",
+          "Name": "@types/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react@18.3.31",
+            "UID": "52275fd1d929079b"
+          },
+          "Version": "18.3.31",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/prop-types@15.7.15",
+            "csstype@3.2.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3297,
+              "EndLine": 3306
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "clsx@2.1.1",
+          "Name": "clsx",
+          "Identifier": {
+            "PURL": "pkg:npm/clsx@2.1.1",
+            "UID": "c87f3751aef63496"
+          },
+          "Version": "2.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4022,
+              "EndLine": 4030
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "dexie@4.4.7",
+          "Name": "dexie",
+          "Identifier": {
+            "PURL": "pkg:npm/dexie@4.4.7",
+            "UID": "9aa69ebcd33254d3"
+          },
+          "Version": "4.4.7",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4261,
+              "EndLine": 4266
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "dexie-react-hooks@1.1.7",
+          "Name": "dexie-react-hooks",
+          "Identifier": {
+            "PURL": "pkg:npm/dexie-react-hooks@1.1.7",
+            "UID": "989f645dfa21cc16"
+          },
+          "Version": "1.1.7",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@18.3.31",
+            "dexie@4.4.7",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4267,
+              "EndLine": 4277
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lucide-react@0.511.0",
+          "Name": "lucide-react",
+          "Identifier": {
+            "PURL": "pkg:npm/lucide-react@0.511.0",
+            "UID": "dcd6ffaf21ed1854"
+          },
+          "Version": "0.511.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5901,
+              "EndLine": 5909
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "maplibre-gl@6.19.0",
+          "Name": "maplibre-gl",
+          "Identifier": {
+            "PURL": "pkg:npm/maplibre-gl@6.19.0",
+            "UID": "76d67ce5b5d72adc"
+          },
+          "Version": "6.19.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@mapbox/tiny-sdf@2.3.0",
+            "@mapbox/unitbezier@1.0.0",
+            "@mapbox/vector-tile@3.0.0",
+            "@maplibre/geojson-vt@6.3.3",
+            "@maplibre/maplibre-gl-style-spec@26.9.0",
+            "@maplibre/mlt@1.3.0",
+            "@maplibre/vt-pbf@4.3.3",
+            "@types/geojson@7946.0.16",
+            "bidi-js@1.1.0",
+            "earcut@3.2.4",
+            "gl-matrix@3.4.4",
+            "kdbush@4.1.0",
+            "murmurhash-js@1.0.0",
+            "pbf@5.2.0",
+            "potpack@2.1.0",
+            "quickselect@3.0.0",
+            "tinyqueue@3.0.0",
+            "zustand@5.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5931,
+              "EndLine": 5964
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react@18.3.1",
+          "Name": "react",
+          "Identifier": {
+            "PURL": "pkg:npm/react@18.3.1",
+            "UID": "22bd6463ef725827"
+          },
+          "Version": "18.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "loose-envify@1.4.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6604,
+              "EndLine": 6615
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-dom@18.3.1",
+          "Name": "react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-dom@18.3.1",
+            "UID": "cc28765a19297c86"
+          },
+          "Version": "18.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "loose-envify@1.4.0",
+            "react@18.3.1",
+            "scheduler@0.23.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6616,
+              "EndLine": 6628
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-map-gl@8.1.3",
+          "Name": "react-map-gl",
+          "Identifier": {
+            "PURL": "pkg:npm/react-map-gl@8.1.3",
+            "UID": "9a9eac23df4c18bb"
+          },
+          "Version": "8.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@vis.gl/react-mapbox@8.1.3",
+            "@vis.gl/react-maplibre@8.1.3",
+            "maplibre-gl@6.19.0",
+            "react-dom@18.3.1",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6637,
+              "EndLine": 6660
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tailwind-merge@2.6.2",
+          "Name": "tailwind-merge",
+          "Identifier": {
+            "PURL": "pkg:npm/tailwind-merge@2.6.2",
+            "UID": "1252b57b5c05255"
+          },
+          "Version": "2.6.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 7475,
+              "EndLine": 7484
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-precaching@7.4.1",
+          "Name": "workbox-precaching",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-precaching@7.4.1",
+            "UID": "92bd9a3827268b84"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "workbox-core@7.4.1",
+            "workbox-routing@7.4.1",
+            "workbox-strategies@7.4.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8553,
+              "EndLine": 8563
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-routing@7.4.1",
+          "Name": "workbox-routing",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-routing@7.4.1",
+            "UID": "7f02c87f0b22d208"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "workbox-core@7.4.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8589,
+              "EndLine": 8597
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/jsonlint-lines-primitives@2.0.3",
+          "Name": "@mapbox/jsonlint-lines-primitives",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/jsonlint-lines-primitives@2.0.3",
+            "UID": "e2d07a1eb7ca1dd4"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2413,
+              "EndLine": 2421
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/point-geometry@1.1.0",
+          "Name": "@mapbox/point-geometry",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/point-geometry@1.1.0",
+            "UID": "1b3bd9ea6570f322"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2422,
+              "EndLine": 2427
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/tiny-sdf@2.3.0",
+          "Name": "@mapbox/tiny-sdf",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/tiny-sdf@2.3.0",
+            "UID": "843800d7f80dc000"
+          },
+          "Version": "2.3.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2428,
+              "EndLine": 2433
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/unitbezier@0.0.1",
+          "Name": "@mapbox/unitbezier",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/unitbezier@0.0.1",
+            "UID": "5f55baa93c948e3c"
+          },
+          "Version": "0.0.1",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2434,
+              "EndLine": 2439
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/unitbezier@1.0.0",
+          "Name": "@mapbox/unitbezier",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/unitbezier@1.0.0",
+            "UID": "b9fcd6e3400453ac"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "BSD-2-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2479,
+              "EndLine": 2484
+            },
+            {
+              "StartLine": 5965,
+              "EndLine": 5970
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@mapbox/vector-tile@3.0.0",
+          "Name": "@mapbox/vector-tile",
+          "Identifier": {
+            "PURL": "pkg:npm/%40mapbox/vector-tile@3.0.0",
+            "UID": "e1227d5c63eb99ba"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@types/geojson@7946.0.16",
+            "pbf@5.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2440,
+              "EndLine": 2450
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/geojson-vt@6.3.3",
+          "Name": "@maplibre/geojson-vt",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/geojson-vt@6.3.3",
+            "UID": "2a30e9d79544ffdb"
+          },
+          "Version": "6.3.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "kdbush@4.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2451,
+              "EndLine": 2459
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/maplibre-gl-style-spec@19.3.3",
+          "Name": "@maplibre/maplibre-gl-style-spec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/maplibre-gl-style-spec@19.3.3",
+            "UID": "adb358cb838e4e89"
+          },
+          "Version": "19.3.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/jsonlint-lines-primitives@2.0.3",
+            "@mapbox/unitbezier@0.0.1",
+            "json-stringify-pretty-compact@3.0.0",
+            "minimist@1.2.8",
+            "rw@1.3.3",
+            "sort-object@3.0.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3366,
+              "EndLine": 3384
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/maplibre-gl-style-spec@26.9.0",
+          "Name": "@maplibre/maplibre-gl-style-spec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/maplibre-gl-style-spec@26.9.0",
+            "UID": "7c880f0aa4584c2c"
+          },
+          "Version": "26.9.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/jsonlint-lines-primitives@2.0.3",
+            "@mapbox/unitbezier@1.0.0",
+            "json-stringify-pretty-compact@4.0.0",
+            "minimist@1.2.8",
+            "quickselect@3.0.0",
+            "tinyqueue@3.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2460,
+              "EndLine": 2478
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/mlt@1.3.0",
+          "Name": "@maplibre/mlt",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/mlt@1.3.0",
+            "UID": "809577528146e77"
+          },
+          "Version": "1.3.0",
+          "Licenses": [
+            "(MIT OR Apache-2.0)"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2485,
+              "EndLine": 2493
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@maplibre/vt-pbf@4.3.3",
+          "Name": "@maplibre/vt-pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/%40maplibre/vt-pbf@4.3.3",
+            "UID": "74175401fb317b67"
+          },
+          "Version": "4.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@mapbox/point-geometry@1.1.0",
+            "@types/geojson@7946.0.16",
+            "pbf@5.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2494,
+              "EndLine": 2504
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@radix-ui/react-compose-refs@1.1.5",
+          "Name": "@radix-ui/react-compose-refs",
+          "Identifier": {
+            "PURL": "pkg:npm/%40radix-ui/react-compose-refs@1.1.5",
+            "UID": "cb4cd10b94d0a318"
+          },
+          "Version": "1.1.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@18.3.31",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2559,
+              "EndLine": 2573
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/prop-types@15.7.15",
+          "Name": "@types/prop-types",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/prop-types@15.7.15",
+            "UID": "fdee7f16e2f0ecc2"
+          },
+          "Version": "15.7.15",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3291,
+              "EndLine": 3296
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@vis.gl/react-mapbox@8.1.3",
+          "Name": "@vis.gl/react-mapbox",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vis.gl/react-mapbox@8.1.3",
+            "UID": "846c68aebe0b8a12"
+          },
+          "Version": "8.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "react-dom@18.3.1",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3331,
+              "EndLine": 3346
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@vis.gl/react-maplibre@8.1.3",
+          "Name": "@vis.gl/react-maplibre",
+          "Identifier": {
+            "PURL": "pkg:npm/%40vis.gl/react-maplibre@8.1.3",
+            "UID": "90f2409404449082"
+          },
+          "Version": "8.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@maplibre/maplibre-gl-style-spec@19.3.3",
+            "maplibre-gl@6.19.0",
+            "react-dom@18.3.1",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3347,
+              "EndLine": 3365
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "arr-union@3.1.0",
+          "Name": "arr-union",
+          "Identifier": {
+            "PURL": "pkg:npm/arr-union@3.1.0",
+            "UID": "7c22026190692987"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3563,
+              "EndLine": 3571
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "assign-symbols@1.0.0",
+          "Name": "assign-symbols",
+          "Identifier": {
+            "PURL": "pkg:npm/assign-symbols@1.0.0",
+            "UID": "2f8af4ac8294796c"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3621,
+              "EndLine": 3629
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "bidi-js@1.1.0",
+          "Name": "bidi-js",
+          "Identifier": {
+            "PURL": "pkg:npm/bidi-js@1.1.0",
+            "UID": "fd1f228828e43186"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "require-from-string@2.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3785,
+              "EndLine": 3793
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "bytewise@1.1.0",
+          "Name": "bytewise",
+          "Identifier": {
+            "PURL": "pkg:npm/bytewise@1.1.0",
+            "UID": "e1f4829dcfe3a2de"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "bytewise-core@1.2.3",
+            "typewise@1.0.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3874,
+              "EndLine": 3883
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "bytewise-core@1.2.3",
+          "Name": "bytewise-core",
+          "Identifier": {
+            "PURL": "pkg:npm/bytewise-core@1.2.3",
+            "UID": "d0a6f3441a306db3"
+          },
+          "Version": "1.2.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "typewise-core@1.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3884,
+              "EndLine": 3892
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "csstype@3.2.4",
+          "Name": "csstype",
+          "Identifier": {
+            "PURL": "pkg:npm/csstype@3.2.4",
+            "UID": "74fd0760a84a031f"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4106,
+              "EndLine": 4111
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "earcut@3.2.4",
+          "Name": "earcut",
+          "Identifier": {
+            "PURL": "pkg:npm/earcut@3.2.4",
+            "UID": "31805b10cd866b83"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4315,
+              "EndLine": 4320
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "extend-shallow@2.0.1",
+          "Name": "extend-shallow",
+          "Identifier": {
+            "PURL": "pkg:npm/extend-shallow@2.0.1",
+            "UID": "a27419dbbd1d1e35"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-extendable@0.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4614,
+              "EndLine": 4625
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "extend-shallow@3.0.2",
+          "Name": "extend-shallow",
+          "Identifier": {
+            "PURL": "pkg:npm/extend-shallow@3.0.2",
+            "UID": "e075edb25fa4bffc"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "assign-symbols@1.0.0",
+            "is-extendable@1.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7260,
+              "EndLine": 7272
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "get-value@2.0.6",
+          "Name": "get-value",
+          "Identifier": {
+            "PURL": "pkg:npm/get-value@2.0.6",
+            "UID": "bca02a78f5783597"
+          },
+          "Version": "2.0.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4972,
+              "EndLine": 4980
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "gl-matrix@3.4.4",
+          "Name": "gl-matrix",
+          "Identifier": {
+            "PURL": "pkg:npm/gl-matrix@3.4.4",
+            "UID": "f9b12273bf706308"
+          },
+          "Version": "3.4.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4981,
+              "EndLine": 4986
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-extendable@0.1.1",
+          "Name": "is-extendable",
+          "Identifier": {
+            "PURL": "pkg:npm/is-extendable@0.1.1",
+            "UID": "517c7b888c866a6f"
+          },
+          "Version": "0.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5348,
+              "EndLine": 5356
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-extendable@1.0.1",
+          "Name": "is-extendable",
+          "Identifier": {
+            "PURL": "pkg:npm/is-extendable@1.0.1",
+            "UID": "1614785849742828"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "is-plain-object@2.0.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7273,
+              "EndLine": 7284
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "is-plain-object@2.0.4",
+          "Name": "is-plain-object",
+          "Identifier": {
+            "PURL": "pkg:npm/is-plain-object@2.0.4",
+            "UID": "24c20282d1c67577"
+          },
+          "Version": "2.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "isobject@3.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5486,
+              "EndLine": 5497
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "isobject@3.0.1",
+          "Name": "isobject",
+          "Identifier": {
+            "PURL": "pkg:npm/isobject@3.0.1",
+            "UID": "5269e828682a1d20"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5680,
+              "EndLine": 5688
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "js-tokens@4.0.0",
+          "Name": "js-tokens",
+          "Identifier": {
+            "PURL": "pkg:npm/js-tokens@4.0.0",
+            "UID": "95b17d6344096e60"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5717,
+              "EndLine": 5722
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "json-stringify-pretty-compact@3.0.0",
+          "Name": "json-stringify-pretty-compact",
+          "Identifier": {
+            "PURL": "pkg:npm/json-stringify-pretty-compact@3.0.0",
+            "UID": "986f661ec5fb4bd3"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3385,
+              "EndLine": 3390
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "json-stringify-pretty-compact@4.0.0",
+          "Name": "json-stringify-pretty-compact",
+          "Identifier": {
+            "PURL": "pkg:npm/json-stringify-pretty-compact@4.0.0",
+            "UID": "5489fa2c292331a6"
+          },
+          "Version": "4.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5794,
+              "EndLine": 5799
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "kdbush@4.1.0",
+          "Name": "kdbush",
+          "Identifier": {
+            "PURL": "pkg:npm/kdbush@4.1.0",
+            "UID": "4c1b8bbf99887060"
+          },
+          "Version": "4.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 5836,
+              "EndLine": 5841
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "loose-envify@1.4.0",
+          "Name": "loose-envify",
+          "Identifier": {
+            "PURL": "pkg:npm/loose-envify@1.4.0",
+            "UID": "640dda3e0620a7e2"
+          },
+          "Version": "1.4.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "js-tokens@4.0.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5879,
+              "EndLine": 5890
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "minimist@1.2.8",
+          "Name": "minimist",
+          "Identifier": {
+            "PURL": "pkg:npm/minimist@1.2.8",
+            "UID": "815c9b7865a4fe59"
+          },
+          "Version": "1.2.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6039,
+              "EndLine": 6047
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "murmurhash-js@1.0.0",
+          "Name": "murmurhash-js",
+          "Identifier": {
+            "PURL": "pkg:npm/murmurhash-js@1.0.0",
+            "UID": "8e19eab84d6c14e4"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6065,
+              "EndLine": 6070
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "pbf@5.2.0",
+          "Name": "pbf",
+          "Identifier": {
+            "PURL": "pkg:npm/pbf@5.2.0",
+            "UID": "e030c7a371268115"
+          },
+          "Version": "5.2.0",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "protocol-buffers-schema@3.6.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6266,
+              "EndLine": 6277
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "potpack@2.1.0",
+          "Name": "potpack",
+          "Identifier": {
+            "PURL": "pkg:npm/potpack@2.1.0",
+            "UID": "a85d50f90ef4eb72"
+          },
+          "Version": "2.1.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6509,
+              "EndLine": 6514
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "protocol-buffers-schema@3.6.1",
+          "Name": "protocol-buffers-schema",
+          "Identifier": {
+            "PURL": "pkg:npm/protocol-buffers-schema@3.6.1",
+            "UID": "684b193bdb8ee142"
+          },
+          "Version": "3.6.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6544,
+              "EndLine": 6549
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "quickselect@3.0.0",
+          "Name": "quickselect",
+          "Identifier": {
+            "PURL": "pkg:npm/quickselect@3.0.0",
+            "UID": "10bd515725e46e72"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6598,
+              "EndLine": 6603
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "require-from-string@2.0.2",
+          "Name": "require-from-string",
+          "Identifier": {
+            "PURL": "pkg:npm/require-from-string@2.0.2",
+            "UID": "b1942c79306a9f40"
+          },
+          "Version": "2.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6807,
+              "EndLine": 6815
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "rw@1.3.3",
+          "Name": "rw",
+          "Identifier": {
+            "PURL": "pkg:npm/rw@1.3.3",
+            "UID": "48ea480cf24c1fed"
+          },
+          "Version": "1.3.3",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 6919,
+              "EndLine": 6924
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "scheduler@0.23.2",
+          "Name": "scheduler",
+          "Identifier": {
+            "PURL": "pkg:npm/scheduler@0.23.2",
+            "UID": "e7b8a04b53591cf9"
+          },
+          "Version": "0.23.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "loose-envify@1.4.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 6993,
+              "EndLine": 7001
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "set-value@2.0.1",
+          "Name": "set-value",
+          "Identifier": {
+            "PURL": "pkg:npm/set-value@2.0.1",
+            "UID": "332d8d24f577a38b"
+          },
+          "Version": "2.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "extend-shallow@2.0.1",
+            "is-extendable@0.1.1",
+            "is-plain-object@2.0.4",
+            "split-string@3.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7071,
+              "EndLine": 7085
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sort-asc@0.2.0",
+          "Name": "sort-asc",
+          "Identifier": {
+            "PURL": "pkg:npm/sort-asc@0.2.0",
+            "UID": "ec6d91606dad9d4c"
+          },
+          "Version": "0.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7172,
+              "EndLine": 7180
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sort-desc@0.2.0",
+          "Name": "sort-desc",
+          "Identifier": {
+            "PURL": "pkg:npm/sort-desc@0.2.0",
+            "UID": "5e7ba1178cc12c7d"
+          },
+          "Version": "0.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7181,
+              "EndLine": 7189
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "sort-object@3.0.3",
+          "Name": "sort-object",
+          "Identifier": {
+            "PURL": "pkg:npm/sort-object@3.0.3",
+            "UID": "edca5852c409250f"
+          },
+          "Version": "3.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "bytewise@1.1.0",
+            "get-value@2.0.6",
+            "is-extendable@0.1.1",
+            "sort-asc@0.2.0",
+            "sort-desc@0.2.0",
+            "union-value@1.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7190,
+              "EndLine": 7206
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "split-string@3.1.0",
+          "Name": "split-string",
+          "Identifier": {
+            "PURL": "pkg:npm/split-string@3.1.0",
+            "UID": "5669d37b82c0513e"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "extend-shallow@3.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7248,
+              "EndLine": 7259
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tinyqueue@3.0.0",
+          "Name": "tinyqueue",
+          "Identifier": {
+            "PURL": "pkg:npm/tinyqueue@3.0.0",
+            "UID": "25f7cdbf024602e5"
+          },
+          "Version": "3.0.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7669,
+              "EndLine": 7674
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "typewise@1.0.3",
+          "Name": "typewise",
+          "Identifier": {
+            "PURL": "pkg:npm/typewise@1.0.3",
+            "UID": "d4fc4a1b17fa1d9"
+          },
+          "Version": "1.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "typewise-core@1.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7845,
+              "EndLine": 7853
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "typewise-core@1.2.0",
+          "Name": "typewise-core",
+          "Identifier": {
+            "PURL": "pkg:npm/typewise-core@1.2.0",
+            "UID": "1dfb4993575ffcad"
+          },
+          "Version": "1.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 7854,
+              "EndLine": 7859
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "union-value@1.0.1",
+          "Name": "union-value",
+          "Identifier": {
+            "PURL": "pkg:npm/union-value@1.0.1",
+            "UID": "bbc74d849be32bd"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "arr-union@3.1.0",
+            "get-value@2.0.6",
+            "is-extendable@0.1.1",
+            "set-value@2.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 7940,
+              "EndLine": 7954
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-core@7.4.1",
+          "Name": "workbox-core",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-core@7.4.1",
+            "UID": "8b9cab36623b672e"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 8513,
+              "EndLine": 8518
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "workbox-strategies@7.4.1",
+          "Name": "workbox-strategies",
+          "Identifier": {
+            "PURL": "pkg:npm/workbox-strategies@7.4.1",
+            "UID": "585051469b41c4df"
+          },
+          "Version": "7.4.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "workbox-core@7.4.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8598,
+              "EndLine": 8606
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "zustand@5.1.0",
+          "Name": "zustand",
+          "Identifier": {
+            "PURL": "pkg:npm/zustand@5.1.0",
+            "UID": "8fee78b8231b88d7"
+          },
+          "Version": "5.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@18.3.31",
+            "react@18.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 8660,
+              "EndLine": 8688
+            }
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    }
+  ]
+}

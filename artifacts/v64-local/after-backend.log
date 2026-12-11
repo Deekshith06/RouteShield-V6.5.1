@@ -1,0 +1,8 @@
+PASS 0025 exact live
+PASS 0025 near grid live
+PASS 0025 wrong region unavailable
+PASS 0025 reversed unavailable
+PASS 0025 missing unavailable
+PASS 0026 missing rain with severe observed metrics severe
+PASS 0021 all invalid provider measurements unavailable unavailable
+RESULT 7/7 controlled provider checks

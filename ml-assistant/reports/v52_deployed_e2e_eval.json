@@ -1,0 +1,321 @@
+{
+  "generated_at": "2026-11-28T07:32:47.958Z",
+  "places_loaded": 11267,
+  "graph_edges": 71129,
+  "intent_benchmarks": {
+    "original_920_test_locked": {
+      "total": 920,
+      "rules_only_acc": 0.6587,
+      "classifier_only_acc": 0.987,
+      "hybrid_intent_acc": 0.9891,
+      "hybrid_ok_count": "910/920",
+      "arg_extraction_acc": 0.7275,
+      "arg_extraction_counts": "275/378"
+    },
+    "new_v51_test_locked": {
+      "total": 504,
+      "rules_only_acc": 0.4385,
+      "classifier_only_acc": 0.9821,
+      "hybrid_intent_acc": 0.9802,
+      "hybrid_ok_count": "494/504",
+      "arg_extraction_acc": 0.5709,
+      "arg_extraction_counts": "161/282"
+    }
+  },
+  "end_to_end_task_eval": {
+    "total": 32,
+    "passed": 32,
+    "pass_rate": 1,
+    "failures": [],
+    "breakdown": [
+      {
+        "id": "greet-1",
+        "category": "greeting",
+        "pass": true,
+        "intent": "greeting",
+        "placesReturned": 0,
+        "recoveryAction": "download_offline",
+        "latencyMs": 3.3
+      },
+      {
+        "id": "greet-2",
+        "category": "greeting",
+        "pass": true,
+        "intent": "greeting",
+        "placesReturned": 0,
+        "recoveryAction": "download_offline",
+        "latencyMs": 0.5
+      },
+      {
+        "id": "greet-3",
+        "category": "gratitude",
+        "pass": true,
+        "intent": "gratitude",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.1
+      },
+      {
+        "id": "help-1",
+        "category": "app_help",
+        "pass": true,
+        "intent": "app_help",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.3
+      },
+      {
+        "id": "help-2",
+        "category": "app_help",
+        "pass": true,
+        "intent": "app_help",
+        "placesReturned": 0,
+        "recoveryAction": "download_offline",
+        "latencyMs": 0.3
+      },
+      {
+        "id": "help-3",
+        "category": "app_help",
+        "pass": true,
+        "intent": "app_help",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.1
+      },
+      {
+        "id": "help-4",
+        "category": "app_help",
+        "pass": true,
+        "intent": "app_help",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.1
+      },
+      {
+        "id": "help-5",
+        "category": "app_help",
+        "pass": true,
+        "intent": "app_help",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.1
+      },
+      {
+        "id": "ood-1",
+        "category": "out_of_domain",
+        "pass": true,
+        "intent": "out_of_domain",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.4
+      },
+      {
+        "id": "ood-2",
+        "category": "out_of_domain",
+        "pass": true,
+        "intent": "out_of_domain",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.2
+      },
+      {
+        "id": "missdb-1",
+        "category": "missing_db",
+        "pass": true,
+        "intent": "search_along_route",
+        "placesReturned": 0,
+        "recoveryAction": "download_offline",
+        "latencyMs": 0.9
+      },
+      {
+        "id": "missdb-2",
+        "category": "missing_db",
+        "pass": true,
+        "intent": "find_reachable_hospital",
+        "placesReturned": 0,
+        "recoveryAction": "download_offline",
+        "latencyMs": 0.6
+      },
+      {
+        "id": "geo-fuel-ahead",
+        "category": "route_service",
+        "pass": true,
+        "intent": "search_along_route",
+        "placesReturned": 6,
+        "recoveryAction": null,
+        "latencyMs": 589.1
+      },
+      {
+        "id": "geo-ev-ontology",
+        "category": "ontology",
+        "pass": true,
+        "intent": "search_nearby_services",
+        "placesReturned": 8,
+        "recoveryAction": null,
+        "latencyMs": 2.7
+      },
+      {
+        "id": "geo-hosp-reach",
+        "category": "emergency_reachability",
+        "pass": true,
+        "intent": "find_reachable_hospital",
+        "placesReturned": 6,
+        "recoveryAction": null,
+        "latencyMs": 542.5
+      },
+      {
+        "id": "geo-hotel-shillong",
+        "category": "geographic_anchor",
+        "pass": true,
+        "intent": "search_nearby_services",
+        "placesReturned": 8,
+        "recoveryAction": null,
+        "latencyMs": 4.6
+      },
+      {
+        "id": "geo-food-route",
+        "category": "route_service",
+        "pass": true,
+        "intent": "search_along_route",
+        "placesReturned": 6,
+        "recoveryAction": null,
+        "latencyMs": 451.1
+      },
+      {
+        "id": "geo-repair",
+        "category": "vehicle_service",
+        "pass": true,
+        "intent": "search_nearby_services",
+        "placesReturned": 8,
+        "recoveryAction": null,
+        "latencyMs": 2.7
+      },
+      {
+        "id": "geo-police",
+        "category": "emergency",
+        "pass": true,
+        "intent": "search_nearby_services",
+        "placesReturned": 8,
+        "recoveryAction": null,
+        "latencyMs": 1.6
+      },
+      {
+        "id": "geo-phone",
+        "category": "communication",
+        "pass": true,
+        "intent": "search_nearby_services",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 1
+      },
+      {
+        "id": "geo-112",
+        "category": "emergency_contact",
+        "pass": true,
+        "intent": "find_emergency_contacts",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 2.3
+      },
+      {
+        "id": "hindi-hosp",
+        "category": "multilingual",
+        "pass": true,
+        "intent": "find_reachable_hospital",
+        "placesReturned": 6,
+        "recoveryAction": null,
+        "latencyMs": 545.8
+      },
+      {
+        "id": "hinglish-fuel",
+        "category": "multilingual",
+        "pass": true,
+        "intent": "search_along_route",
+        "placesReturned": 6,
+        "recoveryAction": null,
+        "latencyMs": 575.9
+      },
+      {
+        "id": "multi-intent",
+        "category": "multi_intent",
+        "pass": true,
+        "intent": "search_along_route",
+        "placesReturned": 6,
+        "recoveryAction": null,
+        "latencyMs": 1135.9
+      },
+      {
+        "id": "missing-gps",
+        "category": "missing_gps",
+        "pass": true,
+        "intent": "search_nearby_services",
+        "placesReturned": 8,
+        "recoveryAction": null,
+        "latencyMs": 1.6
+      },
+      {
+        "id": "no-route",
+        "category": "no_route",
+        "pass": true,
+        "intent": "search_along_route",
+        "placesReturned": 6,
+        "recoveryAction": "compute_route",
+        "latencyMs": 34.6
+      },
+      {
+        "id": "unknown-fac",
+        "category": "abstention",
+        "pass": true,
+        "intent": "search_places",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 4.5
+      },
+      {
+        "id": "sqli-safety",
+        "category": "safety",
+        "pass": true,
+        "intent": "search_places",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0
+      },
+      {
+        "id": "turn-next",
+        "category": "navigation",
+        "pass": true,
+        "intent": "get_next_maneuver",
+        "placesReturned": 0,
+        "recoveryAction": null,
+        "latencyMs": 0.8
+      },
+      {
+        "id": "follow-detour",
+        "category": "multi_turn_followup",
+        "pass": true,
+        "intent": "calculate_detour",
+        "placesReturned": 2,
+        "recoveryAction": null,
+        "latencyMs": 164
+      },
+      {
+        "id": "follow-go",
+        "category": "multi_turn_followup",
+        "pass": true,
+        "intent": "calculate_detour",
+        "placesReturned": 1,
+        "recoveryAction": null,
+        "latencyMs": 0.1
+      },
+      {
+        "id": "follow-stop",
+        "category": "multi_turn_followup",
+        "pass": true,
+        "intent": "calculate_detour",
+        "placesReturned": 1,
+        "recoveryAction": null,
+        "latencyMs": 0
+      }
+    ]
+  }
+}

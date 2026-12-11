@@ -1,0 +1,18 @@
+PASS pack metadata without actual tile cache cannot qualify maps
+PASS missing CacheStorage cannot qualify maps
+PASS registration without controlling service worker is not ready
+PASS unsigned places bundle fails integrity
+PASS v5.1 bundle cannot pass with legacy-only digest
+PASS regional readiness cannot count another region
+PASS local TTS does not establish offline speech recognition
+PASS valid signed selected region remains available
+PASS wrong region places payload cannot be stored
+PASS missing places digest cannot be stored
+PASS wrong places count cannot be stored
+PASS valid signed places payload is stored
+PASS model cancellation stops publication and later file requests
+PASS failed model shard cannot publish a complete manifest
+PASS unavailable hash cannot be accepted as verified model
+PASS checksum mismatch does not delete unrelated existing model cache
+PASS successful fixture publishes manifest after files
+RESULT 17 passed, 0 failed; actual source functions, controlled dependencies

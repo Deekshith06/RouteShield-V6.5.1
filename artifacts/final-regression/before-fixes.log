@@ -1,0 +1,1033 @@
+=== BACKEND BEFORE FIXES ===
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend
+configfile: pytest.ini
+plugins: hypothesis-6.170.17, anyio-4.16.0
+collecting ... collected 4 items
+
+backend/tests/test_final_audit_regressions.py::test_multigraph_parallel_edge_respects_downstream_only_turn_restriction FAILED [ 25%]
+backend/tests/test_final_audit_regressions.py::test_database_url_respects_port_and_name FAILED [ 50%]
+backend/tests/test_final_audit_regressions.py::test_production_auth_fails_closed_without_explicit_credentials FAILED [ 75%]
+backend/tests/test_final_audit_regressions.py::test_public_incidents_strip_pii_and_logout_revokes_token FAILED [100%]
+
+=================================== FAILURES ===================================
+___ test_multigraph_parallel_edge_respects_downstream_only_turn_restriction ____
+backend/tests/test_final_audit_regressions.py:72: in test_multigraph_parallel_edge_respects_downstream_only_turn_restriction
+    path = snap.path(1, 3, alpha=0.0, mode=RoutingMode.SHORTEST)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend/ner/routing_engine.py:363: in path
+    raise RouteUnavailable("No passable route connects these points")
+E   ner.routing_engine.RouteUnavailable: No passable route connects these points
+___________________ test_database_url_respects_port_and_name ___________________
+backend/tests/test_final_audit_regressions.py:84: in test_database_url_respects_port_and_name
+    assert config.database_url() == "postgresql://ner_web:secret@127.0.0.1:55432/ner_custom"
+E   AssertionError: assert 'postgresql:/...127.0.0.1/ner' == 'postgresql:/...32/ner_custom'
+E     
+E     - postgresql://ner_web:secret@127.0.0.1:55432/ner_custom
+E     ?                                      ------    -------
+E     + postgresql://ner_web:secret@127.0.0.1/ner
+________ test_production_auth_fails_closed_without_explicit_credentials ________
+backend/tests/test_final_audit_regressions.py:94: in test_production_auth_fails_closed_without_explicit_credentials
+    security.reset_auth_cache()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'ner.security' has no attribute 'reset_auth_cache'
+___________ test_public_incidents_strip_pii_and_logout_revokes_token ___________
+backend/tests/test_final_audit_regressions.py:112: in test_public_incidents_strip_pii_and_logout_revokes_token
+    security.reset_auth_cache()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'ner.security' has no attribute 'reset_auth_cache'
+=============================== warnings summary ===============================
+backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_final_audit_regressions.py::test_multigraph_parallel_edge_respects_downstream_only_turn_restriction
+FAILED backend/tests/test_final_audit_regressions.py::test_database_url_respects_port_and_name
+FAILED backend/tests/test_final_audit_regressions.py::test_production_auth_fails_closed_without_explicit_credentials
+FAILED backend/tests/test_final_audit_regressions.py::test_public_incidents_strip_pii_and_logout_revokes_token
+========================= 4 failed, 1 warning in 1.34s =========================
+backend_before_rc=1
+=== FRONTEND BEFORE FIXES ===
+
+ RUN  v5.1.2 /Users/deekshith/Downloads/Chrome/ner-logistics 2/frontend
+
+ × src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01a: Service worker supports /offline-map navigation fallback and ner-tiles-v1 offline cache 3ms
+   → expected 'import { cleanupOutdatedCaches, creat…' to match /offline-map/
+ × src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01b: downloadRegionalOfflineBundle fails cleanly instead of committing partial pack on tile HTTP 500 17ms
+   → promise resolved "{ region: 'sikkim', …(10) }" instead of rejecting
+ × src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01c: OfflineNavigation mount effect does not depend on voiceEnabled 2ms
+   → expected 'import { useCallback, useEffect, useM…' not to contain '[activatePack, refreshPacks, voiceEna…'
+ × src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-02: Caddyfile + api.ts support X-Session-Token without stripping Bearer sessions 4ms
+   → expected 'import type { FeatureCollection, Line…' to contain 'X-Session-Token'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01a: Service worker supports /offline-map navigation fallback and ner-tiles-v1 offline cache
+AssertionError: expected 'import { cleanupOutdatedCaches, creat…' to match /offline-map/
+
+- Expected:
+/offline-map/
+
++ Received:
+"import { cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from 'workbox-precaching'
+import { NavigationRoute, registerRoute } from 'workbox-routing'
+import { activePack, flushReports, SYNC_TAG } from './db'
+
+declare const self: ServiceWorkerGlobalScope & {
+  __WB_MANIFEST: Array<{ url: string; revision: string | null }>
+}
+
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
+precacheAndRoute(self.__WB_MANIFEST)
+cleanupOutdatedCaches()
+registerRoute(new NavigationRoute(createHandlerBoundToURL('/index.html'), {
+  allowlist: [/^\\/(?:\\?.*)?$/, /^\\/field-report\\/?(?:\\?.*)?$/],
+}))
+
+registerRoute(({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/api/v1/tiles/'),
+  async ({ request, url }) => {
+    if (!url.searchParams.has('generation') && request.cache !== 'reload') {
+      try {
+        const pack = await activePack()
+        if (pack?.urls.includes(url.pathname)) {
+          const cached = await caches.match(url.pathname, { cacheName: pack.cacheName })
+          if (cached) return cached
+        }
+      } catch (error) {
+        console.warn('Offline map storage could not be read.', error)
+      }
+    }
+    try {
+      return await fetch(request)
+    } catch {
+      return new Response('Tile unavailable', { status: 503 })
+    }
+  })
+
+
+self.addEventListener('sync', ((event: ExtendableEvent & { tag: string }) => {
+  if (event.tag === SYNC_TAG) {
+    event.waitUntil(flushReports().then(done => {
+      if (!done) throw new Error('One or more field reports still need connectivity')
+    }))
+  }
+}) as EventListener)
+"
+
+ ❯ src/finalAuditRegressions.test.ts:14:22
+     12|   it("DEFECT-01a: Service worker supports /offline-map navigation fall…
+     13|     const swSource = fs.readFileSync(path.resolve(__dirname, "sw.ts"),…
+     14|     expect(swSource).toMatch(/offline-map/);
+       |                      ^
+     15|     expect(swSource).toMatch(/ner-tiles-v1/);
+     16|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01b: downloadRegionalOfflineBundle fails cleanly instead of committing partial pack on tile HTTP 500
+AssertionError: promise resolved "{ region: 'sikkim', …(10) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "downloadedAt": "2026-11-26T20:32:11.451Z",
++   "edgeCount": 0,
++   "estimatedBytes": 6014000,
++   "generation": 3,
++   "lastUsedAt": "2026-11-26T20:32:11.451Z",
++   "nodeCount": 1,
++   "region": "sikkim",
++   "revision": 1,
++   "sha256": "338e45ab54cc48d08d7563c198747dc7ee3b5a399923de502c09be65598525f9",
++   "tileCount": 1,
++   "validUntil": "2026-11-27T00:00:00Z",
+  }
+
+ ❯ src/finalAuditRegressions.test.ts:64:57
+     62|     });
+     63|
+     64|     await expect(downloadRegionalOfflineBundle("sikkim")).rejects.toTh…
+       |                                                         ^
+     65|   });
+     66|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01c: OfflineNavigation mount effect does not depend on voiceEnabled
+AssertionError: expected 'import { useCallback, useEffect, useM…' not to contain '[activatePack, refreshPacks, voiceEna…'
+
+- Expected
++ Received
+
+- [activatePack, refreshPacks, voiceEnabled]
++ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
++ import { fetchRegions, RegionPackInfo, hubs, bounds as nerBounds } from "./api";
++ import { db } from "./db";
++ import {
++   DiagnosticState,
++   exportTrackAsGpx,
++   GpsDiagnosticsController,
++ } from "./gpsDiagnostics";
++ import { MatchedState, RoadMapMatcher } from "./mapMatching";
++ import { OfflineRoutingClient } from "./offlineNavigationEngine";
++ import { OfflineRouteResult, RiskAversion, RoutingMode } from "./offlineRouter";
++ import {
++   deleteRegionPack,
++   downloadRegionalOfflineBundle,
++   listStoredRegionPacks,
++   loadRegionPack,
++   PackDownloadProgress,
++   StoredRegionPackMeta,
++ } from "./offlineStorage";
++ import { getSnapToFixAvailability } from "./snapToFix";
++ import { NavigationProgress, TurnNavigator, TurnStep } from "./turnByTurn";
++
++ export function OfflineNavigation() {
++   const [regions, setRegions] = useState<RegionPackInfo[]>([]);
++   const [selectedRegion, setSelectedRegion] = useState<string>("ner-central-corridor");
++   const [storedPacks, setStoredPacks] = useState<StoredRegionPackMeta[]>([]);
++   const [downloadProgress, setDownloadProgress] = useState<PackDownloadProgress | null>(null);
++   const [downloadError, setDownloadError] = useState<string | null>(null);
++   const [loadedRegion, setLoadedRegion] = useState<string | null>(null);
++
++   const [originHub, setOriginHub] = useState<string>("Guwahati");
++   const [destHub, setDestHub] = useState<string>("Shillong");
++   const [mode, setMode] = useState<RoutingMode>("risk_weighted");
++   const [aversion, setAversion] = useState<RiskAversion>("balanced");
++   const [weightT, setWeightT] = useState<string>("");
++   const [heightM, setHeightM] = useState<string>("");
++   const [route, setRoute] = useState<OfflineRouteResult | null>(null);
++   const [routeError, setRouteError] = useState<string | null>(null);
++   const [steps, setSteps] = useState<TurnStep[]>([]);
++   const [voiceEnabled, setVoiceEnabled] = useState(false);
++
++   const [gpsState, setGpsState] = useState<DiagnosticState | null>(null);
++   const [matchedState, setMatchedState] = useState<MatchedState | null>(null);
++   const [navProgress, setNavProgress] = useState<NavigationProgress | null>(null);
++   const [batterySaver, setBatterySaver] = useState(false);
++   const [tunnelTestActive, setTunnelTestActive] = useState(false);
++
++   const abortRef = useRef<AbortController | null>(null);
++   const clientRef = useRef<OfflineRoutingClient | null>(null);
++   const gpsRef = useRef<GpsDiagnosticsController | null>(null);
++   const matcherRef = useRef<RoadMapMatcher>(new RoadMapMatcher());
++   const navigatorRef = useRef<TurnNavigator | null>(null);
++   const snapToFixGate = useMemo(() => getSnapToFixAvailability(), []);
++
++   const refreshPacks = useCallback(async () => {
++     const list = await listStoredRegionPacks();
++     setStoredPacks(list);
++     return list;
++   }, []);
++
++   const activatePack = useCallback(async (regionId: string) => {
++     const stored = await loadRegionPack(regionId);
++     if (!stored || !clientRef.current) return;
++     await clientRef.current.loadPack(stored.graph);
++     setLoadedRegion(stored.region);
++     matcherRef.current.reset();
++   }, []);
++
++   useEffect(() => {
++     const client = new OfflineRoutingClient(true);
++     clientRef.current = client;
++     const gps = new GpsDiagnosticsController();
++     gpsRef.current = gps;
++     const unsub = gps.subscribe((st) => {
++       setGpsState(st);
++       const idx = client.getLoadedIndex();
++       if (st.latestFix && idx) {
++         const matched = matcherRef.current.matchGpsFix(idx, {
++           lon: st.latestFix.lon,
++           lat: st.latestFix.lat,
++           accuracyM: st.latestFix.accuracyM,
++           headingDeg: st.latestFix.headingDeg,
++           speedMps: st.latestFix.speedMps,
++           timestampMs: st.latestFix.timestampMs,
++         });
++         setMatchedState(matched);
++         if (navigatorRef.current) {
++           const prog = navigatorRef.current.updatePosition(
++             { lon: matched.lon, lat: matched.lat, accuracyM: matched.uncertaintyM },
++             voiceEnabled,
++           );
++           setNavProgress(prog);
++         }
++       }
++     });
++
++     fetchRegions()
++       .then((r) => setRegions(r))
++       .catch(() => {
++         setRegions([
++           {
++             id: "ner-all",
++             name: "North Eastern Region (All 8 States)",
++             states: ["Arunachal Pradesh", "Assam", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Sikkim", "Tripura"],
++             bounds: nerBounds,
++             hubs: Object.keys(hubs),
++             description: "Cached offline metadata fallback",
++           },
++         ]);
++       });
++
++     refreshPacks().then((packs) => {
++       if (packs.length > 0) {
++         activatePack(packs[0].region);
++       }
++     });
++
++     return () => {
++       unsub();
++       gps.stop();
++       client.dispose();
++     };
++   }, [activatePack, refreshPacks, voiceEnabled]);
++
++   async function handleDownloadPack() {
++     abortRef.current?.abort();
++     const ctrl = new AbortController();
++     abortRef.current = ctrl;
++     setDownloadError(null);
++     try {
++       const meta = await downloadRegionalOfflineBundle(selectedRegion, {
++         signal: ctrl.signal,
++         onProgress: setDownloadProgress,
++       });
++       await refreshPacks();
++       await activatePack(meta.region);
++     } catch (err) {
++       if (err instanceof DOMException && err.name === "AbortError") {
++         setDownloadProgress((p) => (p ? { ...p, phase: "cancelled", message: "Download cancelled cleanly" } : null));
++       } else {
++         setDownloadError(err instanceof Error ? err.message : "Download failed");
++       }
++     }
++   }
++
++   async function handleRoute() {
++     if (!clientRef.current) return;
++     setRouteError(null);
++     try {
++       const o = hubs[originHub as keyof typeof hubs];
++       const d = hubs[destHub as keyof typeof hubs];
++       const queued = await db.reports.toArray();
++       const localBlocked = new Set<string>();
++       for (const item of queued) {
++         // Optional physical key hint stored when offline incident matched locally
++         const maybeKey = (item as unknown as { physical_key?: string }).physical_key;
++         if (item.input.passability === "blocked" && maybeKey) {
++           localBlocked.add(maybeKey);
++         }
++       }
++       const res = await clientRef.current.computeRoute({
++         origin: { lon: o[0], lat: o[1] },
++         destination: { lon: d[0], lat: d[1] },
++         mode,
++         riskAversion: aversion,
++         vehicleWeightT: weightT ? Number(weightT) : null,
++         vehicleHeightM: heightM ? Number(heightM) : null,
++         localBlockedKeys: localBlocked,
++       });
++       setRoute(res);
++       const nav = new TurnNavigator(res.detour.edges);
++       navigatorRef.current = nav;
++       setSteps([...nav.getSteps()]);
++     } catch (err) {
++       setRouteError(err instanceof Error ? err.message : "Offline routing failed");
++     }
++   }
++
++   function handleStepDeadReckoning() {
++     const idx = clientRef.current?.getLoadedIndex();
++     if (!idx) return;
++     setTunnelTestActive(true);
++     const dr = matcherRef.current.stepDeadReckoning(idx, Date.now() + 10_000);
++     setMatchedState(dr);
++   }
++
++   function handleExportGpx() {
++     if (!gpsRef.current) return;
++     const gpx = exportTrackAsGpx(gpsRef.current.getTrack());
++     const blob = new Blob([gpx], { type: "application/gpx+xml" });
++     const url = URL.createObjectURL(blob);
++     const a = document.createElement("a");
++     a.href = url;
++     a.download = `routeshield-track-${Date.now()}.gpx`;
++     a.click();
++     URL.revokeObjectURL(url);
++   }
++
++   return (
++     <div className="min-h-screen bg-slate-950 text-slate-100 p-4 md:p-6">
++       <header className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-6">
++         <div>
++           <h1 className="text-xl font-semibold tracking-tight text-white">
++             RouteShield NER — Offline Navigation & GNSS Diagnostics
++           </h1>
++           <p className="text-xs text-slate-400">
++             Local Web Worker A* routing on verified regional packs, turn-by-turn guidance, HMM map-matching & GPS telemetry.
++           </p>
++         </div>
++         <nav aria-label="Primary sections" className="flex gap-2 text-xs">
++           <a href="/" className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-100">
++             Executive GIS
++           </a>
++           <a href="/field-report" className="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-100">
++             Field Reporter PWA
++           </a>
++         </nav>
++       </header>
++
++       <main className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
++         <section aria-label="Regional offline pack manager" className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
++           <h2 className="text-sm font-semibold text-emerald-400 uppercase tracking-wider">
++             1. Regional Offline Map Packs
++           </h2>
++           <label className="block text-xs text-slate-300">
++             Select NER State / Corridor Pack
++             <select
++               value={selectedRegion}
++               onChange={(e) => setSelectedRegion(e.target.value)}
++               className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-3 py-2 text-sm text-white"
++             >
++               {(regions.length > 0
++                 ? regions
++                 : [
++                     { id: "ner-central-corridor", name: "Central NER Corridor" },
++                     { id: "ner-all", name: "All 8 NER States" },
++                     { id: "meghalaya", name: "Meghalaya" },
++                     { id: "sikkim", name: "Sikkim" },
++                     { id: "assam", name: "Assam" },
++                     { id: "arunachal-pradesh", name: "Arunachal Pradesh" },
++                     { id: "manipur", name: "Manipur" },
++                     { id: "mizoram", name: "Mizoram" },
++                     { id: "nagaland", name: "Nagaland" },
++                     { id: "tripura", name: "Tripura" },
++                   ]
++               ).map((r) => (
++                 <option key={r.id} value={r.id}>
++                   {r.name}
++                 </option>
++               ))}
++             </select>
++           </label>
++
++           <div className="flex gap-2">
++             <button
++               type="button"
++               onClick={handleDownloadPack}
++               className="flex-1 rounded bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-sm font-medium text-white"
++             >
++               Download Verified Pack
++             </button>
++             <button
++               type="button"
++               onClick={() => abortRef.current?.abort()}
++               className="rounded bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs text-slate-300"
++             >
++               Cancel
++             </button>
++           </div>
++
++           {downloadProgress && (
++             <div className="text-xs bg-slate-800/80 rounded p-2.5 space-y-1">
++               <div className="font-mono text-emerald-300">{downloadProgress.phase}</div>
++               <div className="text-slate-300">{downloadProgress.message}</div>
++             </div>
++           )}
++           {downloadError && (
++             <div role="alert" className="text-xs bg-rose-950/60 border border-rose-700 rounded p-2.5 text-rose-200">
++               {downloadError}
++             </div>
++           )}
++
++           <div className="pt-2 border-t border-slate-800 space-y-2">
++             <div className="text-xs font-medium text-slate-300" data-testid="active-pack">
++               Downloaded Packs (SHA-256 Verified) — Active: {loadedRegion || "none"}
++             </div>
++             {storedPacks.length === 0 ? (
++               <p className="text-xs text-slate-500">No offline packs stored yet. Download a pack before losing signal.</p>
++             ) : (
++               storedPacks.map((p) => (
++                 <div key={p.region} className="flex items-center justify-between bg-slate-800/60 rounded p-2 text-xs">
++                   <div>
++                     <div className="font-semibold text-white">{p.region}</div>
++                     <div className="text-slate-400">
++                       {p.edgeCount.toLocaleString()} edges · rev {p.revision}
++                     </div>
++                   </div>
++                   <div className="flex gap-1.5">
++                     <button
++                       type="button"
++                       onClick={() => activatePack(p.region)}
++                       className="px-2 py-1 rounded bg-sky-700 hover:bg-sky-600 text-white"
++                     >
++                       Load
++                     </button>
++                     <button
++                       type="button"
++                       onClick={() => deleteRegionPack(p.region).then(refreshPacks)}
++                       className="px-2 py-1 rounded bg-rose-900/70 hover:bg-rose-800 text-rose-100"
++                     >
++                       Delete
++                     </button>
++                   </div>
++                 </div>
++               ))
++             )}
++           </div>
++
++           <div className="pt-2 border-t border-slate-800 text-xs text-amber-300/90 bg-amber-950/30 rounded p-2.5">
++             <strong>Camera Snap-to-Fix Status:</strong> {snapToFixGate.reasonCode} — {snapToFixGate.message}
++           </div>
++         </section>
++
++         <section aria-label="Offline multi-mode router and turn-by-turn" className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
++           <h2 className="text-sm font-semibold text-sky-400 uppercase tracking-wider">
++             2. Local Offline Routing & Turn-by-Turn
++           </h2>
++           <div className="grid grid-cols-2 gap-2">
++             <label className="text-xs text-slate-300">
++               Origin Hub
++               <select
++                 value={originHub}
++                 onChange={(e) => setOriginHub(e.target.value)}
++                 className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm text-white"
++               >
++                 {Object.keys(hubs).map((h) => (
++                   <option key={h} value={h}>{h}</option>
++                 ))}
++               </select>
++             </label>
++             <label className="text-xs text-slate-300">
++               Destination Hub
++               <select
++                 value={destHub}
++                 onChange={(e) => setDestHub(e.target.value)}
++                 className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm text-white"
++               >
++                 {Object.keys(hubs).map((h) => (
++                   <option key={h} value={h}>{h}</option>
++                 ))}
++               </select>
++             </label>
++           </div>
++
++           <div className="grid grid-cols-2 gap-2">
++             <label className="text-xs text-slate-300">
++               Routing Mode
++               <select
++                 value={mode}
++                 onChange={(e) => setMode(e.target.value as RoutingMode)}
++                 className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm text-white"
++               >
++                 <option value="risk_weighted">Risk-Weighted</option>
++                 <option value="essential_commodity">Essential Commodity</option>
++                 <option value="emergency">Emergency Response</option>
++                 <option value="vehicle_restricted">Vehicle Restricted</option>
++                 <option value="fastest">Fastest (ETA)</option>
++                 <option value="shortest">Shortest Distance</option>
++               </select>
++             </label>
++             <label className="text-xs text-slate-300">
++               Risk Aversion
++               <select
++                 value={aversion}
++                 onChange={(e) => setAversion(e.target.value as RiskAversion)}
++                 className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm text-white"
++               >
++                 <option value="low">Low</option>
++                 <option value="balanced">Balanced</option>
++                 <option value="maximum_safety">Maximum Safety</option>
++               </select>
++             </label>
++           </div>
++
++           <div className="grid grid-cols-2 gap-2">
++             <label className="text-xs text-slate-300">
++               Vehicle Weight (t)
++               <input
++                 type="number"
++                 step="0.5"
++                 placeholder="e.g. 16"
++                 value={weightT}
++                 onChange={(e) => setWeightT(e.target.value)}
++                 className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm text-white"
++               />
++             </label>
++             <label className="text-xs text-slate-300">
++               Height Limit (m)
++               <input
++                 type="number"
++                 step="0.1"
++                 placeholder="e.g. 4.2"
++                 value={heightM}
++                 onChange={(e) => setHeightM(e.target.value)}
++                 className="mt-1 w-full rounded bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm text-white"
++               />
++             </label>
++           </div>
++
++           <div className="flex items-center justify-between text-xs text-slate-300">
++             <label className="inline-flex items-center gap-2">
++               <input
++                 type="checkbox"
++                 checked={voiceEnabled}
++                 onChange={(e) => setVoiceEnabled(e.target.checked)}
++               />
++               Enable Spoken Turn Guidance
++             </label>
++             <button
++               type="button"
++               onClick={handleRoute}
++               className="rounded bg-sky-600 hover:bg-sky-500 px-4 py-2 text-sm font-medium text-white"
++             >
++               Compute Offline Route
++             </button>
++           </div>
++
++           {routeError && (
++             <div role="alert" className="text-xs bg-rose-950/60 border border-rose-700 rounded p-2.5 text-rose-200">
++               {routeError}
++             </div>
++           )}
++
++           {route && (
++             <div className="space-y-2 pt-2 border-t border-slate-800">
++               <div className="flex justify-between text-xs">
++                 <span className="font-semibold text-emerald-300">
++                   {(route.detour.distanceM / 1000).toFixed(1)} km · {(route.detour.etaSec / 60).toFixed(0)} min
++                 </span>
++                 <span className="font-mono text-slate-400">{route.latencyMs} ms local</span>
++               </div>
++               <p className="text-xs text-slate-300">{route.explanation}</p>
++               <p className="text-[11px] text-amber-300">{route.safetyDisclaimer}</p>
++               <ol className="max-h-56 overflow-y-auto space-y-1.5 pr-1">
++                 {steps.map((s) => (
++                   <li key={s.index} className="text-xs bg-slate-800/70 rounded px-2.5 py-1.5 flex justify-between gap-2">
++                     <span>
++                       <span className="font-mono text-sky-400 mr-1.5">{s.index + 1}.</span>
++                       {s.instruction}
++                     </span>
++                     <span className="font-mono text-slate-400 shrink-0">
++                       {s.distanceM >= 1000 ? `${(s.distanceM / 1000).toFixed(1)}km` : `${s.distanceM}m`}
++                     </span>
++                   </li>
++                 ))}
++               </ol>
++             </div>
++           )}
++         </section>
++
++         <section aria-label="GPS diagnostics and map-matching" className="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-3">
++           <h2 className="text-sm font-semibold text-amber-400 uppercase tracking-wider">
++             3. Live Geolocation, Map-Matching & DR
++           </h2>
++           <div className="flex flex-wrap gap-2">
++             <button
++               type="button"
++               onClick={() => gpsRef.current?.start()}
++               className="rounded bg-amber-600 hover:bg-amber-500 px-3 py-1.5 text-xs font-medium text-white"
++             >
++               Start Browser Watch
++             </button>
++             <button
++               type="button"
++               onClick={() => gpsRef.current?.stop()}
++               className="rounded bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs text-slate-200"
++             >
++               Stop Watch
++             </button>
++             <button
++               type="button"
++               onClick={handleExportGpx}
++               className="rounded bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs text-slate-200"
++             >
++               Export GPX
++             </button>
++             <button
++               type="button"
++               onClick={handleStepDeadReckoning}
++               className="rounded bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs text-amber-300"
++             >
++               Step Tunnel DR (+10s)
++             </button>
++           </div>
++
++           <label className="inline-flex items-center gap-2 text-xs text-slate-300">
++             <input
++               type="checkbox"
++               checked={batterySaver}
++               onChange={(e) => {
++                 setBatterySaver(e.target.checked);
++                 gpsRef.current?.setBatterySaver(e.target.checked);
++               }}
++             />
++             Battery-saver interval throttling (5s max cadence)
++           </label>
++
++           <div className="bg-slate-800/60 rounded p-3 text-xs space-y-1.5 font-mono">
++             <div>permission: {gpsState?.permission ?? "initializing"}</div>
++             <div>watching: {String(gpsState?.watching ?? false)}</div>
++             <div>source: {gpsState?.latestFix?.source ?? "none"}</div>
++             <div>quality: {gpsState?.latestFix?.quality ?? "none"}</div>
++             <div>track points: {gpsState?.trackLength ?? 0} (rejected: {gpsState?.rejectedCount ?? 0})</div>
++             {gpsState?.latestFix && (
++               <div>
++                 fix: {gpsState.latestFix.lat.toFixed(5)}, {gpsState.latestFix.lon.toFixed(5)} (±{Math.round(gpsState.latestFix.accuracyM)}m)
++               </div>
++             )}
++             {gpsState?.lastError && <div className="text-rose-300">error: {gpsState.lastError}</div>}
++           </div>
++
++           {matchedState && (
++             <div className="bg-slate-800/60 rounded p-3 text-xs space-y-1">
++               <div className="font-semibold text-sky-300">
++                 Localization State: <span className="font-mono">{matchedState.mode}</span>
++               </div>
++               <div>
++                 Source: <span className="font-mono">{matchedState.source}</span> · Uncertainty ±{matchedState.uncertaintyM}m · Conf {(matchedState.confidence * 100).toFixed(0)}%
++               </div>
++               {tunnelTestActive && <div className="text-amber-300">Tunnel DR mode active (max 60s / 200m bound)</div>}
++               {matchedState.warning && <div className="text-amber-300">{matchedState.warning}</div>}
++             </div>
++           )}
++
++           {navProgress && (
++             <div className="bg-emerald-950/40 border border-emerald-800 rounded p-3 text-xs space-y-1">
++               <div className="font-semibold text-emerald-300">{navProgress.activeStep.instruction}</div>
++               <div>
++                 Next turn: {navProgress.distanceToTurnM}m · Remaining: {(navProgress.remainingDistanceM / 1000).toFixed(1)} km
++               </div>
++               {navProgress.offRoute && (
++                 <div className="text-rose-300 font-semibold">
++                   Off-route detected ({navProgress.crossTrackErrorM}m). Triggering reroute...
++                 </div>
++               )}
++             </div>
++           )}
++         </section>
++       </main>
++     </div>
++   );
++ }
++
+
+ ❯ src/finalAuditRegressions.test.ts:69:21
+     67|   it("DEFECT-01c: OfflineNavigation mount effect does not depend on vo…
+     68|     const src = fs.readFileSync(path.resolve(__dirname, "OfflineNaviga…
+     69|     expect(src).not.toContain("[activatePack, refreshPacks, voiceEnabl…
+       |                     ^
+     70|   });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-02: Caddyfile + api.ts support X-Session-Token without stripping Bearer sessions
+AssertionError: expected 'import type { FeatureCollection, Line…' to contain 'X-Session-Token'
+
+- Expected
++ Received
+
+- X-Session-Token
++ import type { FeatureCollection, LineString, Point } from 'geojson'
++
++ export const hubs = {
++   Guwahati: [91.7458, 26.1445], Shillong: [91.8933, 25.5788], Silchar: [92.7789, 24.8333],
++   Dimapur: [93.7266, 25.9091], Kohima: [94.1086, 25.6751], Imphal: [93.9368, 24.8170],
++   Aizawl: [92.7176, 23.7271], Agartala: [91.2868, 23.8315], Gangtok: [88.6138, 27.3314],
++   Itanagar: [93.6053, 27.0844], Dibrugarh: [94.9120, 27.4728],
++ } as const
++ export type Hub = keyof typeof hubs
++ export const hubNames = Object.keys(hubs) as Hub[]
++ export const bounds: [number, number, number, number] = [88.0, 21.9, 97.5, 29.5]
++ export const corridorBounds: [number, number, number, number] = [90.9, 23.2, 94.65, 26.65]
++ export type Position = { lon: number; lat: number }
++ export type Aversion = 'low' | 'balanced' | 'maximum_safety'
++ export type Hazard = 'landslide' | 'road_washout' | 'flash_flood' | 'road_subsidence' | 'pothole' | 'blockage'
++ export type Passability = 'blocked' | 'single_lane' | 'passable'
++ export type RoutingMode =
++   | 'fastest'
++   | 'shortest'
++   | 'risk_weighted'
++   | 'essential_commodity'
++   | 'emergency'
++   | 'vehicle_restricted'
++ export type LocationSource =
++   | 'browser_geolocation'
++   | 'android_native_gnss'
++   | 'manual'
++   | 'last_known'
++   | 'dead_reckoning'
++   | 'map_matched'
++   | 'simulated_test'
++ export type Properties = Record<string, string | number | boolean | null>
++ export type Features = FeatureCollection<LineString | Point, Properties>
++
++ export interface RouteLine {
++   geojson: Features; distance_m: number; eta_sec: number
++   weighted_cost: number; unknown_risk_edges: number; max_known_risk: number | null
++ }
++
++ export interface DistrictScore { district_id: string; district: string; percent: number; mapped_km: number }
++ export interface RouteResponse {
++   revision: number; fastest: RouteLine; detour: RouteLine; avoided: Features
++   identical: boolean; scenario_rain_mm: number | null; latency_ms: number
++   valid_until: string; snapped_origin: Position; snapped_destination: Position
++   district_connectivity: DistrictScore[]
++   mode?: RoutingMode; explanation?: string; risk_data_age_sec?: number | null; safety_disclaimer?: string
++ }
++ export interface IncidentInput {
++   id: string; position: Position; incident_type: Hazard; severity: number
++   passability: Passability; reported_at: string; location_source?: LocationSource
++   position_accuracy_m?: number | null; position_timestamp?: string | null
++   description?: string; reporter_name?: string
++ }
++ export interface Receipt { id: string; matched: boolean; verified: boolean; revision: number }
++ export interface Status {
++   revision: number; geography_generation: number; edges: number; closed_edges: number
++   elevated_edges: number; scored_edges: number; risk_alert: number; weather_at: string | null
++   model_loaded: boolean; weather_fresh: boolean; scenario_available: boolean
++   hubs: Record<string, [number, number]>
++ }
++ export interface Vehicle {
++   id: string; code: string; position: Position
++   cargo: 'Medical' | 'Fuel' | 'Food Grains'; status: 'moving' | 'waiting' | 'rerouting'
++ }
++ export interface Alert {
++   id: string; code: string; edge_id: number; distance_m: number; blocked: boolean; time: string
++ }
++ export interface FleetFrame { simulated: true; revision: number; vehicles: Vehicle[]; alerts: Alert[] }
++
++ export interface RoadsResponse { truncated: boolean; revision: number; roads: Features }
++ export interface TileManifest {
++   generation: number; region?: string; bounds: [number, number, number, number]; urls: string[]; estimated_bytes?: number
++ }
++ export interface RegionPackInfo {
++   id: string; name: string; states: string[]; bounds: [number, number, number, number]; hubs: string[]; description: string
++ }
++
++ type Validator<T> = (value: unknown) => value is T
++ const object = (value: unknown): value is Record<string, unknown> =>
++   typeof value === 'object' && value !== null && !Array.isArray(value)
++ const text = (value: unknown): value is string => typeof value === 'string'
++ const number = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
++ const nonnegative = (value: unknown): value is number => number(value) && value >= 0
++ const integer = (value: unknown): value is number => nonnegative(value) && Number.isSafeInteger(value)
++ const boolean = (value: unknown): value is boolean => typeof value === 'boolean'
++ const stamp = (value: unknown): value is string => text(value) && Number.isFinite(Date.parse(value))
++ const nullable = <T>(value: unknown, validator: Validator<T>): value is T | null => value === null || validator(value)
++ const array = <T>(value: unknown, validator: Validator<T>): value is T[] =>
++   Array.isArray(value) && value.every(validator)
++ const range = (value: unknown, min: number, max: number): value is number =>
++   number(value) && value >= min && value <= max
++ const coordinates = (value: unknown): value is [number, number] =>
++   Array.isArray(value) && value.length === 2 && range(value[0], -180, 180) && range(value[1], -90, 90)
++ const position = (value: unknown): value is Position =>
++   object(value) && range(value.lon, -180, 180) && range(value.lat, -90, 90)
++ const uuid = (value: unknown): value is string =>
++   text(value) && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value)
++ const district = (value: unknown): value is DistrictScore => object(value) && text(value.district_id)
++   && text(value.district) && range(value.percent, 0, 100) && nonnegative(value.mapped_km)
++ export const isDistricts = (value: unknown): value is DistrictScore[] => array(value, district)
++
++ export const isFeatures = (value: unknown): value is Features => object(value)
++   && value.type === 'FeatureCollection' && Array.isArray(value.features) && value.features.every(
++     (feature: unknown) => object(feature) && feature.type === 'Feature' && object(feature.geometry)
++       && (feature.geometry.type === 'Point' ? coordinates(feature.geometry.coordinates)
++         : feature.geometry.type === 'LineString' && array(feature.geometry.coordinates, coordinates)
++           && feature.geometry.coordinates.length >= 2)
++       && object(feature.properties)
++       && Object.values(feature.properties).every(item => item === null || text(item) || boolean(item) || number(item)),
++   )
++
++ const routeLine = (value: unknown): value is RouteLine => object(value) && isFeatures(value.geojson)
++   && nonnegative(value.distance_m) && nonnegative(value.eta_sec) && nonnegative(value.weighted_cost)
++   && integer(value.unknown_risk_edges) && nullable(value.max_known_risk, (risk): risk is number => range(risk, 0, 1))
++ export const isRoute = (value: unknown): value is RouteResponse => object(value) && integer(value.revision)
++   && routeLine(value.fastest) && routeLine(value.detour) && isFeatures(value.avoided) && boolean(value.identical)
++   && nullable(value.scenario_rain_mm, (rain): rain is number => range(rain, 0, 250)) && nonnegative(value.latency_ms)
++   && stamp(value.valid_until) && position(value.snapped_origin) && position(value.snapped_destination)
++   && isDistricts(value.district_connectivity)
++ export const isRoads = (value: unknown): value is RoadsResponse => object(value) && boolean(value.truncated)
++   && integer(value.revision) && isFeatures(value.roads)
++ export const isStatus = (value: unknown): value is Status => object(value) && integer(value.revision)
++   && integer(value.geography_generation) && integer(value.edges) && integer(value.closed_edges)
++   && integer(value.elevated_edges) && integer(value.scored_edges) && range(value.risk_alert, 0, 1)
++   && nullable(value.weather_at, stamp) && boolean(value.model_loaded) && boolean(value.weather_fresh)
++   && boolean(value.scenario_available) && object(value.hubs) && Object.values(value.hubs).every(coordinates)
++ export const isReceipt = (value: unknown): value is Receipt => object(value) && uuid(value.id)
++   && boolean(value.matched) && boolean(value.verified) && integer(value.revision)
++
++ const vehicle = (value: unknown): value is Vehicle => object(value) && uuid(value.id) && text(value.code)
++   && (value.cargo === 'Medical' || value.cargo === 'Fuel' || value.cargo === 'Food Grains')
++   && position(value.position) && (value.status === 'moving' || value.status === 'waiting' || value.status === 'rerouting')
++ const alert = (value: unknown): value is Alert => object(value) && text(value.id) && text(value.code)
++   && integer(value.edge_id) && nonnegative(value.distance_m) && boolean(value.blocked) && stamp(value.time)
++ export const isFleetFrame = (value: unknown): value is FleetFrame => object(value) && value.simulated === true
++   && integer(value.revision) && array(value.vehicles, vehicle) && array(value.alerts, alert)
++ export const isHeartbeat = (value: unknown): boolean => object(value) && value.type === 'heartbeat'
++ export const isTileManifest = (value: unknown): value is TileManifest => object(value)
++   && integer(value.generation) && Array.isArray(value.bounds) && value.bounds.length === 4
++   && coordinates(value.bounds.slice(0, 2)) && coordinates(value.bounds.slice(2))
++   && value.bounds[0] < value.bounds[2] && value.bounds[1] < value.bounds[3]
++   && array(value.urls, text) && value.urls.length > 0 && value.urls.length <= 10_000
++   && new Set(value.urls).size === value.urls.length
++   && value.urls.every(url => /^\/api\/v1\/tiles\/\d+\/\d+\/\d+\.pbf$/.test(url))
++
++ export async function readJson<T>(response: Response, validate: Validator<T>): Promise<T> {
++   const value: unknown = await response.json()
++   if (!validate(value)) throw new Error('The server returned an unexpected response.')
++   return value
++ }
++
++ export async function api<T>(path: string, validate: Validator<T>, options?: RequestInit): Promise<T> {
++   const response = await fetch(path, { credentials: 'same-origin', cache: 'no-store', ...options })
++   if (!response.ok) {
++     const body: unknown = await response.json().catch(() => null)
++     const detail = object(body) && text(body.detail) ? body.detail : null
++     throw new Error(detail ?? `Request failed (HTTP ${response.status}).`)
++   }
++   return readJson(response, validate)
++ }
++
++ export const isRegionPack = (value: unknown): value is RegionPackInfo =>
++   object(value) && text(value.id) && text(value.name) && array(value.states, text)
++   && Array.isArray(value.bounds) && value.bounds.length === 4 && value.bounds.every(number)
++   && array(value.hubs, text) && text(value.description)
++ export const isRegions = (value: unknown): value is RegionPackInfo[] => array(value, isRegionPack)
++
++ export function fetchRegions(signal?: AbortSignal): Promise<RegionPackInfo[]> {
++   return api('/api/v1/regions', isRegions, signal ? { signal } : undefined)
++ }
++
++ export function requestRoute(
++   origin: Hub,
++   destination: Hub,
++   risk_aversion: Aversion,
++   simulation_rain_mm: number | null,
++   signal: AbortSignal,
++   options: {
++     mode?: RoutingMode
++     vehicle_weight_t?: number | null
++     vehicle_height_m?: number | null
++     require_hgv?: boolean
++   } = {},
++ ) {
++   return api('/api/v1/route', isRoute, {
++     signal, method: 'POST', headers: { 'Content-Type': 'application/json' },
++     body: JSON.stringify({
++       origin,
++       destination,
++       risk_aversion,
++       simulation_rain_mm,
++       mode: options.mode ?? 'risk_weighted',
++       vehicle_weight_t: options.vehicle_weight_t ?? null,
++       vehicle_height_m: options.vehicle_height_m ?? null,
++       require_hgv: options.require_hgv ?? false,
++     }),
++   })
++ }
++
++ export interface CorridorRecommendation {
++   corridor: string; origin_hub: string; destination_hub: string
++   priority_cargo: 'Medical' | 'Fuel' | 'Food Grains'
++   status: 'reroute_advised' | 'passable_elevated' | 'clear'
++   blocked_edges: number; high_risk_edges: number; recommended_action: string
++ }
++ export interface LogisticsRecommendations {
++   revision: number; simulated_disclaimer: string
++   total_blocked_edges: number; total_elevated_edges: number
++   facility_counts: Record<string, number>; recommendations: CorridorRecommendation[]
++ }
++ export interface IncidentQueueItem {
++   id: string; incident_type: string; severity: number; passability: string
++   lon: number; lat: number; physical_key: string | null; needs_road_review: boolean
++   verified: boolean; resolved: boolean; location_source: string
++   position_accuracy_m: number | null; description: string; reporter_name: string
++   reported_at: string
++ }
++ export interface SystemMetricsSummary {
++   service: string; version: string; model_digest: string | null; telemetry_mode: string
++   evaluation?: {
++     selected_model?: string
++     chronological_holdout?: { roc_auc?: number; pr_auc?: number; brier?: number; f1?: number }
++     dataset?: { positives?: number; background?: number; era5_cells?: number }
++   }
++ }
++
++ export async function loginOperator(username: string, password: string): Promise<{ access_token: string; role: string; username: string }> {
++   const res = await fetch('/api/v1/auth/login', {
++     method: 'POST',
++     headers: { 'Content-Type': 'application/json' },
++     body: JSON.stringify({ username, password }),
++   })
++   if (!res.ok) throw new Error('Invalid credentials')
++   return res.json()
++ }
++
++ export async function fetchRecommendations(signal?: AbortSignal): Promise<LogisticsRecommendations> {
++   const res = await fetch('/api/v1/logistics/recommendations', { signal })
++   if (!res.ok) throw new Error(`HTTP ${res.status}`)
++   return res.json()
++ }
++
++ export async function fetchHistoricalLandslides(signal?: AbortSignal): Promise<Features> {
++   return api('/api/v1/landslides/historical', isFeatures, signal ? { signal } : undefined)
++ }
++
++ export async function fetchSystemMetrics(signal?: AbortSignal): Promise<SystemMetricsSummary> {
++   const res = await fetch('/api/v1/system/metrics', { signal })
++   if (!res.ok) throw new Error(`HTTP ${res.status}`)
++   return res.json()
++ }
++
++ export async function fetchIncidentQueue(token: string): Promise<IncidentQueueItem[]> {
++   const res = await fetch('/api/v1/incidents/queue', {
++     headers: { Authorization: `Bearer ${token}` },
++   })
++   if (!res.ok) throw new Error(`HTTP ${res.status}`)
++   return res.json()
++ }
++
++ export async function reconcileIncident(
++   token: string,
++   id: string,
++   body: { physical_key?: string | null; verified?: boolean; resolved?: boolean; needs_road_review?: boolean; note?: string },
++ ): Promise<Receipt> {
++   return api(`/api/v1/incidents/${id}/reconcile`, isReceipt, {
++     method: 'POST',
++     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
++     body: JSON.stringify(body),
++   })
++ }
++ export const empty: Features = { type: 'FeatureCollection', features: [] }
++
+
+ ❯ src/finalAuditRegressions.test.ts:75:20
+     73|     const caddy = fs.readFileSync(path.resolve(__dirname, "../Caddyfil…
+     74|     const apiSrc = fs.readFileSync(path.resolve(__dirname, "api.ts"), …
+     75|     expect(apiSrc).toContain("X-Session-Token");
+       |                    ^
+     76|     expect(caddy).toContain("X-Session-Token");
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  02:02:10
+   Duration  873ms (environment 77%, setup 13%, tests 4%, transform 4%, worker 1%)
+
+frontend_before_rc=1

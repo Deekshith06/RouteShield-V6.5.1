@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-11-27T21:00:09.234Z",
+  "graph_nodes": 33808,
+  "graph_edges": 71129,
+  "places_loaded": 11267,
+  "corridors": [
+    {
+      "corridor": "Assam -> Manipur (Guwahati to Imphal)",
+      "edgesCount": 451,
+      "maneuverCount": 91,
+      "routerDistanceKm": 467.7,
+      "geodesicSumKm": 440.07,
+      "stepsDistanceKm": 467.7,
+      "distanceErrorM": 1,
+      "sampledFixes": 591,
+      "finalPercent": 100,
+      "maxJumpPct": 1.0999999999999943,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam -> Arunachal Pradesh (Guwahati to Itanagar)",
+      "edgesCount": 368,
+      "maneuverCount": 53,
+      "routerDistanceKm": 313.22,
+      "geodesicSumKm": 308.18,
+      "stepsDistanceKm": 313.22,
+      "distanceErrorM": 4,
+      "sampledFixes": 437,
+      "finalPercent": 100,
+      "maxJumpPct": 1.1000000000000014,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam -> Meghalaya (Guwahati to Shillong)",
+      "edgesCount": 102,
+      "maneuverCount": 20,
+      "routerDistanceKm": 98.27,
+      "geodesicSumKm": 88.98,
+      "stepsDistanceKm": 98.27,
+      "distanceErrorM": 1,
+      "sampledFixes": 120,
+      "finalPercent": 100,
+      "maxJumpPct": 5.099999999999994,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam -> Mizoram (Silchar to Aizawl)",
+      "edgesCount": 87,
+      "maneuverCount": 16,
+      "routerDistanceKm": 172.18,
+      "geodesicSumKm": 144.54,
+      "stepsDistanceKm": 172.18,
+      "distanceErrorM": 3,
+      "sampledFixes": 145,
+      "finalPercent": 100,
+      "maxJumpPct": 3,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam -> Nagaland (Guwahati to Kohima)",
+      "edgesCount": 370,
+      "maneuverCount": 69,
+      "routerDistanceKm": 332.92,
+      "geodesicSumKm": 320.05,
+      "stepsDistanceKm": 332.92,
+      "distanceErrorM": 0,
+      "sampledFixes": 444,
+      "finalPercent": 100,
+      "maxJumpPct": 1.5,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam -> Sikkim (Guwahati to Gangtok)",
+      "edgesCount": 597,
+      "maneuverCount": 139,
+      "routerDistanceKm": 521.71,
+      "geodesicSumKm": 507.26,
+      "stepsDistanceKm": 521.71,
+      "distanceErrorM": 2,
+      "sampledFixes": 699,
+      "finalPercent": 100,
+      "maxJumpPct": 0.8000000000000007,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam -> Tripura (Silchar to Agartala)",
+      "edgesCount": 232,
+      "maneuverCount": 41,
+      "routerDistanceKm": 275.42,
+      "geodesicSumKm": 256.24,
+      "stepsDistanceKm": 275.43,
+      "distanceErrorM": 2,
+      "sampledFixes": 292,
+      "finalPercent": 100,
+      "maxJumpPct": 2.9000000000000057,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    },
+    {
+      "corridor": "Assam Internal Trunk (Guwahati to Dibrugarh)",
+      "edgesCount": 401,
+      "maneuverCount": 55,
+      "routerDistanceKm": 433.58,
+      "geodesicSumKm": 428.71,
+      "stepsDistanceKm": 433.57,
+      "distanceErrorM": 1,
+      "sampledFixes": 540,
+      "finalPercent": 100,
+      "maxJumpPct": 0.8999999999999915,
+      "reachedArrival": true,
+      "offRouteTriggered": false,
+      "firstOffRouteInfo": null,
+      "nonMonotoneDrops": 0,
+      "servicesFound": 12,
+      "servicesRoadVerified": 12
+    }
+  ],
+  "stress": {
+    "unequal_10m_990m": {
+      "travelledM": 10,
+      "expectedApproxM": 10,
+      "pass": true
+    },
+    "stationary_jitter": {
+      "travelledM": 11,
+      "pass": true
+    },
+    "turn_miss_off_route": {
+      "offRoute": true,
+      "crossTrackM": 334,
+      "pass": true
+    },
+    "temp_gps_outage": {
+      "state": "LOCATION_DEGRADED",
+      "pass": true
+    },
+    "pause_resume_lifecycle": {
+      "suppressedWhilePaused": true,
+      "pass": true
+    },
+    "hairpin_maneuver": {
+      "steps": [
+        "depart",
+        "uturn",
+        "arrive"
+      ],
+      "pass": true
+    },
+    "real_hospital_discovery": {
+      "count": 5,
+      "sample": {
+        "name": "Agile Hospitals Pvt Ltd",
+        "reachability": "road_verified",
+        "roadM": 8792
+      },
+      "pass": true
+    }
+  },
+  "all_corridors_arrived": true,
+  "all_stress_passed": true
+}

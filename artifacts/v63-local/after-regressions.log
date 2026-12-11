@@ -1,0 +1,19 @@
+PASS BUG-0001 health proxy matchers
+PASS BUG-0002 rejects 200 HTML
+PASS BUG-0002 healthy schema and degraded/malformed JSON
+PASS BUG-0002 HTTP statuses and abort timeout
+PASS BUG-0003 policy allows same-origin mic, retains camera restriction
+PASS BUG-0006 rejects expired checkpoint in fresh envelope
+PASS BUG-0006 rejects wrong forecast hour and preserves zero rainfall
+PASS BUG-0007 abort before request / in-flight with cache
+PASS BUG-0008 authoritative verified empty update clears stale metadata
+PASS BUG-0008 missing, corrupt and older metadata retain prior data
+PASS BUG-0009 consistent connectivity truth table
+PASS BUG-0004 remaining journey weather uses fractional edge duration and arrival
+PASS BUG-0011 fractional split continuity, conservation and boundaries
+PASS BUG-0012 behind same edge excluded, ahead retained, ambiguous reversed loop excluded
+PASS BUG-0014 photo bytes must match SHA and image MIME
+PASS BUG-0020 offline no voices or remote only: both speech paths refuse; local voice works
+PASS BUG-0018 missing or false gate fails; fully true synthetic gate permits browser scope only
+PASS BUG-0016 independent controlled trace generator: complete fixture, disconnected rejection
+RESULT: 18 passed, 0 failed; isolated tests only, not complete app verification.

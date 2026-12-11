@@ -1,0 +1,42 @@
+FAIL 0034 microphone permission revoked stops capture and detaches callbacks Expected values to be strictly equal:
+
+0 !== 1
+
+PASS 0034 late permission resolution after cancel must not attach a listener
+FAIL 0034 network loss stops browser recognition Expected values to be strictly equal:
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+FAIL 0035 outbox stops new sends after operator switches mid-batch Expected values to be strictly equal:
+
+2 !== 1
+
+FAIL 0035 delayed telemetry from previous account is not rendered Expected values to be strictly equal:
+
+2 !== 0
+
+FAIL 0035 transient incident queue failure preserves authenticated session Expected values to be strictly equal:
+
+2 !== 0
+
+FAIL 0036 null reroute result restores off-route state and preserves route Expected values to be strictly equal:
++ actual - expected
+
++ 'RECALCULATING'
+- 'OFF_ROUTE'
+
+FAIL 0036 empty selected route rejected without navigator replacement Expected values to be strictly equal:
+
+1 !== 0
+
+FAIL 0036 a pending automatic reroute cannot be duplicated Expected values to be strictly equal:
+
+2 !== 1
+
+FAIL 0001 actual acceptance gateway forwards health and fails when backend is disabled The input did not match the regular expression /json/. Input:
+
+'text/html'
+
+RESULT 1 passed, 9 failed; controlled callbacks / actual loopback proxy, not full integration

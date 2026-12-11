@@ -1,0 +1,24 @@
+services:
+  db:
+    ports: []
+
+  api:
+    ports: []
+    environment:
+      NER_ENV: production
+      NER_ALLOW_DEV_DEFAULTS: "0"
+      NER_TRUSTED_PROXIES: ${NER_TRUSTED_PROXIES:-127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16}
+      NER_PUBLIC_ORIGIN: https://${NER_SITE_ADDRESS:?Set NER_SITE_ADDRESS for public HTTPS origin}
+
+  web:
+    volumes:
+      - ./deploy/caddy/Caddyfile.prod:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+
+volumes:
+  caddy_data:
+  caddy_config:

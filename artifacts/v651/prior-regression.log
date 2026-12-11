@@ -1,0 +1,124 @@
+Reviewed parser/import coverage: 71 TypeScript files, 24531 source lines; 0 errors
+Python syntax: 58 files
+PASS BUG-0001 health proxy matchers
+PASS BUG-0002 rejects 200 HTML
+PASS BUG-0002 healthy schema and degraded/malformed JSON
+PASS BUG-0002 HTTP statuses and abort timeout
+PASS BUG-0003 policy allows same-origin mic, retains camera restriction
+PASS BUG-0006 rejects expired checkpoint in fresh envelope
+PASS BUG-0006 rejects wrong forecast hour and preserves zero rainfall
+PASS BUG-0007 abort before request / in-flight with cache
+PASS BUG-0008 authoritative verified empty update clears stale metadata
+PASS BUG-0008 missing, corrupt and older metadata retain prior data
+PASS BUG-0009 consistent connectivity truth table
+PASS BUG-0004 remaining journey weather uses fractional edge duration and arrival
+PASS BUG-0011 fractional split continuity, conservation and boundaries
+PASS BUG-0012 behind same edge excluded, ahead retained, ambiguous reversed loop excluded
+PASS BUG-0014 photo bytes must match SHA and image MIME
+PASS BUG-0020 offline no voices or remote only: both speech paths refuse; local voice works
+PASS BUG-0018 missing or false gate fails; fully true synthetic gate permits browser scope only
+PASS BUG-0016 independent controlled trace generator: complete fixture, disconnected rejection
+RESULT: 18 passed, 0 failed; isolated tests only, not complete app verification.
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+Missing external artifacts: [
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/generation_config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/merges.txt",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/onnx/model_q4.onnx",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/special_tokens_map.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/tokenizer_config.json",
+  "data/v5/routeshield-qwen05b-v51-browser-onnx/vocab.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/added_tokens.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/chat_template.jinja",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/genai_config.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/merges.txt",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/model.onnx.data",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/special_tokens_map.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/tokenizer_config.json",
+  "data/v5/routeshield-qwen05b-v51-onnx-int4/vocab.json",
+  "data/v5/ner_junctions_v6.json",
+  "data/v5/ner_imagery_manifest.json"
+]
+Road graph/PostGIS generation and runtime/browser gates require independent verification; this script does not qualify them.
+
+Scoped local checks passed. Full resource preflight, full build, full backend/browser tests, native device and release gates remain separate.
+PASS 0021 valid complete weather, zero values preserved
+PASS 0021 rejects invalid freshness
+PASS 0021 rejects invalid number
+PASS 0021 rejects negative rain
+PASS 0021 rejects invalid visibility
+PASS 0021 rejects invalid probability
+PASS 0021 rejects invalid advisory
+PASS 0021 rejects invalid code
+PASS 0021 rejects invalid coordinate
+PASS 0021 rejects invalid timestamp
+PASS 0021 rejects invalid aggregate
+PASS 0022 all unavailable cache stays unavailable
+PASS 0021 invalid unavailable envelope cannot bypass validation
+PASS 0023 invalid cached records rejected
+PASS 0023 valid cached records accepted
+PASS 0033 absent, corrupted and authoritative empty distinct
+PASS 0024 natural end without result finalizes once
+PASS 0034 explicit cancel invalidates late callback and stops capture
+PASS 0032 middle of long edge offset not endpoint distance
+RESULT 19 passed, 0 failed (controlled isolated execution only)
+PASS 0025 exact live
+PASS 0025 near grid live
+PASS 0025 wrong region unavailable
+PASS 0025 reversed unavailable
+PASS 0025 missing unavailable
+PASS 0026 missing rain with severe observed metrics severe
+PASS 0021 all invalid provider measurements unavailable unavailable
+RESULT 7/7 controlled provider checks
+PASS 0027 failed second leg preserves original destination, route, waypoint state
+PASS 0028 and 0029 facility route uses selected fastest edges and configured vehicle constraints
+PASS 0030 direct facility failure preserves existing itinerary
+PASS 0031 late older request cannot replace newer successful route
+PASS 0027 successful waypoint preserves final label and commits both legs
+RESULT 5 passed, 0 failed (extracted actual callback bodies; controlled dependencies)
+
+V6.4 scoped verification passed; complete review, dependencies, model/map resources, browser/Android and security gates are separate.
+PASS 0034 microphone permission revoked stops capture and detaches callbacks
+PASS 0034 late permission resolution after cancel must not attach a listener
+PASS 0034 network loss stops browser recognition
+PASS 0035 outbox stops new sends after operator switches mid-batch
+PASS 0035 delayed telemetry from previous account is not rendered
+PASS 0035 transient incident queue failure preserves authenticated session
+PASS 0036 null reroute result restores off-route state and preserves route
+PASS 0036 empty selected route rejected without navigator replacement
+PASS 0036 a pending automatic reroute cannot be duplicated
+PASS 0001 actual acceptance gateway forwards health and fails when backend is disabled
+RESULT 10 passed, 0 failed; controlled callbacks / actual loopback proxy, not full integration
+
+Scoped V6.4.1 checks passed. No browser, model inference or full release qualification implied.
+PASS health response forwards JSON
+PASS declared deep link renders shell
+PASS missing JS is 404, never HTML success
+PASS missing wasm is 404
+PASS missing model file is 404
+PASS unrecognized route is 404
+PASS raw traversal rejected
+PASS encoded traversal rejected
+PASS symlink outside served directory rejected
+PASS malformed URL rejected
+PASS POST to static file rejected
+PASS disabled backend returns 503
+PASS missing backend executable reports failure without uncaught spawn error
+RESULT 13 passed, 0 failed; fixture gateway only
+PASS empty fresh volume sees bundled path
+PASS partial existing generation never falls back
+PASS existing calibrated local model takes precedence
+PASS explicit test/model override preserved
+PASS no bundled config retains local location
+RESULT 5 passed, 0 failed; configuration only, no inference
+
+Scoped V6.5 checks passed; real browser and full release gates are separate.

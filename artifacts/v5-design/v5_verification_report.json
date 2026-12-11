@@ -1,0 +1,46 @@
+{
+  "startedAt": "2026-11-27T18:27:57.309Z",
+  "performance": {
+    "initialLoadMs": 11094,
+    "desktopOverflowPx": 0,
+    "mobileOverflowPx": 0
+  },
+  "accessibility": {
+    "lightCriticalSerious": [],
+    "darkCriticalSerious": [],
+    "darkDetails": []
+  },
+  "offlineZeroConnectivity": {
+    "localRouteComputedMs": 2421,
+    "assistantFuelFound": true,
+    "assistant112Verified": true,
+    "assistantUnknownAbstained": true,
+    "emergencyModalHas112": true,
+    "emergencyModalHasHospitals": true
+  },
+  "navigationAndSafety": {
+    "waitingForLocationShownWithoutFix": true,
+    "activeGuidanceBlockedWithoutFix": true,
+    "tunnelButtonRemovedFromNormalNav": true,
+    "svgJunctionRendered": true,
+    "tunnelButtonInsideSettingsTestHarness": true,
+    "activeGuidanceWithControlledFix": true
+  },
+  "screenshots": [
+    "01_v5_desktop_home_light.png",
+    "02_v5_waiting_for_location_svg_junction.png",
+    "03_v5_manual_preview_step.png",
+    "04_v5_first_launch_setup_modal.png",
+    "05_v5_offline_readiness_verified.png",
+    "06_v5_offline_route_computed.png",
+    "07_v5_offline_assistant_queries.png",
+    "08_v5_emergency_112_offline.png",
+    "09_v5_settings_separated_testing.png",
+    "10_v5_active_guidance_with_fix_and_svg.png",
+    "11_v5_dark_mode_guidance.png",
+    "12_v5_field_report_offline.png",
+    "13_v5_mobile_390_dark.png"
+  ],
+  "pageErrors": [],
+  "videoMp4": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/v5-design/routeshield_v5_walkthrough.mp4"
+}

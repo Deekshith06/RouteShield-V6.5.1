@@ -1,0 +1,23 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exclude large binary datasets, virtualenvs, node_modules, and verified non-secret test fixtures"
+paths = [
+  '''(^|/)data/dem/.*''',
+  '''(^|/)data/raw/.*''',
+  '''(^|/)artifacts/backups/.*''',
+  '''(^|/)artifacts/dataset-manifests/.*''',
+  '''(^|/)artifacts/security-scans/.*''',
+  '''(^|/)backend/\.venv/.*''',
+  '''(^|/)frontend/node_modules/.*''',
+  '''(^|/)frontend/dist/.*''',
+  '''(^|/)android-gnss-companion/app/build/.*''',
+  '''(^|/)graphify-out/.*''',
+  '''(^|/)backend/tests/.*''',
+]
+regexes = [
+  '''geoBoundaries-IND-ADM[12]''',
+  '''legacy-rev-secret-123''',
+  '''dev-only-insecure-secret-do-not-use-in-prod''',
+]

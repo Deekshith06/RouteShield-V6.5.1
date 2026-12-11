@@ -1,0 +1,23 @@
+{
+  "baseline": "V6.4.1 verified ZIP",
+  "candidate": "6.5.0",
+  "complete_review_passes": 0,
+  "consecutive_clean_audits": 0,
+  "full_qualification": false,
+  "next": "Restore dependencies, models and regional graph; full tests; complete manual source reviews.",
+  "known_external_blockers": [
+    "asyncpg",
+    "GeoAlchemy2",
+    "osmnx",
+    "osmium",
+    "httpx2",
+    "skops",
+    "Pillow",
+    "mapbox-vector-tile",
+    "hypothesis",
+    "npm dependencies",
+    "regional graph and tiles",
+    "20 artifact paths",
+    "browser navigation policy"
+  ]
+}

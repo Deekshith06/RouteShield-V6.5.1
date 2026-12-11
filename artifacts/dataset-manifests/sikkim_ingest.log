@@ -1,0 +1,2 @@
+INFO:__main__:NASA COOLR stats for sikkim: {'total_rows': 11033, 'invalid_coords': 0, 'invalid_timestamp': 0, 'out_of_scope': 10983, 'duplicates_removed': 0, 'kept': 50}
+Imported 174 directed edges, 6 districts, 0 turn restrictions, 6 facilities, 50 historical landslides (region=sikkim)

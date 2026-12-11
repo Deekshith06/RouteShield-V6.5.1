@@ -1,0 +1,269 @@
+{
+  "version": "6.0",
+  "audited_at": "2026-11-28T07:21:27Z",
+  "total_maneuvers_inspected": 32,
+  "maneuvers_with_candidate_imagery": 10,
+  "maneuvers_with_direction_matched_imagery": 0,
+  "maneuvers_with_licensed_offline_imagery": 0,
+  "maneuvers_without_suitable_imagery": 32,
+  "licensed_offline_coverage_pct": 0.0,
+  "policy": "Fallback cleanly to local topology SVG diagrams wherever photo is missing, unlicensed, expired, or unaligned.",
+  "locations": [
+    {
+      "label": "Guwahati NH27 Entry",
+      "corridor": "Guwahati-Imphal",
+      "lon": 91.7458,
+      "lat": 26.1445,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Jorabat Junction (NH6/NH27)",
+      "corridor": "Guwahati-Shillong",
+      "lon": 91.8742,
+      "lat": 26.0772,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Nongpoh Highway",
+      "corridor": "Guwahati-Shillong",
+      "lon": 91.8768,
+      "lat": 25.9022,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Umiam Lake / Barapani",
+      "corridor": "Guwahati-Shillong",
+      "lon": 91.9012,
+      "lat": 25.6625,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Shillong Police Bazar",
+      "corridor": "Guwahati-Shillong",
+      "lon": 91.8832,
+      "lat": 25.5762,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Nagaon Bypass",
+      "corridor": "Guwahati-Imphal",
+      "lon": 92.6923,
+      "lat": 26.348,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Dimapur Zero Point",
+      "corridor": "Guwahati-Imphal",
+      "lon": 93.7266,
+      "lat": 25.9091,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Kohima NH2 Junction",
+      "corridor": "Guwahati-Imphal",
+      "lon": 94.1086,
+      "lat": 25.6751,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Mao Gate",
+      "corridor": "Guwahati-Imphal",
+      "lon": 94.1325,
+      "lat": 25.5122,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Imphal Kangla Gate Corridor",
+      "corridor": "Guwahati-Imphal",
+      "lon": 93.9368,
+      "lat": 24.817,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Itanagar NH415",
+      "corridor": "Guwahati-Itanagar",
+      "lon": 93.6053,
+      "lat": 27.0844,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Silchar Trunk",
+      "corridor": "Silchar-Aizawl",
+      "lon": 92.7789,
+      "lat": 24.8333,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Aizawl Bawngkawn",
+      "corridor": "Silchar-Aizawl",
+      "lon": 92.7176,
+      "lat": 23.7271,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Agartala NH8",
+      "corridor": "Silchar-Agartala",
+      "lon": 91.2868,
+      "lat": 23.8315,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Gangtok NH10",
+      "corridor": "Guwahati-Gangtok",
+      "lon": 88.6138,
+      "lat": 27.3314,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Dibrugarh Bogibeel / NH15",
+      "corridor": "Guwahati-Dibrugarh",
+      "lon": 94.912,
+      "lat": 27.4728,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #0",
+      "corridor": "NER Network Sample",
+      "lon": 93.249808,
+      "lat": 23.186357,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #2113",
+      "corridor": "NER Network Sample",
+      "lon": 88.418384,
+      "lat": 26.728541,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #4226",
+      "corridor": "NER Network Sample",
+      "lon": 89.459806,
+      "lat": 26.564669,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #6339",
+      "corridor": "NER Network Sample",
+      "lon": 91.886324,
+      "lat": 25.582908,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #8452",
+      "corridor": "NER Network Sample",
+      "lon": 94.10392,
+      "lat": 26.774642,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #10565",
+      "corridor": "NER Network Sample",
+      "lon": 93.829604,
+      "lat": 27.60518,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #12678",
+      "corridor": "NER Network Sample",
+      "lon": 88.703655,
+      "lat": 26.353407,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #14791",
+      "corridor": "NER Network Sample",
+      "lon": 91.238885,
+      "lat": 26.621411,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #16904",
+      "corridor": "NER Network Sample",
+      "lon": 91.363209,
+      "lat": 26.635245,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #19017",
+      "corridor": "NER Network Sample",
+      "lon": 94.100737,
+      "lat": 25.693694,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #21130",
+      "corridor": "NER Network Sample",
+      "lon": 93.200557,
+      "lat": 27.983221,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #23243",
+      "corridor": "NER Network Sample",
+      "lon": 91.331238,
+      "lat": 23.928172,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #25356",
+      "corridor": "NER Network Sample",
+      "lon": 88.430609,
+      "lat": 26.728724,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #27469",
+      "corridor": "NER Network Sample",
+      "lon": 91.676993,
+      "lat": 26.415478,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #29582",
+      "corridor": "NER Network Sample",
+      "lon": 95.812186,
+      "lat": 27.550861,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    },
+    {
+      "label": "Corridor vertex #31695",
+      "corridor": "NER Network Sample",
+      "lon": 94.039985,
+      "lat": 27.135459,
+      "imagery": null,
+      "fallback": "local_topology_svg_diagram"
+    }
+  ]
+}

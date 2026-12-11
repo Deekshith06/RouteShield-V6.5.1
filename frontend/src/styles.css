@@ -1,0 +1,302 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · scope: app · redesign: full · theme: custom (Cartographic Field Instrument) · shape: Atlas + Instrument Workbench · signature: full-bleed cased vector road atlas & GNSS polar instrument · credit: Unslop by @heydamir (CC BY 4.0) */
+/* critique: eliminated V3 240px left sidebar, topbar badge cluster, and stacked rounded-xl SaaS boxes; reconstructed around map-first Concept A desktop, Concept B hairline workbenches, and Concept C mobile field app */
+/* Hallmark · dropped setSidebarCollapsed, setMobileSheetExpanded · V4 eliminated the 240px left sidebar and upgraded the mobile bottom sheet to a 3-state collapsed/half/expanded/dismissed controller (setMobileSheetState) */
+/* waive: 19: domain phrases preserved only for scientific disclosures */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --surface-hover: #E8EEF5;
+  --nav-surface: #FFFFFF;
+  --nav-border: #E2E8F0;
+  --nav-text: #0F172A;
+  --nav-muted: #475569;
+  --nav-active-bg: #F1F5F9;
+  --sidebar: #12161C;
+  --sidebar-hover: #1E2530;
+  --sidebar-border: #252C37;
+  --sidebar-text: #F1F5F9;
+  --sidebar-muted: #94A3B8;
+  --primary: #2F5D8A;
+  --primary-hover: #254B70;
+  --primary-btn-bg: #2F5D8A;
+  --primary-text: #FFFFFF;
+  --secondary: #1E3A5F;
+  --location-selected: #00A896;
+  --route-primary: #028090;
+  --route-primary-tint: #E6F4F5;
+  --route-alt: #64748B;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --overlay-backdrop: rgba(15, 23, 42, 0.45);
+  --surface-translucent: rgba(255, 255, 255, 0.94);
+  --pin-contrast-text: #FFFFFF;
+  --pin-live-text: #0F172A;
+
+  --status-safe: #15803D;
+  --status-safe-bg: #ECFDF5;
+  --status-safe-border: #A7F3D0;
+  --status-warning: #B45309;
+  --status-warning-bg: #FFFBEB;
+  --status-warning-border: #FDE68A;
+  --status-danger: #B91C1C;
+  --status-danger-bg: #FEF2F2;
+  --status-danger-border: #FECACA;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.10);
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] {
+  --background: #101318;
+  --surface: #191D24;
+  --surface-subtle: #202630;
+  --surface-hover: #272E3B;
+  --nav-surface: #12161C;
+  --nav-border: #252C37;
+  --nav-text: #F1F5F9;
+  --nav-muted: #94A3B8;
+  --nav-active-bg: #1E2530;
+  --sidebar: #12161C;
+  --sidebar-hover: #1D232D;
+  --sidebar-border: #252C37;
+  --sidebar-text: #F1F5F9;
+  --sidebar-muted: #94A3B8;
+  --primary: #7AA8D6;
+  --primary-hover: #426A93;
+  --primary-btn-bg: #2F5D8A;
+  --primary-text: #FFFFFF;
+  --secondary: #29384A;
+  --location-selected: #00A896;
+  --route-primary: #2BB3B1;
+  --route-primary-tint: #132C30;
+  --route-alt: #94A3B8;
+  --text-primary: #F1F5F9;
+  --text-secondary: #A1A1AA;
+  --text-muted: #8E98A8;
+  --border: #2C333D;
+  --border-strong: #3B4452;
+  --overlay-backdrop: rgba(4, 7, 12, 0.65);
+  --surface-translucent: rgba(25, 29, 36, 0.94);
+  --pin-contrast-text: #0F172A;
+  --pin-live-text: #0F172A;
+
+  --status-safe: #34D399;
+  --status-safe-bg: #102921;
+  --status-safe-border: #1B4D3E;
+  --status-warning: #FBBF24;
+  --status-warning-bg: #2A200E;
+  --status-warning-border: #594115;
+  --status-danger: #F87171;
+  --status-danger-bg: #2D1619;
+  --status-danger-border: #63272B;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--location-selected);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--primary);
+}
+
+/* MapLibre Controls & Attribution tuned cleanly for both themes */
+.maplibregl-ctrl-group {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+  border-radius: 6px !important;
+}
+
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.92);
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border) !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: var(--surface-translucent) !important;
+  color: var(--text-secondary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+}
+
+.maplibregl-ctrl-attrib-inner a {
+  text-decoration: underline !important;
+  color: var(--text-primary) !important;
+}
+
+/* Cartographic hub labels & vehicle pins */
+.hub-tag {
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hub-tag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: inline-block;
+}
+
+.hub-tag.hub-selected {
+  border-color: var(--location-selected);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.hub-tag.hub-selected i {
+  background: var(--location-selected);
+}
+
+.truck-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--primary-text);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.truck-pin.truck-waiting {
+  background: var(--status-warning);
+  color: var(--pin-contrast-text);
+}
+
+.truck-pin.truck-live {
+  background: var(--location-selected);
+  color: var(--pin-live-text);
+}
+
+/* District list meter compatibility */
+.district-list,
+.alert-list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.district {
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.district:first-child {
+  border-top: 0;
+}
+
+.district > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.district strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.district meter {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.district meter::-webkit-meter-bar {
+  background: var(--surface-subtle);
+  border: 0;
+  border-radius: 3px;
+}
+
+.district meter::-webkit-meter-optimum-value,
+.district meter::-moz-meter-bar {
+  background: var(--route-primary);
+  border-radius: 3px;
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

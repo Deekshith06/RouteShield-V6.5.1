@@ -1,0 +1,17 @@
+{
+  "train": 9262,
+  "val": 830,
+  "test_locked": 920,
+  "safety_corpus": 8,
+  "zero_leakage_districts": [
+    "Cachar",
+    "Champhai",
+    "Churachandpur",
+    "Dhalai",
+    "Jorhat",
+    "Mokokchung",
+    "Namchi",
+    "Tawang",
+    "West Garo Hills"
+  ]
+}

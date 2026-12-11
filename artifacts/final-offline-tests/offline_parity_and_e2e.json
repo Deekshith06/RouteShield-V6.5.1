@@ -1,0 +1,120 @@
+{
+  "started_at": "2026-11-26T20:57:44.439Z",
+  "backend_vs_offline_pack_checks": [
+    {
+      "region": "sikkim",
+      "node_count": 1035,
+      "edge_count": 2130,
+      "turn_restrictions": 0,
+      "sha256": "acf804e8d6677be0769979808e85b1f987fb43a9524f628a73b4c2f438224f14"
+    },
+    {
+      "region": "meghalaya",
+      "node_count": 4490,
+      "edge_count": 9361,
+      "turn_restrictions": 0,
+      "sha256": "0a6763fe859c950eada17aeefb1e824b247d7a6d7520fee0b8b42cc3d83bcc06"
+    },
+    {
+      "region": "ner-central-corridor",
+      "node_count": 15841,
+      "edge_count": 33524,
+      "turn_restrictions": 3,
+      "sha256": "ef824985064c25a050048e5ce5c06cf435d27110ef9af8c4d7459b549090d808"
+    },
+    {
+      "region": "ner-all",
+      "node_count": 33808,
+      "edge_count": 71129,
+      "turn_restrictions": 9,
+      "sha256": "530bf5995385765ebb8d8327b41524b3cb450abc8bd0d2b0e21af2ac6c36c44c"
+    }
+  ],
+  "browser_desktop_e2e": {
+    "route_rows": 2,
+    "telematics_connected": true,
+    "tabs_verified": [
+      "Telemetry",
+      "Triage",
+      "Review & ML"
+    ]
+  },
+  "offline_map_reload_e2e": {
+    "pack_downloaded": "ner-central-corridor",
+    "survived_voice_toggle": true,
+    "survived_offline_page_reload": true,
+    "computed_offline_route_while_disconnected": true
+  },
+  "field_report_mobile_offline_e2e": {
+    "mobile_viewport": "390x844",
+    "offline_queued_and_persisted_across_reload": true,
+    "auto_or_manual_synced_online": true
+  },
+  "accessibility_axe": [
+    {
+      "page": "/",
+      "total_violations": 1,
+      "critical_serious_count": 0,
+      "critical_serious": [],
+      "minor_moderate_ids": [
+        "landmark-unique(moderate)"
+      ]
+    },
+    {
+      "page": "/offline-map",
+      "total_violations": 0,
+      "critical_serious_count": 0,
+      "critical_serious": [],
+      "minor_moderate_ids": []
+    },
+    {
+      "page": "/field-report",
+      "total_violations": 0,
+      "critical_serious_count": 0,
+      "critical_serious": [],
+      "minor_moderate_ids": []
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ],
+  "page_errors": [],
+  "server_guwahati_shillong_modes": {
+    "fastest": {
+      "distance_km": 98.3,
+      "eta_min": 95.4,
+      "identical": true,
+      "avoided": 0
+    },
+    "shortest": {
+      "distance_km": 95.9,
+      "eta_min": 98.4,
+      "identical": true,
+      "avoided": 0
+    },
+    "risk_weighted": {
+      "distance_km": 98.3,
+      "eta_min": 95.4,
+      "identical": true,
+      "avoided": 0
+    },
+    "essential_commodity": {
+      "distance_km": 98.3,
+      "eta_min": 95.4,
+      "identical": true,
+      "avoided": 0
+    },
+    "emergency": {
+      "distance_km": 98.3,
+      "eta_min": 95.4,
+      "identical": true,
+      "avoided": 0
+    },
+    "vehicle_restricted": {
+      "distance_km": 98.3,
+      "eta_min": 95.4,
+      "identical": true,
+      "avoided": 0
+    }
+  }
+}

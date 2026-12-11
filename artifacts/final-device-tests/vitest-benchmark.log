@@ -1,0 +1,28 @@
+
+ RUN  v5.1.2 /Users/deekshith/Downloads/Chrome/ner-logistics 2/frontend
+
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > rejects corrupt coordinates, null-island, and implausible jumps 5ms
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > classifies browser geolocation honestly and flags stale/poor fixes 2ms
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > tracks lifecycle, battery throttling, listener cleanup, and valid GPX/JSON export 3ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01a: Service worker supports /offline-map navigation fallback and ner-tiles-v1 offline cache 2ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01b: downloadRegionalOfflineBundle fails cleanly instead of committing partial pack on tile HTTP 500 5ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01c: OfflineNavigation mount effect does not depend on voiceEnabled 1ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-02: Caddyfile + api.ts support X-Session-Token without stripping Bearer sessions 1ms
+ ✓ src/mapMatchingBenchmark.test.ts > Sections 9-11 GNSS Diagnostics, Map-Matching Benchmark & Dead Reckoning Audit > disambiguates parallel frontage lane vs highway, handles mountain hairpin & tunnel bounded DR 3ms
+ ✓ src/mapMatchingBenchmark.test.ts > Sections 9-11 GNSS Diagnostics, Map-Matching Benchmark & Dead Reckoning Audit > enforces GPS fix validation: rejects null-island, NaN, supersonic jumps, marks stale fixes, exports valid GPX 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > verifies pack SHA-256, rejects tampered packs, checks quota, and isolates queued reports 10ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > computes fastest vs risk-weighted offline detours and respects vehicle weight limits in worker client 2ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > generates accurate turn-by-turn steps and debounced off-route detection 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > performs HMM map matching and bounded dead reckoning that degrades cleanly past 60s 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > keeps Camera Snap-to-Fix explicitly gated when no NER street-level dataset is verified 0ms
+ ✓ src/test/baseline.test.tsx > api runtime validators > validates well-formed status, fleet frame, and tile manifest payloads 1ms
+ ✓ src/test/baseline.test.tsx > IndexedDB field report outbox > persists offline report, retries transient 503, and marks sent on 200 receipt 16ms
+ ✓ src/test/baseline.test.tsx > IndexedDB field report outbox > marks 409 payload conflict as failed and allows atomic replaceId correction 4ms
+ ✓ src/test/baseline.test.tsx > Dashboard and FieldReporterPWA baseline components > renders Dashboard with explicit SIMULATED fleet label and corridor controls 55ms
+ ✓ src/test/baseline.test.tsx > Dashboard and FieldReporterPWA baseline components > renders FieldReporterPWA and rejects out-of-bounds pin coordinates 92ms
+
+ Test Files  5 passed (5)
+      Tests  19 passed (19)
+   Start at  02:08:36
+   Duration  1.51s (environment 75%, setup 13%, tests 4%, import 3%, transform 3%, worker 2%)
+

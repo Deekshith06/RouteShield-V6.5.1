@@ -1,0 +1,168 @@
+{
+  "raw_coolr_kept": 467,
+  "dedup_coolr_2km_3d_kept": 453,
+  "cluster_duplicates_found": 14,
+  "cached_road_points": 1694,
+  "prod_model_digest": "9e2ee1d916e705ec94b307d9eb796d0b610106aae1d4eb2ada7005c118b176c9",
+  "calibration_and_model_comparison_raw_1to4": {
+    "rf_balanced_uncal": {
+      "chronological": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8333,
+        "recall": 0.7308,
+        "f1": 0.7787,
+        "roc_auc": 0.9361,
+        "pr_auc": 0.8707,
+        "brier": 0.0919,
+        "ece": 0.0551,
+        "fnr": 0.2692
+      },
+      "chronological_thr_0.35": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8,
+        "recall": 0.8615,
+        "f1": 0.8296,
+        "roc_auc": 0.9361,
+        "pr_auc": 0.8707,
+        "brier": 0.0919,
+        "ece": 0.0551,
+        "fnr": 0.1385
+      },
+      "state_group_cv": {
+        "n": 2335,
+        "positives": 467,
+        "precision": 0.6479,
+        "recall": 0.6895,
+        "f1": 0.668,
+        "roc_auc": 0.8948,
+        "pr_auc": 0.6444,
+        "brier": 0.1039,
+        "ece": 0.0547,
+        "fnr": 0.3105
+      },
+      "spatial_0.5deg_block_cv": {
+        "n": 2335,
+        "positives": 467,
+        "precision": 0.6527,
+        "recall": 0.7323,
+        "f1": 0.6902,
+        "roc_auc": 0.9065,
+        "pr_auc": 0.6926,
+        "brier": 0.0957,
+        "ece": 0.0392,
+        "fnr": 0.2677
+      }
+    },
+    "rf_balanced_platt": {
+      "chronological": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.875,
+        "recall": 0.5923,
+        "f1": 0.7064,
+        "roc_auc": 0.9368,
+        "pr_auc": 0.8747,
+        "brier": 0.1096,
+        "ece": 0.0991,
+        "fnr": 0.4077
+      },
+      "chronological_thr_0.35": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8496,
+        "recall": 0.7385,
+        "f1": 0.7901,
+        "roc_auc": 0.9368,
+        "pr_auc": 0.8747,
+        "brier": 0.1096,
+        "ece": 0.0991,
+        "fnr": 0.2615
+      },
+      "state_group_cv": {
+        "n": 2335,
+        "positives": 467,
+        "precision": 0.6545,
+        "recall": 0.576,
+        "f1": 0.6128,
+        "roc_auc": 0.8862,
+        "pr_auc": 0.6376,
+        "brier": 0.1009,
+        "ece": 0.0411,
+        "fnr": 0.424
+      },
+      "spatial_0.5deg_block_cv": {
+        "n": 2335,
+        "positives": 467,
+        "precision": 0.6846,
+        "recall": 0.6274,
+        "f1": 0.6547,
+        "roc_auc": 0.9049,
+        "pr_auc": 0.6798,
+        "brier": 0.0941,
+        "ece": 0.0246,
+        "fnr": 0.3726
+      }
+    },
+    "rf_natural_uncal": {
+      "chronological": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8875,
+        "recall": 0.5462,
+        "f1": 0.6762,
+        "roc_auc": 0.9361,
+        "pr_auc": 0.8802,
+        "brier": 0.1076,
+        "ece": 0.096,
+        "fnr": 0.4538
+      },
+      "chronological_thr_0.35": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.8455,
+        "recall": 0.8,
+        "f1": 0.8221,
+        "roc_auc": 0.9361,
+        "pr_auc": 0.8802,
+        "brier": 0.1076,
+        "ece": 0.096,
+        "fnr": 0.2
+      },
+      "state_group_cv": {
+        "n": 2335,
+        "positives": 467,
+        "precision": 0.6455,
+        "recall": 0.5653,
+        "f1": 0.6027,
+        "roc_auc": 0.8905,
+        "pr_auc": 0.6377,
+        "brier": 0.1025,
+        "ece": 0.0338,
+        "fnr": 0.4347
+      },
+      "spatial_0.5deg_block_cv": {
+        "n": 2335,
+        "positives": 467,
+        "precision": 0.684,
+        "recall": 0.621,
+        "f1": 0.651,
+        "roc_auc": 0.9076,
+        "pr_auc": 0.7055,
+        "brier": 0.0925,
+        "ece": 0.0241,
+        "fnr": 0.379
+      }
+    },
+    "rf_natural_platt": {
+      "chronological": {
+        "n": 417,
+        "positives": 130,
+        "precision": 0.92,
+        "recall": 0.5308,
+        "f1": 0.6732,
+        "roc_auc": 0.938,
+        "pr_auc": 0.8788,
+        "brier": 0.1109,
+       

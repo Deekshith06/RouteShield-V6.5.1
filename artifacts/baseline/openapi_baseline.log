@@ -1,0 +1,1 @@
+openapi paths: ['/api/v1/district-connectivity', '/api/v1/incidents', '/api/v1/incidents/{report_id}', '/api/v1/offline-tiles', '/api/v1/roads', '/api/v1/route', '/api/v1/status', '/api/v1/tiles/{z}/{x}/{y}.pbf']

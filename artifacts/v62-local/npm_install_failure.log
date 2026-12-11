@@ -1,0 +1,7 @@
+npm error Exit handler never called!
+npm error This is an error with npm itself. Please report this error at:
+npm error   <https://github.com/npm/cli/issues>
+npm error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-11-28T08_58_23_706Z-debug-0.log
+/home/oai/.npm/_logs/2026-11-28T08_58_23_706Z-debug-0.log:1343 verbose audit error FetchError: request to https://registry.npmjs.org/-/npm/v1/security/audits/quick failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
+/home/oai/.npm/_logs/2026-11-28T08_58_23_706Z-debug-0.log:1343 verbose audit error   code: 'EAI_AGAIN',
+/home/oai/.npm/_logs/2026-11-28T08_58_23_706Z-debug-0.log:1343 verbose audit error   errno: 'EAI_AGAIN',

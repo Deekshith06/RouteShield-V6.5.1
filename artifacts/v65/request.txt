@@ -1,0 +1,1590 @@
+# MASTER PROMPT — ROUTESHIELD NER V6.5 AUTONOMOUS DEFECT ELIMINATION, FULL RUNTIME RECOVERY, RECURSIVE VERIFICATION AND ZERO-KNOWN-DEFECT RELEASE QUALIFICATION
+
+## 1. Role
+
+Act as an integrated team of:
+
+- Principal Software Engineer
+- Distinguished Software Architect
+- Senior Full-Stack Developer
+- Senior Software Development Engineer in Test
+- Independent Code Auditor
+- GIS and Navigation Systems Engineer
+- AI/ML Research Engineer
+- Local LLM Deployment Engineer
+- Android and GNSS Engineer
+- Database Reliability Engineer
+- Application Security Engineer
+- Performance Engineer
+- Site Reliability Engineer
+- Production Release Manager
+
+Apply rigorous engineering standards comparable to mature production software and navigation platforms.
+
+Your responsibility is to fix the actual application, not generate another report that describes intended functionality.
+
+Work autonomously through implementation, debugging, testing, verification and packaging.
+
+## 2. Project Baseline
+
+Project: RouteShield NER
+
+Repository:
+
+`/Users/deekshith/Downloads/Chrome/ner-logistics 2`
+
+Latest available release:
+
+`RouteShield_NER_V6.4.1_Rechecked_Remediation_Candidate.zip`
+
+Previous audit reports:
+
+- RouteShield_V621_Partial_Audit_Report.zip
+- RouteShield_V63_Followup_Partial_Audit.zip
+
+Latest evidence:
+
+- V641_RECHECK_AND_PROOF.md
+- defects-rechecked.csv
+- before.log
+- after.log
+- regression.log
+- source-changes.patch
+- resources.log
+- build.log
+- backend-collection.log
+
+Read these files completely.
+
+Locate the actual latest repository rather than accidentally modifying an older project version.
+
+Create a new corrective branch:
+
+`feature/v6.5-complete-runtime-recovery`
+
+Preserve all previous source code versions, Git history, datasets, original trained models, research artifacts and meaningful tests.
+
+## 3. Current Known Problems
+
+The latest reported baseline contains:
+
+- 809 archived files.
+- 36 previously documented findings.
+- Nine additional reproduced failures addressed in V6.4.1.
+- 59 passing targeted regression checks.
+- 16 backend test collection errors.
+- Incomplete frontend dependency installation.
+- Blocked production frontend build.
+- Unavailable Playwright browser testing.
+- Missing original conversational model artifacts.
+- Missing or unverified regional road graph.
+- Missing or unverified complete offline map tiles.
+- Incomplete integrated navigation verification.
+- Incomplete physical GNSS verification.
+- Incomplete security qualification.
+- Incomplete exhaustive manual source-code review.
+
+Independently verify these baseline facts.
+
+Do not assume all 45 historical findings remain active.
+
+Determine their actual current status.
+
+## 4. Primary Objective
+
+Deliver a genuinely working, integrated and reproducibly installable application.
+
+Target:
+
+- Zero known unresolved critical errors.
+- Zero known unresolved major errors.
+- Zero known unresolved minor actionable errors.
+- Zero unexplained compilation errors.
+- Zero unexplained runtime exceptions.
+- Zero unexplained failed mandatory tests.
+- Zero silently skipped mandatory tests.
+- Zero broken imports.
+- Zero disconnected functional controls.
+- Zero known unresolved race conditions.
+- Zero misleading readiness indicators.
+- Zero unsupported critical emergency facts.
+- Zero missing required resources within the declared release scope.
+
+Do not claim that finite testing guarantees the absence of every possible future bug.
+
+## 5. Full Repair Authorization
+
+You are authorized to:
+
+- Inspect all project files.
+- Install compatible free dependencies.
+- Repair source code.
+- Repair deployment configurations.
+- Restore missing resources.
+- Rebuild lawful geographic datasets.
+- Recover original trained models.
+- Create regression tests.
+- Start local services.
+- Run browsers and emulators.
+- Perform controlled fault injection.
+- Conduct authorized local security tests.
+- Generate updated ZIP archives.
+
+Do not repeatedly ask permission for ordinary non-destructive engineering work.
+
+Do not publicly deploy, purchase services, expose private data or perform destructive operations without authorization.
+
+---
+
+# PART I — FIX THE ROOT RUNTIME BLOCKERS FIRST
+
+## 6. Stop Repeating Incomplete Verification
+
+Previous releases repeatedly reported passing isolated regression checks while the complete application remained unverified.
+
+Do not repeat this pattern.
+
+Before another release is produced, investigate and resolve the actual environment blockers.
+
+Prioritize:
+
+1. Dependency installation.
+2. Production frontend build.
+3. Backend startup.
+4. Database initialization.
+5. Geographic resource provisioning.
+6. Local AI model provisioning.
+7. Browser automation.
+8. Integrated functionality.
+
+A syntax check is not a production build.
+
+A mocked callback is not complete application verification.
+
+A screenshot is not proof of working functionality.
+
+## 7. Repair Frontend Dependencies
+
+Inspect:
+
+- package.json
+- package-lock.json
+- tsconfig.json
+- vite.config.ts
+- Workbox configuration
+- Service-worker configuration
+- Runtime imports
+
+Identify:
+
+- Missing npm dependencies.
+- Incorrect dependency versions.
+- Peer dependency conflicts.
+- Invalid lockfiles.
+- Incompatible Node.js versions.
+- Missing TypeScript definitions.
+- Incorrect package imports.
+- Incorrect build scripts.
+
+Use the repository's compatible Node.js version.
+
+Execute:
+
+- npm ci
+- TypeScript strict checking
+- ESLint where configured
+- Production build
+- Complete frontend test suite
+
+If installation fails, investigate the actual cause.
+
+Check DNS, registry availability, proxy configuration and package caches.
+
+Do not randomly upgrade every dependency.
+
+Do not bypass package integrity verification.
+
+Do not remove failing functionality merely to make compilation succeed.
+
+The complete production frontend build must pass before frontend qualification.
+
+## 8. Repair All Backend Collection Errors
+
+The previous release reported 16 pytest collection errors.
+
+Inspect each actual traceback individually.
+
+Determine whether the cause is:
+
+- Missing dependency.
+- Missing asyncpg.
+- Incorrect Python version.
+- Invalid import.
+- Incorrect project path.
+- Missing environment variable.
+- Database initialization failure.
+- Incompatible library.
+- Genuine source-code defect.
+
+Install compatible dependencies in an isolated virtual environment.
+
+Execute the complete backend test suite.
+
+Verify:
+
+- Test discovery.
+- Test collection.
+- Test execution.
+- Passing assertions.
+- Database integration.
+- FastAPI startup.
+- OpenAPI generation.
+- Health endpoint.
+- API response schemas.
+
+Do not hide collection errors by excluding failing test files.
+
+Record actual before-and-after logs.
+
+## 9. Restore Complete Database Operation
+
+Verify:
+
+- PostgreSQL.
+- PostGIS.
+- pgRouting where used.
+- SQLite.
+- IndexedDB.
+- Database migrations.
+- Spatial indexes.
+- Foreign keys.
+- Constraints.
+- Transactions.
+- Seed and restoration scripts.
+
+Use fresh isolated database volumes for testing.
+
+Verify actual road graph availability.
+
+Verify actual route computation using real geographic records.
+
+Preserve all original databases.
+
+Do not substitute a synthetic demonstration graph while claiming complete regional navigation.
+
+## 10. Recover Missing Model Resources
+
+Investigate the previously reported 20 missing artifact files.
+
+Recover the original browser Q4 ONNX conversational model.
+
+Recover the original native INT4 conversational model.
+
+Include:
+
+- Model weights.
+- External weight files.
+- Tokenizers.
+- Vocabulary.
+- Merge files.
+- Model configuration.
+- Generation configuration.
+- Chat template.
+- Required runtime resources.
+
+Search authorized project directories, previous release packages, original checkpoints and training outputs.
+
+Verify actual SHA-256 checksums.
+
+If original trained weights cannot be recovered, investigate reproducible conversion or retraining using preserved datasets.
+
+Assign replacement models a new identity.
+
+Never represent replacement pretrained weights as the original fine-tuned model.
+
+Execute actual inference.
+
+Do not treat file presence, model manifests or downloaded cache entries as proof of functioning AI.
+
+## 11. Recover Complete Geographic Resources
+
+Restore or reproducibly regenerate:
+
+- Road graph.
+- Road restrictions.
+- Offline map tiles.
+- Geographic boundaries.
+- Essential-services database.
+- Search indexes.
+- Emergency contacts.
+- Junction dataset.
+- Imagery manifest.
+- Hazard resources.
+
+Preserve the original 11,267 verified geographic records.
+
+Recover:
+
+- ner_junctions_v6.json
+- ner_imagery_manifest.json
+
+Use lawful and geographically appropriate data.
+
+Verify coverage for all eight Northeast states and the required North Bengal/Siliguri connector.
+
+Do not invent geographic records.
+
+Do not invent hospital locations, emergency contacts, public telephones, traffic signals or road photographs.
+
+If data is unavailable, expose the actual limitation through the application.
+
+## 12. Restore Real Browser Testing
+
+Install compatible Playwright dependencies and browser binaries.
+
+Test actual:
+
+- Chromium.
+- Firefox.
+- WebKit.
+- Native Safari where available.
+
+Run the actual integrated application.
+
+Verify that the frontend, backend, service worker, database and resources correspond to the same release revision.
+
+Do not substitute static HTML or screenshots for the application.
+
+---
+
+# PART II — REVERIFY AND REPAIR ALL HISTORICAL DEFECTS
+
+## 13. Mandatory Original Defect Register
+
+Reopen BUG-0001 through BUG-0036 for verification against the latest source.
+
+Do not trust previously assigned FIXED statuses without supporting evidence.
+
+Verify individually:
+
+- BUG-0001: Backend health endpoint routing.
+- BUG-0002: False healthy backend detection.
+- BUG-0003: Blocked microphone permission.
+- BUG-0004: Incorrect remaining-journey weather.
+- BUG-0005: Missing periodic weather refresh.
+- BUG-0006: Expired forecast acceptance.
+- BUG-0007: Weather cancellation defect.
+- BUG-0008: Stale junction and imagery records.
+- BUG-0009: Contradictory connectivity classifiers.
+- BUG-0010: Connectivity race condition.
+- BUG-0011: Continuous preview rendering defect.
+- BUG-0012: Incorrect ahead-on-route filtering.
+- BUG-0013: Traffic signal scope filtering.
+- BUG-0014: Missing actual junction photo rendering.
+- BUG-0015: Incorrect map-layer acceptance tests.
+- BUG-0016: Incomplete live-navigation testing.
+- BUG-0017: Insufficient cold-start AI proof.
+- BUG-0018: Incorrect release acceptance logic.
+- BUG-0019: Missing models and geographic resources.
+- BUG-0020: Unverified offline speech output.
+- BUG-0021: Invalid weather response validation.
+- BUG-0022: Incorrect weather freshness labels.
+- BUG-0023: Corrupted junction cache.
+- BUG-0024: Speech recognition lifecycle.
+- BUG-0025: Incorrect weather geographic association.
+- BUG-0026: Severe weather suppression.
+- BUG-0027: Original destination lost during waypoint failure.
+- BUG-0028: Selected route and navigator mismatch.
+- BUG-0029: Vehicle restrictions omitted.
+- BUG-0030: Premature destination update.
+- BUG-0031: Asynchronous route race.
+- BUG-0032: Incorrect facility distance.
+- BUG-0033: Missing traffic signal readiness.
+- BUG-0034: Microphone cleanup.
+- BUG-0035: Weak internet-recovery verification.
+- BUG-0036: Incomplete independent navigation verification.
+
+For each defect:
+
+- Locate its actual current implementation.
+- Execute its existing regression test.
+- Inspect whether the correction is complete.
+- Test dependent components.
+- Test actual user-facing behavior.
+- Test boundary conditions.
+- Reopen and repair the defect if any failure remains.
+
+## 14. Reverify Nine Additional V6.4.1 Findings
+
+Preserve any existing identifiers from the latest register.
+
+If no identifiers exist, assign the next available unique defect IDs.
+
+Do not create duplicate entries.
+
+Reverify:
+
+1. Microphone continuing after permission revocation.
+2. Microphone continuing after internet disconnection.
+3. Offline outbox continuing after account switching.
+4. Previous account telemetry appearing after switching accounts.
+5. Temporary server failure incorrectly logging users out.
+6. Failed rerouting leaving navigation stuck recalculating.
+7. Empty replacement route being incorrectly accepted.
+8. Duplicate automatic rerouting requests.
+9. Acceptance gateway incorrectly returning HTML for backend health requests.
+
+Also verify the late microphone-permission callback regression.
+
+These checks must execute against the actual final application wherever possible.
+
+Do not count historical test results as new verification evidence.
+
+## 15. Maintain One Authoritative Defect Register
+
+Merge all previous defect registers.
+
+Deduplicate related findings by confirmed root cause.
+
+Preserve every historical identifier.
+
+Assign new identifiers to newly discovered defects.
+
+Use statuses:
+
+- CONFIRMED OPEN.
+- FIX IN PROGRESS.
+- FIXED — TARGETED TEST PASSED.
+- FIXED — INTEGRATION TEST PASSED.
+- FIXED — FULLY VERIFIED.
+- REOPENED.
+- BLOCKED BY EXTERNAL RESOURCE.
+- REQUIRES VERIFICATION.
+- NOT APPLICABLE.
+
+Do not delete historical findings simply to make the open-defect count zero.
+
+---
+
+# PART III — EXHAUSTIVE LINE-BY-LINE REVIEW
+
+## 16. Read the Complete Project Three Times
+
+Inspect every handwritten source file, meaningful test file, migration, deployment script and relevant configuration file.
+
+Perform three independent review passes.
+
+### Pass 1 — Source correctness
+
+Inspect every statement, condition, calculation, return value and asynchronous operation.
+
+Find:
+
+- Incorrect operators.
+- Off-by-one errors.
+- Invalid array indexes.
+- Missing null checks.
+- Incorrect defaults.
+- Incorrect units.
+- Missing await.
+- Unhandled exceptions.
+- Incorrect types.
+- Broken imports.
+- Invalid return values.
+- Unreachable code.
+- Silent errors.
+
+### Pass 2 — Functional integration
+
+Trace every feature through:
+
+User interface → Event handler → State management → API or local service → Database or model → Business logic → Rendered output.
+
+Find:
+
+- Dead buttons.
+- Disconnected handlers.
+- Incorrect endpoints.
+- Unavailable resources.
+- State inconsistencies.
+- Missing implementation.
+- Broken feature interactions.
+- Fake readiness states.
+- Placeholder functionality.
+
+### Pass 3 — Adversarial reliability
+
+Inspect:
+
+- Security.
+- Invalid inputs.
+- Concurrency.
+- Race conditions.
+- Memory leaks.
+- Timer leaks.
+- Worker leaks.
+- Database connection leaks.
+- Missing resource cleanup.
+- Network failures.
+- Storage failures.
+- Permission changes.
+- Deployment problems.
+
+Record exact reviewed line ranges for each file and each pass.
+
+Do not claim full manual coverage from automated parsing.
+
+## 17. Discover Every Additional Micro-Bug
+
+Explicitly search for:
+
+- Incorrect `>` and `>=`.
+- Incorrect `<` and `<=`.
+- Incorrect `&&` and `||`.
+- Incorrect equality.
+- Operator-precedence mistakes.
+- Incorrect fallback expressions.
+- Valid zero treated as missing.
+- Null or undefined access.
+- NaN and Infinity.
+- Division by zero.
+- Negative distance.
+- Incorrect rounding.
+- Missing timestamp validation.
+- Incorrect timezone conversion.
+- Latitude and longitude reversal.
+- Metres and kilometres confusion.
+- Speed conversion mistakes.
+- Incorrect React dependencies.
+- Stale closures.
+- Unhandled promises.
+- Out-of-order asynchronous responses.
+- Unbounded caches.
+- Unsafe type assertions.
+
+Fix every confirmed actionable defect, including single-character mistakes.
+
+Do not fabricate findings to increase defect counts.
+
+---
+
+# PART IV — VERIFY EVERY APPLICATION FEATURE
+
+## 18. Complete Navigation Engine
+
+Verify actual working:
+
+- Online routing.
+- Offline routing.
+- Route alternatives.
+- Fastest route.
+- Risk-aware detour.
+- Vehicle weight restrictions.
+- Vehicle height restrictions.
+- Applicable road restrictions.
+- Turn restrictions.
+- Live map matching.
+- Automatic rerouting.
+- Intermediate stops.
+- Route preservation after failed changes.
+- Destination arrival.
+
+Use a single authoritative active route.
+
+Ensure the displayed route, navigator, maneuver list, distance, ETA, weather and service corridor use identical route revisions.
+
+A failed routing request must preserve the previously valid journey.
+
+## 19. Complete Journey Preview
+
+Verify:
+
+- Play.
+- Pause.
+- Restart.
+- Next.
+- Previous.
+- Playback speed.
+- Smooth marker movement.
+- Automatic camera movement.
+- Remaining route.
+- Completed route.
+- Remaining kilometres.
+- Remaining duration.
+- Estimated arrival.
+- Junction diagrams.
+- Actual matching photographs where available.
+
+Use the actual Guwahati–Imphal route.
+
+Determine its real maneuver count.
+
+Execute every Next step until arrival.
+
+Execute every Previous step back to the origin.
+
+Do not stop after an arbitrary number of maneuvers.
+
+Verify every displayed value.
+
+Preview must never modify actual GPS observations or real vehicle telemetry.
+
+## 20. Complete Live Navigation
+
+Verify:
+
+- Explicit location permission.
+- Initial position acquisition.
+- Continuous location watch.
+- Actual location marker.
+- Heading.
+- Accuracy circle.
+- Camera follow.
+- Recenter.
+- Automatic maneuver progression.
+- Remaining distance.
+- Remaining duration.
+- Correct ETA.
+- Off-route detection.
+- Automatic rerouting.
+- Recovery after failed rerouting.
+- Arrival.
+
+Use complete timestamped controlled movement traces.
+
+Test every maneuver.
+
+Never describe controlled replay as genuine physical GNSS reception.
+
+When physical positioning is unavailable, show a truthful waiting or degraded state.
+
+Never fabricate live movement.
+
+## 21. Complete Essential-Service Layers
+
+Verify actual geographic records for:
+
+- Hospitals.
+- Clinics.
+- Pharmacies.
+- Fuel stations.
+- EV charging.
+- Public telephones.
+- Emergency telephones.
+- Police.
+- Fire services.
+- Ambulance and rescue.
+- Restaurants.
+- Accommodation.
+- Repair shops.
+- Tyre shops.
+- Drinking water.
+- Toilets.
+- Rest areas.
+- Traffic signals.
+
+For every category verify:
+
+Dataset → Database → Search → Spatial filter → GeoJSON → MapLibre source → Rendered feature → Popup → Functional action.
+
+Verify actual rendered markers.
+
+Verify:
+
+- Navigate here.
+- Add stop.
+- Copy coordinates.
+- Call recorded contact where available.
+- Show on map.
+- Route-corridor filtering.
+- Ahead filtering.
+- Cluster expansion.
+
+Do not report straight-line distance as road travel distance.
+
+Do not invent missing public telephone records.
+
+Do not describe unavailable data as a verified empty result.
+
+## 22. Complete Local AI Assistant
+
+Verify all operating tiers independently.
+
+### Essential offline assistant
+
+- Actual trained classifier.
+- Local geographic search.
+- Navigation tools.
+- Emergency contacts.
+- Cached weather.
+- Validated deterministic responses.
+
+### Local conversational AI
+
+- Actual verified conversational model.
+- Fresh inference.
+- Structured tool selection.
+- Validated arguments.
+- Geographic retrieval.
+- Multi-intent understanding.
+- Conversational follow-up.
+- Grounded response generation.
+
+### Online enhancement
+
+- Authorized online data.
+- Updated weather.
+- Current available information.
+- Permitted synchronization.
+
+Test actual prompts:
+
+- Hi.
+- Hello.
+- What can you do?
+- Find the nearest hospital.
+- Show hospitals on my map.
+- Find fuel ahead.
+- Find an EV charger.
+- Find a public telephone.
+- Find a repair shop.
+- Find food.
+- Find accommodation.
+- Find a hospital and fuel station.
+- How far is my destination?
+- How much time remains?
+- What is my next turn?
+- Show the next junction.
+- Will it rain ahead?
+- Can I continue offline?
+
+For every request verify:
+
+- New request ID.
+- Actual model identity.
+- Actual inference tier.
+- Recognized intent.
+- Validated tool arguments.
+- Executed tool.
+- Retrieved record IDs.
+- Correct new response.
+- Actual map results when requested.
+
+Do not match broad keywords against old conversation history.
+
+Test fictional facilities, invented emergency contacts, invalid locations, missing GPS, prompt injection and unavailable datasets.
+
+Reject unsupported critical facts.
+
+## 23. Complete Offline Installation
+
+Verify first-launch permission and resource selection.
+
+Install all required resources through the real user workflow.
+
+Support:
+
+- Download size.
+- Storage estimation.
+- Progress.
+- Pause.
+- Resume.
+- Retry.
+- Cancel.
+- Interrupted-download recovery.
+- Browser restart recovery.
+- Integrity checks.
+- Atomic activation.
+- Rollback.
+- Cache eviction handling.
+
+Do not display Offline ready while required maps, graph, database or runtime assets are missing.
+
+## 24. Complete Weather and Connectivity
+
+Verify:
+
+- Actual backend health.
+- Valid weather schema.
+- Correct geographic association.
+- Correct forecast timestamps.
+- Remaining-journey checkpoints.
+- Periodic refresh.
+- Cached-weather freshness.
+- Stale forecast labels.
+- Unavailable forecast states.
+- Severe weather detection.
+- Request cancellation.
+- Rate-limit handling.
+- Automatic online recovery.
+
+Missing precipitation must not hide known strong winds, poor visibility or thunderstorms.
+
+Connectivity recovery must be proven by actual successful data requests and updated application state.
+
+Do not use an Online label as the sole evidence.
+
+## 25. Complete Voice and Privacy
+
+Verify:
+
+- Explicit microphone activation.
+- Permission grant.
+- Permission denial.
+- Permission revocation.
+- Natural recognition completion.
+- Assistant closure.
+- Logout.
+- Account switching.
+- Network disconnection.
+- Late callback handling.
+- Text fallback.
+- Verified local speech output.
+
+Stop microphone access when no longer authorized.
+
+Do not use remote speech services while claiming fully offline speech.
+
+Preserve camera restrictions.
+
+Keep Snap-to-Fix disabled unless suitable lawful geographic datasets and independent accuracy validation are available.
+
+## 26. Complete Tracking and Account Isolation
+
+Verify:
+
+- Authentication.
+- Session expiration.
+- Session revocation.
+- Role-based permissions.
+- Device ownership.
+- Personal tracking.
+- Fleet tracking.
+- Telemetry ingestion.
+- Offline reporting.
+- Incident synchronization.
+- Account switching.
+
+Test two distinct authorized test accounts.
+
+Verify that one account cannot receive another account's queued reports, telemetry, private location or cached personal information.
+
+Temporary server failures must not incorrectly destroy valid sessions.
+
+## 27. Test Every User-Facing Control
+
+Inventory all application pages.
+
+Test every:
+
+- Button.
+- Tab.
+- Link.
+- Form.
+- Toggle.
+- Dropdown.
+- Checkbox.
+- Search field.
+- Dialog.
+- Marker.
+- Popup.
+- Settings control.
+- Download action.
+
+Verify actual resulting behavior.
+
+Preserve the existing classic premium design, light mode, dark mode and responsive layouts.
+
+Do not introduce unrelated redesigns.
+
+---
+
+# PART V — CONTINUOUS ERROR DISCOVERY AND REPAIR
+
+## 28. Mandatory Repair Workflow
+
+For every confirmed defect:
+
+REPRODUCE
+
+→ RECORD ORIGINAL FAILURE
+
+→ IDENTIFY ROOT CAUSE
+
+→ WRITE MEANINGFUL FAILING REGRESSION TEST
+
+→ APPLY SMALLEST CORRECT FIX
+
+→ RUN TARGETED TEST
+
+→ RUN RELATED TESTS
+
+→ RUN COMPLETE REGRESSION
+
+→ VERIFY ACTUAL USER INTERFACE
+
+→ SEARCH FOR NEW DEFECTS
+
+→ REPEAT
+
+Do not close a defect because the changed code compiles.
+
+A meaningful regression test must fail when the relevant defect exists.
+
+## 29. Recursive Audit Algorithm
+
+Implement a persistent engineering loop.
+
+Start with all unresolved historical findings.
+
+Repair confirmed defects in severity order.
+
+After each repair batch:
+
+- Review every changed file.
+- Review affected dependent files.
+- Execute the full available regression suite.
+- Perform real integrated application testing.
+- Search for new defects.
+- Reopen previously closed defects when evidence contradicts their status.
+
+Once no known actionable defect remains, begin a complete three-pass audit.
+
+Require three consecutive complete clean audit cycles.
+
+Each audit cycle consists of:
+
+1. Line-by-line implementation review.
+2. Functional integration review.
+3. Adversarial reliability review.
+
+This means nine complete source-review passes during final clean qualification.
+
+If any additional actionable defect is discovered:
+
+- Register it.
+- Reproduce it.
+- Fix it.
+- Verify it.
+- Reset the clean-audit streak to zero.
+- Start qualification again.
+
+Do not count identical automated checks as independent manual reviews.
+
+## 30. Persistent Audit Checkpoint
+
+Maintain:
+
+`artifacts/v65/recursive_audit_state.json`
+
+Record:
+
+- Current source revision.
+- Current iteration.
+- Current review pass.
+- Current file.
+- Last reviewed line.
+- Files remaining.
+- Open defects.
+- Closed defects.
+- Reopened defects.
+- External blockers.
+- Test results.
+- Consecutive clean audit cycles.
+- Final release-gate results.
+
+If execution limits prevent completion, save the exact remaining work and reproducible checkpoint.
+
+Never report completion merely because the coding-agent session ended.
+
+---
+
+# PART VI — ADVANCED TESTING
+
+## 31. Execute Complete Automated Testing
+
+Run all applicable:
+
+- TypeScript strict checking.
+- ESLint.
+- Vite production build.
+- Vitest.
+- Python compilation.
+- Ruff.
+- Pyright or mypy.
+- Pytest.
+- PostgreSQL integration.
+- PostGIS integration.
+- Database migration tests.
+- Playwright.
+- Android lint.
+- Android unit tests.
+- APK build.
+- Android emulator tests.
+
+Record actual command, version, exit code, duration and output.
+
+Resolve all actionable failures.
+
+Do not silently disable tests.
+
+## 32. Property-Based Testing
+
+Use fast-check, Hypothesis or equivalent compatible tools.
+
+Test at least 10,000 generated cases per suitable pure computational subsystem where feasible.
+
+Focus on:
+
+- Geographic coordinates.
+- Route geometry.
+- Distance.
+- Duration.
+- ETA.
+- GPS timestamps.
+- Facility filtering.
+- Vehicle restrictions.
+- Weather validation.
+- Resource manifests.
+- Download states.
+
+Preserve all failing seeds.
+
+Do not invent generated case counts.
+
+## 33. Mutation Testing
+
+Deliberately break critical behavior in isolated test copies.
+
+Examples:
+
+- Reverse latitude and longitude.
+- Freeze navigation progress.
+- Return an incorrect route variant.
+- Remove vehicle restrictions.
+- Accept invalid health responses.
+- Accept expired weather.
+- Disable geographic validation.
+- Remove permission checks.
+- Bypass model integrity.
+- Disable account isolation.
+- Ignore request cancellation.
+- Remove waypoint rollback.
+
+Verify the relevant tests fail.
+
+Investigate surviving meaningful mutations.
+
+Strengthen weak assertions.
+
+Never mutate production resources.
+
+## 34. Differential Testing
+
+Use independent reference calculations or implementations.
+
+Compare:
+
+- Route length.
+- Shortest-path calculations.
+- Point-to-polyline distance.
+- Geometry splitting.
+- Remaining distance.
+- Remaining duration.
+- ETA.
+- Geographic filtering.
+- Facility ranking.
+- Timestamp conversion.
+- Checksums.
+
+Document numerical tolerances.
+
+Do not use the implementation under test as its own independent oracle.
+
+## 35. Hardcore Failure Injection
+
+Test:
+
+- Internet loss.
+- DNS failure.
+- High latency.
+- Packet loss.
+- HTTP 401.
+- HTTP 403.
+- HTTP 429.
+- HTTP 500.
+- HTTP 503.
+- Backend restart.
+- Database restart.
+- WebSocket failure.
+- Browser restart.
+- Application restart.
+- Service-worker update.
+- Missing model.
+- Corrupted model.
+- Missing tokenizer.
+- Missing map tile.
+- Corrupted graph.
+- Empty place database.
+- Storage exhaustion.
+- Interrupted download.
+- GPS permission denied.
+- GPS permission revoked.
+- Stale GPS.
+- Future timestamp.
+- GPS jump.
+- Route loop.
+- Parallel road.
+- Failed waypoint.
+- Duplicate route request.
+- Concurrent assistant requests.
+- Logout during synchronization.
+
+Verify graceful recovery and preservation of valid state.
+
+Every new confirmed defect must receive a regression test.
+
+## 36. Security Qualification
+
+Use current applicable official security guidance.
+
+Run appropriate:
+
+- Gitleaks.
+- Semgrep.
+- Bandit.
+- Ruff.
+- pip-audit.
+- npm audit.
+- Trivy filesystem scan.
+- Trivy configuration scan.
+- Trivy actual built-image scan.
+- Authorized isolated application-security tests.
+
+Inspect:
+
+- Authentication.
+- Authorization.
+- RBAC.
+- SQL injection.
+- XSS.
+- CSRF where applicable.
+- CORS.
+- Session management.
+- Secret management.
+- Location privacy.
+- Cross-account isolation.
+- Rate limiting.
+- Path traversal.
+- Model authenticity.
+- Geographic resource integrity.
+- Database isolation.
+- Container vulnerabilities.
+
+Do not suppress unresolved security findings to obtain a passing report.
+
+## 37. Real Performance and Soak Testing
+
+Measure:
+
+- Startup latency.
+- Map initialization.
+- Route computation.
+- Geographic search.
+- Model initialization.
+- Inference latency.
+- Browser memory.
+- CPU.
+- Worker count.
+- Timer count.
+- WebSocket connections.
+- Database connections.
+- Request failures.
+
+Perform actual sustained tests:
+
+- 30 minutes of continuous navigation replay.
+- 60 minutes of mixed application interaction.
+- Eight-hour sustained operation where infrastructure permits.
+
+Use varied realistic workloads.
+
+Increase concurrency safely according to available hardware.
+
+Do not describe a fast computational loop as a real sustained runtime test.
+
+---
+
+# PART VII — FIVE FINAL VERIFICATION GATES
+
+## 38. Gate 1 — Complete Build and Source Verification
+
+Required:
+
+- Complete source-review evidence.
+- Dependency installation.
+- Frontend production build.
+- Backend startup.
+- Database migrations.
+- Complete frontend regression.
+- Complete backend regression.
+- Android build where applicable.
+
+Any mandatory failure blocks qualification.
+
+## 39. Gate 2 — Actual Integrated Application
+
+Run the real application.
+
+Verify all normal user workflows.
+
+Demonstrate actual:
+
+- Map rendering.
+- Route calculation.
+- Moving preview.
+- Live controlled navigation.
+- Rerouting.
+- Waypoints.
+- Service markers.
+- Facility popups.
+- Assistant.
+- Weather.
+- Voice where supported.
+- Tracking.
+- Settings.
+- Offline installation.
+
+Capture actual browser errors and network traces.
+
+## 40. Gate 3 — Adversarial Verification
+
+Execute:
+
+- Property-based testing.
+- Mutation testing.
+- Differential testing.
+- Network chaos.
+- GPS failures.
+- Storage corruption.
+- Race-condition tests.
+- AI safety tests.
+- Security scans.
+- Sustained reliability tests.
+
+Any newly discovered actionable defect reopens the recursive remediation loop.
+
+## 41. Gate 4 — Genuine Zero-Connectivity Experiment
+
+Use a fresh browser or application profile.
+
+Install the application normally.
+
+Approve required offline resources.
+
+Complete all necessary downloads.
+
+Verify checksums.
+
+Execute actual local inference.
+
+Disable external connectivity.
+
+Stop backend access.
+
+Cold restart the application.
+
+Verify actual:
+
+- Offline maps.
+- Offline route calculation.
+- Offline map rendering.
+- Hospital markers.
+- Fuel markers.
+- Public telephone markers where mapped.
+- Essential-services search.
+- Local assistant.
+- Fresh supported conversational inference.
+- Complete moving preview.
+- Remaining kilometres.
+- Remaining duration.
+- Offline rerouting.
+- Controlled local tracking.
+- Junction diagrams.
+- Emergency contacts.
+- Cached weather.
+- Offline incident reporting.
+
+Capture network evidence showing successful offline features did not depend on remote responses.
+
+Restore connectivity.
+
+Verify actual authorized synchronization.
+
+## 42. Gate 5 — Exact Final ZIP Clean-Room Verification
+
+Package the candidate.
+
+Extract it into a completely separate directory.
+
+Use:
+
+- Fresh dependencies.
+- Fresh database volumes.
+- Fresh browser storage.
+- Documented resource packages.
+- Documented startup procedure.
+
+Do not silently copy missing files from the developer's original directory.
+
+Execute every applicable build and regression suite.
+
+Execute real application verification.
+
+Verify exact source and resource checksums.
+
+All final evidence must correspond to the exact distributed source revision.
+
+If any actionable defect is found, repair it and repeat qualification.
+
+---
+
+# PART VIII — ACTUAL EVIDENCE
+
+## 43. Proof Required for Every Defect
+
+For each historical or newly discovered defect provide:
+
+- Unique defect ID.
+- Severity.
+- Exact file path.
+- Exact line number.
+- Function or component.
+- Original source code.
+- Root cause.
+- Reproduction steps.
+- Expected behavior.
+- Actual behavior.
+- Original failing test.
+- Original failure output.
+- Corrected code.
+- Git diff.
+- Regression test.
+- Actual passing result.
+- Integration verification.
+- User-interface evidence where applicable.
+- Remaining limitations.
+- Final status.
+
+Do not describe a defect as fully verified without sufficient supporting evidence.
+
+## 44. Required Evidence Files
+
+Create:
+
+- docs/V65_COMPLETE_DEFECT_REGISTER.md
+- docs/V65_RUNTIME_RECOVERY.md
+- docs/V65_DEPENDENCY_REPAIR.md
+- docs/V65_COMPLETE_SOURCE_REVIEW.md
+- docs/V65_MINOR_ERROR_REGISTER.md
+- docs/V65_ROOT_CAUSE_ANALYSIS.md
+- docs/V65_MISSING_FEATURES_REPORT.md
+- docs/V65_MODEL_RECOVERY.md
+- docs/V65_GEOGRAPHIC_RESOURCE_RECOVERY.md
+- docs/V65_COMPLETE_REGRESSION_REPORT.md
+- docs/V65_MUTATION_TEST_REPORT.md
+- docs/V65_PROPERTY_TEST_REPORT.md
+- docs/V65_DIFFERENTIAL_TEST_REPORT.md
+- docs/V65_LIVE_APPLICATION_PROOF.md
+- docs/V65_NAVIGATION_VERIFICATION.md
+- docs/V65_AI_INFERENCE_VERIFICATION.md
+- docs/V65_OFFLINE_PROOF.md
+- docs/V65_SECURITY_REPORT.md
+- docs/V65_PERFORMANCE_REPORT.md
+- docs/V65_RECURSIVE_AUDIT_HISTORY.md
+- docs/V65_FINAL_VERIFICATION_GATES.md
+- docs/V65_CLEANROOM_REPORT.md
+- docs/V65_FINAL_RELEASE_DECISION.md
+
+Generate:
+
+- artifacts/v65/defects-before.json
+- artifacts/v65/defects-after.json
+- artifacts/v65/file-review-coverage.csv
+- artifacts/v65/recursive_audit_state.json
+- artifacts/v65/test-results.json
+- artifacts/v65/resource-manifest.json
+- artifacts/v65/release-gates.json
+- artifacts/v65/source-checksums.sha256
+
+Preserve actual raw test logs.
+
+## 45. Genuine Live Application Preview
+
+Provide the actual running integrated application where supported.
+
+Include:
+
+- Verified local URL.
+- Startup command.
+- Shutdown command.
+- Resource installation command.
+- Backend health endpoint.
+- Final version.
+- Final Git revision.
+
+Record a genuine walkthrough.
+
+Demonstrate all important features interactively.
+
+Do not provide another static screenshot gallery as a live application preview.
+
+---
+
+# PART IX — FINAL RELEASE CONDITIONS
+
+## 46. Strict Release Criteria
+
+Do not declare completion until:
+
+- All confirmed actionable defects are resolved.
+- All historical findings are individually reverified.
+- All newly discovered actionable defects are resolved.
+- The complete production build passes.
+- The full backend suite passes.
+- The full frontend suite passes.
+- The actual application operates correctly.
+- All required resources are available.
+- Supported local conversational inference is demonstrated.
+- Complete offline operation is demonstrated.
+- Three consecutive complete clean audit cycles are recorded.
+- All five applicable final verification gates pass.
+- No mandatory failure is hidden.
+- Final archive integrity is verified.
+
+External physical-device or licensing blockers must be documented separately.
+
+Do not issue a field-certified emergency-system claim without appropriate physical, operational and regulatory qualification.
+
+## 47. Mandatory Final Distribution
+
+If all mandatory software and declared release gates pass, create:
+
+`RouteShield_NER_V6.5_Complete_Verified_Release.zip`
+
+If any mandatory requirement remains blocked, create:
+
+`RouteShield_NER_V6.5_Remediation_Candidate.zip`
+
+Include:
+
+- Complete updated source code.
+- Preserved original datasets.
+- Original trained models or explicitly identified replacements.
+- Verified resource manifests.
+- Installation scripts.
+- Database migrations.
+- Android source.
+- Deployment configuration.
+- Complete meaningful tests.
+- Complete defect register.
+- Before-and-after evidence.
+- Actual verification logs.
+- Known limitations.
+- Genuine application walkthrough where executed.
+
+Generate SHA-256 checksums.
+
+Verify the exact final ZIP.
+
+Never advertise unavailable model or map packages as included.
+
+## 48. Final Measured Report
+
+Report actual:
+
+- Files reviewed.
+- Source lines reviewed.
+- Review passes completed.
+- Recursive remediation iterations.
+- Historical defects reverified.
+- Newly discovered defects.
+- Defects repaired.
+- Defects reopened.
+- Remaining actionable defects.
+- External blockers.
+- Dependencies restored.
+- Resources recovered.
+- Tests passed.
+- Tests failed.
+- Tests blocked.
+- Tests skipped.
+- Complete route replays.
+- Actual inference results.
+- Actual soak-test duration.
+- Clean audit cycles.
+- Final release gates.
+
+Do not invent statistics.
+
+Do not hide uncertainty.
+
+## 49. Final Execution Directive
+
+Do not give me another plan.
+
+Do not stop at the existing 59 passing targeted checks.
+
+Fix the dependency errors.
+
+Fix all backend collection errors.
+
+Restore the required resources.
+
+Start the actual application.
+
+Repair every confirmed source-code defect.
+
+Implement missing required functionality.
+
+Read the entire source code line by line.
+
+Recheck every previous fix.
+
+Search for new defects.
+
+Fix newly discovered defects.
+
+Run tests.
+
+Run complete regression.
+
+Run actual browser verification.
+
+Check offline operation.
+
+Check model inference.
+
+Check database integration.
+
+Check navigation.
+
+Check every user-facing feature.
+
+Check security.
+
+Check performance.
+
+Check packaging.
+
+Repeat the audit and repair cycle.
+
+If another actionable defect is discovered, restart qualification.
+
+Continue until zero known unresolved actionable defects remain or genuine external blockers prevent further progress.
+
+Never falsely claim error-free software.
+
+Deliver actual corrected source code, a verified ZIP and reproducible testing evidence.
+
+BEGIN ROUTESHIELD NER V6.5 COMPLETE RUNTIME RECOVERY, RECURSIVE DEFECT ELIMINATION AND INDEPENDENT VERIFICATION NOW.

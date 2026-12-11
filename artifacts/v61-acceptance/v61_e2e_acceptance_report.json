@@ -1,0 +1,90 @@
+{
+  "startedAt": "2026-11-28T08:34:46.566Z",
+  "crossBrowser": {
+    "chromium": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "firefox": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    },
+    "webkit": {
+      "loaded": true,
+      "desktopOverflowPx": 0,
+      "mobileOverflowPx": 0,
+      "axeLightCriticalSerious": [],
+      "pageErrors": []
+    }
+  },
+  "safariMacOs": {
+    "tested": false,
+    "available": true,
+    "error": "Could not create a session: You must enable 'Allow remote automation' in the Developer section of Safari Settings to control Safari via WebDriver.",
+    "versionShown": null,
+    "searchPresent": false
+  },
+  "v61Features": {
+    "essentialProvisioningReady": true,
+    "settingsAboutRevision61": false,
+    "weatherAboveFold": true,
+    "weatherAttributed": true,
+    "routePreviewFullStepped": true,
+    "layers18Present": true,
+    "emptyCategoryHonestNotice": true,
+    "assistantQ4InstalledInBrowser": true,
+    "facilityPopupVisible": false
+  },
+  "assistantQueries": {
+    "showHospitalsTriggered": true,
+    "showFuelOnRouteTriggered": true,
+    "telephoneHonest": true,
+    "multiIntentFuelAndHospital": true
+  },
+  "zeroConnectivityProof": {
+    "places11267LoadedOffline": true,
+    "unknownAbstained": true,
+    "reconnectedOnline": true
+  },
+  "accessibility": {
+    "darkCriticalSerious": []
+  },
+  "consoleErrors": [
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200",
+    "WebSocket connection to 'ws://127.0.0.1:18492/ws/telematics' failed: Error during WebSocket handshake: Unexpected response code: 200"
+  ],
+  "pageErrors": [],
+  "screenshotCount": 25,
+  "videoMp4": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/artifacts/v61-acceptance/routeshield_v61_walkthrough.mp4"
+}

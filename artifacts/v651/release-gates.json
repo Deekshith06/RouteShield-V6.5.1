@@ -1,0 +1,41 @@
+{
+  "targeted_regression": {
+    "status": "PASS",
+    "previous_count": 77,
+    "new_count": 29,
+    "total_count": 106,
+    "new_baseline_passed": 3,
+    "new_baseline_failed": 26
+  },
+  "source_review": {
+    "status": "INCOMPLETE",
+    "complete_clean_audit_cycles": 0
+  },
+  "full_frontend_build": {
+    "status": "BLOCKED",
+    "evidence": "build.log"
+  },
+  "full_backend": {
+    "status": "BLOCKED",
+    "collection_errors": 16,
+    "evidence": "backend-collection.log"
+  },
+  "resources": {
+    "status": "BLOCKED",
+    "missing_original_artifact_files": 20,
+    "evidence": "preflight.json"
+  },
+  "browser_integration": {
+    "status": "NOT RUN",
+    "reason": "Missing frontend dependencies and required resources"
+  },
+  "security": {
+    "status": "INCOMPLETE"
+  },
+  "public_release": {
+    "status": "NO-GO"
+  },
+  "physical_pilot": {
+    "status": "NOT RUN"
+  }
+}

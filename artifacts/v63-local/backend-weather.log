@@ -1,0 +1,1 @@
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.

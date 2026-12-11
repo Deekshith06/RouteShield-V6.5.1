@@ -1,0 +1,55 @@
+{
+  "soakWallSeconds": 90,
+  "cycles": 34,
+  "apiRequests": 34,
+  "apiFailures": 0,
+  "pageErrors": [],
+  "initialHeapMb": 26.3,
+  "finalHeapMb": 21.6,
+  "initialBackendRssMb": 1186.8,
+  "finalBackendRssMb": 1345.9,
+  "samples": [
+    {
+      "elapsedSec": 14,
+      "cycle": 5,
+      "jsHeapUsedMb": 26.3,
+      "domNodes": 784,
+      "backendRssMb": 1186.8
+    },
+    {
+      "elapsedSec": 27,
+      "cycle": 10,
+      "jsHeapUsedMb": 17.8,
+      "domNodes": 783,
+      "backendRssMb": 1329.8
+    },
+    {
+      "elapsedSec": 40,
+      "cycle": 15,
+      "jsHeapUsedMb": 17.6,
+      "domNodes": 780,
+      "backendRssMb": 1489.5
+    },
+    {
+      "elapsedSec": 51,
+      "cycle": 20,
+      "jsHeapUsedMb": 22.1,
+      "domNodes": 780,
+      "backendRssMb": 1549.4
+    },
+    {
+      "elapsedSec": 63,
+      "cycle": 25,
+      "jsHeapUsedMb": 19.1,
+      "domNodes": 780,
+      "backendRssMb": 1521.2
+    },
+    {
+      "elapsedSec": 77,
+      "cycle": 30,
+      "jsHeapUsedMb": 21.6,
+      "domNodes": 780,
+      "backendRssMb": 1345.9
+    }
+  ]
+}

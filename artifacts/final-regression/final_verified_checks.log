@@ -1,0 +1,163 @@
+=== FINAL PYTEST SUITE ===
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend
+configfile: pytest.ini
+plugins: hypothesis-6.170.17, anyio-4.16.0
+collecting ... collected 46 items
+
+backend/tests/test_audit_fixes.py::test_open_meteo_anchor_is_latest_completed_hour PASSED [  2%]
+backend/tests/test_audit_fixes.py::test_snapshot_rejects_edge_shorter_than_endpoint_geodesic PASSED [  4%]
+backend/tests/test_audit_fixes.py::test_valid_geodesic_routes_and_closed_edges_remain_excluded PASSED [  6%]
+backend/tests/test_audit_fixes.py::test_snapshot_uses_earliest_expiry PASSED [  8%]
+backend/tests/test_audit_fixes.py::test_geojson_geometry_discriminates_point_and_line PASSED [ 10%]
+backend/tests/test_audit_fixes.py::test_distinct_parallel_roads_leave_incident_unmatched PASSED [ 13%]
+backend/tests/test_audit_fixes.py::test_uuid_replay_is_idempotent_and_changed_content_is_409 PASSED [ 15%]
+backend/tests/test_audit_fixes.py::test_resolved_incident_review_is_a_no_op PASSED [ 17%]
+backend/tests/test_audit_fixes.py::test_snapshot_rejects_measured_geometry PASSED [ 19%]
+backend/tests/test_audit_fixes.py::test_simulator_relinks_when_edge_id_is_reused_in_reverse PASSED [ 21%]
+backend/tests/test_db_schema_and_security.py::test_pillow_13_photo_validation_accepts_valid_and_rejects_corrupt_or_oversized PASSED [ 23%]
+backend/tests/test_db_schema_and_security.py::test_frontend_api_and_form_contracts_match_fastapi_openapi PASSED [ 26%]
+backend/tests/test_db_schema_and_security.py::test_concurrent_incident_submissions_idempotency_and_photo_roundtrip PASSED [ 28%]
+backend/tests/test_final_audit_regressions.py::test_multigraph_parallel_edge_respects_downstream_only_turn_restriction PASSED [ 30%]
+backend/tests/test_final_audit_regressions.py::test_database_url_respects_port_and_name PASSED [ 32%]
+backend/tests/test_final_audit_regressions.py::test_score_9features_preserves_nan_when_elevation_missing_and_flood_ordering PASSED [ 34%]
+backend/tests/test_final_audit_regressions.py::test_production_auth_fails_closed_without_explicit_credentials PASSED [ 36%]
+backend/tests/test_final_audit_regressions.py::test_public_incidents_strip_pii_and_logout_revokes_token PASSED [ 39%]
+backend/tests/test_final_db_and_security_audit.py::test_postgres_privilege_isolation_and_audit_log_immutability PASSED [ 41%]
+backend/tests/test_final_db_and_security_audit.py::test_rbac_seven_role_matrix_tokens_uploads_sqli_xss_and_csrf PASSED [ 43%]
+backend/tests/test_final_db_and_security_audit.py::test_concurrent_duplicate_offline_sync_and_crash_rollback PASSED [ 45%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[fastest] PASSED [ 47%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[shortest] PASSED [ 50%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[risk_weighted] PASSED [ 52%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[essential_commodity] PASSED [ 54%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[emergency] PASSED [ 56%]
+backend/tests/test_final_routing_audit.py::test_200_random_adversarial_multigraphs_per_mode_match_exact_dijkstra[vehicle_restricted] PASSED [ 58%]
+backend/tests/test_final_routing_audit.py::test_live_all_eight_states_cross_corridor_routes_and_blockage PASSED [ 60%]
+backend/tests/test_phase1_geodata.py::test_all_eight_ner_states_and_map_packs_configured PASSED [ 63%]
+backend/tests/test_phase1_geodata.py::test_resumable_download_handles_partial_resume_retries_and_checksum_failure PASSED [ 65%]
+backend/tests/test_phase1_geodata.py::test_dem_validation_rejects_wrong_crs_and_preserves_nodata_without_zeroing PASSED [ 67%]
+backend/tests/test_phase1_geodata.py::test_coolr_csv_parser_filters_invalid_reversed_and_duplicate_rows PASSED [ 69%]
+backend/tests/test_phase1_geodata.py::test_migration_002_phase1_tables_and_columns_apply_cleanly PASSED [ 71%]
+backend/tests/test_phase2_ml.py::test_real_hazard_bundle_loads_and_scores_cleanly PASSED [ 73%]
+backend/tests/test_phase2_ml.py::test_extreme_and_ood_inputs_stay_bounded PASSED [ 76%]
+backend/tests/test_phase2_ml.py::test_corrupt_bundle_fails_cleanly PASSED [ 78%]
+backend/tests/test_phase2_ml.py::test_evaluation_report_meets_scientific_rigor_and_beats_baseline PASSED [ 80%]
+backend/tests/test_phase2_ml.py::test_parse_weather_extended_rejects_bad_payload_and_preserves_legacy_3tuple PASSED [ 82%]
+backend/tests/test_phase3_routing.py::test_differential_astar_matches_independent_dijkstra_across_all_modes PASSED [ 84%]
+backend/tests/test_phase3_routing.py::test_turn_restrictions_and_vehicle_restrictions_enforced PASSED [ 86%]
+backend/tests/test_phase3_routing.py::test_adversarial_routing_invariants_and_failure_boundaries PASSED [ 89%]
+backend/tests/test_phase3_routing.py::test_hypothesis_random_dag_differential_astar_vs_dijkstra PASSED [ 91%]
+backend/tests/test_phase3_routing.py::test_concurrent_scenario_evaluation_and_snapshot_isolation PASSED [ 93%]
+backend/tests/test_phase9_12_api_security.py::test_scrypt_hashing_tokens_and_rate_limiter PASSED [ 95%]
+backend/tests/test_phase9_12_api_security.py::test_sbom_generation_covers_python_and_npm PASSED [ 97%]
+backend/tests/test_phase9_12_api_security.py::test_fastapi_rbac_security_offline_graph_and_reconcile PASSED [100%]
+
+=============================== warnings summary ===============================
+backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 46 passed, 1 warning in 18.86s ========================
+=== FINAL VITEST + BUILD ===
+
+ RUN  v5.1.2 /Users/deekshith/Downloads/Chrome/ner-logistics 2/frontend
+
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > rejects corrupt coordinates, null-island, and implausible jumps 2ms
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > classifies browser geolocation honestly and flags stale/poor fixes 1ms
+ ✓ src/gpsDiagnostics.test.ts > gpsDiagnostics > tracks lifecycle, battery throttling, listener cleanup, and valid GPX/JSON export 2ms
+ ✓ src/mapMatchingBenchmark.test.ts > Sections 9-11 GNSS Diagnostics, Map-Matching Benchmark & Dead Reckoning Audit > disambiguates parallel frontage lane vs highway, handles mountain hairpin & tunnel bounded DR 6ms
+ ✓ src/mapMatchingBenchmark.test.ts > Sections 9-11 GNSS Diagnostics, Map-Matching Benchmark & Dead Reckoning Audit > enforces GPS fix validation: rejects null-island, NaN, supersonic jumps, marks stale fixes, exports valid GPX 1ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01a: Service worker supports /offline-map navigation fallback and ner-tiles-v1 offline cache 3ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01b: downloadRegionalOfflineBundle fails cleanly instead of committing partial pack on tile HTTP 500 7ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-01c: OfflineNavigation mount effect does not depend on voiceEnabled 0ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-02: Caddyfile + api.ts support X-Session-Token without stripping Bearer sessions 0ms
+ ✓ src/finalAuditRegressions.test.ts > Final independent audit regressions (Sections 4 & 17) > DEFECT-09 & DEFECT-10: Scrollable lists are keyboard-focusable and /offline-map buttons meet WCAG AA contrast 0ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > verifies pack SHA-256, rejects tampered packs, checks quota, and isolates queued reports 8ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > computes fastest vs risk-weighted offline detours and respects vehicle weight limits in worker client 2ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > generates accurate turn-by-turn steps and debounced off-route detection 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > performs HMM map matching and bounded dead reckoning that degrades cleanly past 60s 1ms
+ ✓ src/offlineNavigation.test.ts > Phases 5-8 Offline Routing, Pack Integrity, Turn-by-Turn, Map Matching & Camera Gate > keeps Camera Snap-to-Fix explicitly gated when no NER street-level dataset is verified 1ms
+ ✓ src/test/baseline.test.tsx > api runtime validators > validates well-formed status, fleet frame, and tile manifest payloads 1ms
+ ✓ src/test/baseline.test.tsx > IndexedDB field report outbox > persists offline report, retries transient 503, and marks sent on 200 receipt 11ms
+ ✓ src/test/baseline.test.tsx > IndexedDB field report outbox > marks 409 payload conflict as failed and allows atomic replaceId correction 4ms
+ ✓ src/test/baseline.test.tsx > Dashboard and FieldReporterPWA baseline components > renders Dashboard with explicit SIMULATED fleet label and corridor controls 46ms
+ ✓ src/test/baseline.test.tsx > Dashboard and FieldReporterPWA baseline components > renders FieldReporterPWA and rejects out-of-bounds pin coordinates 88ms
+
+ Test Files  5 passed (5)
+      Tests  20 passed (20)
+   Start at  02:29:36
+   Duration  1.05s (environment 74%, setup 12%, tests 6%, worker 3%, import 3%, transform 2%)
+
+
+> ner-logistics-console@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 1692 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/manifest.webmanifest                                       0.35 kB
+dist/index.html                                                 0.55 kB │ gzip:   0.34 kB
+dist/assets/routingWorker-DRuOE3Lb.js                           6.57 kB
+dist/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2     21.83 kB
+dist/assets/inter-latin-400-normal-C38fXH4l.woff2              23.66 kB
+dist/assets/inter-latin-500-normal-Cerq10X2.woff2              24.27 kB
+dist/assets/inter-latin-700-normal-Yt3aPRUw.woff2              24.36 kB
+dist/assets/inter-latin-600-normal-LgqL8muc.woff2              24.45 kB
+dist/assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff      28.21 kB
+dist/assets/inter-latin-400-normal-CyCys3Eg.woff               30.70 kB
+dist/assets/inter-latin-600-normal-CiBQ2DWP.woff               31.26 kB
+dist/assets/inter-latin-500-normal-BL9OpVg8.woff               31.28 kB
+dist/assets/inter-latin-700-normal-BLAVimhd.woff               31.32 kB
+dist/assets/index-B2rab4RD.css                                 95.42 kB │ gzip:  15.83 kB
+dist/assets/workbox-window.prod.es5-BBnX5xw4.js                 5.75 kB │ gzip:   2.36 kB
+dist/assets/index-DWHxHldX.js                                 389.94 kB │ gzip: 127.43 kB
+dist/assets/maplibre-gl-CL_19ex-.js                         1,111.42 kB │ gzip: 307.39 kB
+✓ built in 2.29s
+
+PWA v1.3.0
+Building src/sw.ts service worker ("es" format)...
+vite v6.4.6 building for production...
+transforming...
+✓ 65 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/sw.mjs  120.12 kB │ gzip: 39.68 kB
+✓ built in 390ms
+
+PWA v1.3.0
+mode      injectManifest
+format:   es
+precache  24 entries (1841.90 KiB)
+files generated
+  dist/sw.js
+=== FINAL STATIC + DEPENDENCY SECURITY ===
+All checks passed!
+Run started:2026-11-26 20:59:42.498811+00:00
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 4982
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 0
+Files skipped (0):
+found 0 vulnerabilities

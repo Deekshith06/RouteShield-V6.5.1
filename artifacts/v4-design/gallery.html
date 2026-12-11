@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RouteShield NER V4 — Before vs After Visual Gallery</title>
+  <style>
+    :root { --bg:#F8FAFC; --surface:#FFFFFF; --border:#E2E8F0; --text:#0F172A; --muted:#475569; --accent:#2F5D8A; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    header { background: #12161C; color: #F1F5F9; padding: 20px 32px; border-bottom: 1px solid #252C37; }
+    header h1 { margin: 0; font-size: 20px; }
+    header p { margin: 6px 0 0; font-size: 13px; color: #94A3B8; }
+    main { max-width: 1480px; margin: 0 auto; padding: 24px 32px; display: grid; gap: 28px; }
+    section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .sec-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: baseline; }
+    .sec-head h2 { margin: 0; font-size: 15px; }
+    .sec-head span { font-size: 12px; color: var(--muted); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+    .pane { background: var(--surface); padding: 14px; }
+    .pane h3 { margin: 0 0 10px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .pane img { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: 4px; }
+    video { width: 100%; max-height: 620px; display: block; background: #101318; }
+    @media (max-width: 900px) { .pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RouteShield NER V4 — Complete Frontend Reconstruction Gallery</h1>
+    <p>Side-by-side comparison of genuine running-application screenshots before (V3 rejected) and after (V4 Cartographic Field Instrument).</p>
+  </header>
+  <main>
+    <section>
+      <div class="sec-head">
+        <h2>Operational Walkthrough Recording (Genuine Browser Session)</h2>
+        <span>Demonstrates horizontal navigation, light/dark cased maps, search, routes, Download All + pause/resume, offline routing, tracking, NavIC satellites, fleet, and report sync</span>
+      </div>
+      <div class="pane">
+        <video controls preload="metadata" src="routeshield_v4_walkthrough.mp4"></video>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>1. Explore &amp; Destination Search (1440×900 Light)</h2><span>01_desktop_light_map_search.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 — 240px dark sidebar + topbar cluster)</h3><img src="before/01_desktop_light_map_search.png" alt="Before Explore Light" /></div>
+        <div class="pane"><h3>After (V4 — 48px top bar + floating omnibox &amp; atlas sheet)</h3><img src="after/01_desktop_light_map_search.png" alt="After Explore Light" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>2. Dark Cartographic Atlas &amp; Route Comparison (1440×900 Dark)</h2><span>02_desktop_dark_map_routes.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Dark)</h3><img src="before/02_desktop_dark_map_routes.png" alt="Before Dark" /></div>
+        <div class="pane"><h3>After (V4 Dark Cased Atlas)</h3><img src="after/02_desktop_dark_map_routes.png" alt="After Dark" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>3. Turn-by-Turn Guidance</h2><span>03_desktop_turn_by_turn.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3)</h3><img src="before/03_desktop_turn_by_turn.png" alt="Before Turn by Turn" /></div>
+        <div class="pane"><h3>After (V4)</h3><img src="after/03_desktop_turn_by_turn.png" alt="After Turn by Turn" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>4. Offline Map Library &amp; Readiness</h2><span>04_desktop_offline_manager.png / 05_desktop_offline_readiness.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Card Stack)</h3><img src="before/04_desktop_offline_manager.png" alt="Before Offline" /></div>
+        <div class="pane"><h3>After (V4 Split Map Library)</h3><img src="after/04_desktop_offline_manager.png" alt="After Offline" /></div>
+      </div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Readiness)</h3><img src="before/05_desktop_offline_readiness.png" alt="Before Readiness" /></div>
+        <div class="pane"><h3>After (V4 Readiness Verified)</h3><img src="after/05_desktop_offline_readiness.png" alt="After Readiness" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>5. Personal Live Tracking &amp; Fleet Tracking</h2><span>06_desktop_live_tracking.png / 16_desktop_fleet_tracking.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Tracking Cards)</h3><img src="before/06_desktop_live_tracking.png" alt="Before Tracking" /></div>
+        <div class="pane"><h3>After (V4 Map-First Split Tracking)</h3><img src="after/06_desktop_live_tracking.png" alt="After Tracking" /></div>
+      </div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Fleet)</h3><img src="before/16_desktop_fleet_tracking.png" alt="Before Fleet" /></div>
+        <div class="pane"><h3>After (V4 Map + Roster + Inspector)</h3><img src="after/16_desktop_fleet_tracking.png" alt="After Fleet" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>6. Satellite Diagnostics (Unavailable &amp; Imported Android GNSS)</h2><span>07_desktop_satellites_unavailable.png / 08_desktop_satellites_imported.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Two Cards)</h3><img src="before/08_desktop_satellites_imported.png" alt="Before Satellites" /></div>
+        <div class="pane"><h3>After (V4 Sky Plot + C/N0 Profile Workbench)</h3><img src="after/08_desktop_satellites_imported.png" alt="After Satellites" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>7. Guided Incident Reporting &amp; Operations Workbench</h2><span>09_desktop_field_report.png / 10_desktop_operations.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Report Cards)</h3><img src="before/09_desktop_field_report.png" alt="Before Report" /></div>
+        <div class="pane"><h3>After (V4 Split Guided Form + Outbox)</h3><img src="after/09_desktop_field_report.png" alt="After Report" /></div>
+      </div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Operations)</h3><img src="before/10_desktop_operations.png" alt="Before Operations" /></div>
+        <div class="pane"><h3>After (V4 Operations Workbench)</h3><img src="after/10_desktop_operations.png" alt="After Operations" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><h2>8. Settings &amp; Mobile Field Navigation (390×844)</h2><span>14_desktop_settings.png / 11_mobile_light_map.png / 12_mobile_dark_map.png</span></div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Stacked Cards)</h3><img src="before/14_desktop_settings.png" alt="Before Settings" /></div>
+        <div class="pane"><h3>After (V4 Section Ledger)</h3><img src="after/14_desktop_settings.png" alt="After Settings" /></div>
+      </div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Mobile Light)</h3><img src="before/11_mobile_light_map.png" alt="Before Mobile Light" /></div>
+        <div class="pane"><h3>After (V4 Concept C Mobile Light)</h3><img src="after/11_mobile_light_map.png" alt="After Mobile Light" /></div>
+      </div>
+      <div class="pair">
+        <div class="pane"><h3>Before (V3 Mobile Dark)</h3><img src="before/12_mobile_dark_map.png" alt="Before Mobile Dark" /></div>
+        <div class="pane"><h3>After (V4 Mobile Dark Cased Map + Sheet)</h3><img src="after/12_mobile_dark_map.png" alt="After Mobile Dark" /></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

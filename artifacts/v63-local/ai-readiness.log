@@ -1,0 +1,2 @@
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference

@@ -1,0 +1,226 @@
+{
+  "edge_count": 71129,
+  "turn_restrictions": 9,
+  "runs": 120,
+  "p50_ms": 123.33,
+  "p95_ms": 448.42,
+  "max_ms": 476.4,
+  "corridors": [
+    {
+      "corridor": "Gangtok -> Guwahati (SK-AS)",
+      "mode": "risk_weighted",
+      "fastest_km": 518.95,
+      "detour_km": 518.95,
+      "detour_eta_min": 483.1,
+      "p50_ms": 125.1,
+      "max_ms": 319.69
+    },
+    {
+      "corridor": "Gangtok -> Guwahati (SK-AS)",
+      "mode": "emergency",
+      "fastest_km": 518.95,
+      "detour_km": 518.95,
+      "detour_eta_min": 483.1,
+      "p50_ms": 125.4,
+      "max_ms": 339.37
+    },
+    {
+      "corridor": "Gangtok -> Guwahati (SK-AS)",
+      "mode": "essential_commodity",
+      "fastest_km": 518.95,
+      "detour_km": 518.95,
+      "detour_eta_min": 483.1,
+      "p50_ms": 123.1,
+      "max_ms": 336.38
+    },
+    {
+      "corridor": "Guwahati -> Itanagar (AS-AR)",
+      "mode": "risk_weighted",
+      "fastest_km": 314.32,
+      "detour_km": 314.32,
+      "detour_eta_min": 292.7,
+      "p50_ms": 116.87,
+      "max_ms": 119.1
+    },
+    {
+      "corridor": "Guwahati -> Itanagar (AS-AR)",
+      "mode": "emergency",
+      "fastest_km": 314.32,
+      "detour_km": 314.32,
+      "detour_eta_min": 292.7,
+      "p50_ms": 118.18,
+      "max_ms": 328.33
+    },
+    {
+      "corridor": "Guwahati -> Itanagar (AS-AR)",
+      "mode": "essential_commodity",
+      "fastest_km": 314.32,
+      "detour_km": 314.32,
+      "detour_eta_min": 292.7,
+      "p50_ms": 116.22,
+      "max_ms": 336.45
+    },
+    {
+      "corridor": "Guwahati -> Imphal (AS-MN)",
+      "mode": "risk_weighted",
+      "fastest_km": 468.79,
+      "detour_km": 468.79,
+      "detour_eta_min": 452.0,
+      "p50_ms": 229.49,
+      "max_ms": 448.82
+    },
+    {
+      "corridor": "Guwahati -> Imphal (AS-MN)",
+      "mode": "emergency",
+      "fastest_km": 468.79,
+      "detour_km": 468.79,
+      "detour_eta_min": 452.0,
+      "p50_ms": 229.03,
+      "max_ms": 448.42
+    },
+    {
+      "corridor": "Guwahati -> Imphal (AS-MN)",
+      "mode": "essential_commodity",
+      "fastest_km": 468.79,
+      "detour_km": 468.79,
+      "detour_eta_min": 452.0,
+      "p50_ms": 229.78,
+      "max_ms": 445.7
+    },
+    {
+      "corridor": "Guwahati -> Agartala (AS-TR)",
+      "mode": "risk_weighted",
+      "fastest_km": 535.65,
+      "detour_km": 535.65,
+      "detour_eta_min": 498.8,
+      "p50_ms": 273.73,
+      "max_ms": 475.07
+    },
+    {
+      "corridor": "Guwahati -> Agartala (AS-TR)",
+      "mode": "emergency",
+      "fastest_km": 535.65,
+      "detour_km": 535.65,
+      "detour_eta_min": 498.8,
+      "p50_ms": 254.78,
+      "max_ms": 468.35
+    },
+    {
+      "corridor": "Guwahati -> Agartala (AS-TR)",
+      "mode": "essential_commodity",
+      "fastest_km": 535.65,
+      "detour_km": 535.65,
+      "detour_eta_min": 498.8,
+      "p50_ms": 257.37,
+      "max_ms": 476.4
+    },
+    {
+      "corridor": "Guwahati -> Shillong (AS-ML)",
+      "mode": "risk_weighted",
+      "fastest_km": 99.36,
+      "detour_km": 99.36,
+      "detour_eta_min": 97.1,
+      "p50_ms": 31.12,
+      "max_ms": 32.08
+    },
+    {
+      "corridor": "Guwahati -> Shillong (AS-ML)",
+      "mode": "emergency",
+      "fastest_km": 99.36,
+      "detour_km": 99.36,
+      "detour_eta_min": 97.1,
+      "p50_ms": 30.21,
+      "max_ms": 30.85
+    },
+    {
+      "corridor": "Guwahati -> Shillong (AS-ML)",
+      "mode": "essential_commodity",
+      "fastest_km": 99.36,
+      "detour_km": 99.36,
+      "detour_eta_min": 97.1,
+      "p50_ms": 33.17,
+      "max_ms": 37.9
+    },
+    {
+      "corridor": "Silchar -> Aizawl (AS-MZ)",
+      "mode": "risk_weighted",
+      "fastest_km": 172.18,
+      "detour_km": 172.18,
+      "detour_eta_min": 159.9,
+      "p50_ms": 28.53,
+      "max_ms": 29.22
+    },
+    {
+      "corridor": "Silchar -> Aizawl (AS-MZ)",
+      "mode": "emergency",
+      "fastest_km": 172.18,
+      "detour_km": 172.18,
+      "detour_eta_min": 159.9,
+      "p50_ms": 29.03,
+      "max_ms": 236.31
+    },
+    {
+      "corridor": "Silchar -> Aizawl (AS-MZ)",
+      "mode": "essential_commodity",
+      "fastest_km": 172.18,
+      "detour_km": 172.18,
+      "detour_eta_min": 159.9,
+      "p50_ms": 28.01,
+      "max_ms": 29.3
+    },
+    {
+      "corridor": "Dimapur -> Kohima (NL)",
+      "mode": "risk_weighted",
+      "fastest_km": 69.28,
+      "detour_km": 69.28,
+      "detour_eta_min": 67.2,
+      "p50_ms": 9.24,
+      "max_ms": 9.68
+    },
+    {
+      "corridor": "Dimapur -> Kohima (NL)",
+      "mode": "emergency",
+      "fastest_km": 69.28,
+      "detour_km": 69.28,
+      "detour_eta_min": 67.2,
+      "p50_ms": 8.23,
+      "max_ms": 8.37
+    },
+    {
+      "corridor": "Dimapur -> Kohima (NL)",
+      "mode": "essential_commodity",
+      "fastest_km": 69.28,
+      "detour_km": 69.28,
+      "detour_eta_min": 67.2,
+      "p50_ms": 9.14,
+      "max_ms": 9.36
+    },
+    {
+      "corridor": "Guwahati -> Dibrugarh (Upper AS)",
+      "mode": "risk_weighted",
+      "fastest_km": 434.67,
+      "detour_km": 434.67,
+      "detour_eta_min": 411.8,
+      "p50_ms": 194.89,
+      "max_ms": 414.9
+    },
+    {
+      "corridor": "Guwahati -> Dibrugarh (Upper AS)",
+      "mode": "emergency",
+      "fastest_km": 434.67,
+      "detour_km": 434.67,
+      "detour_eta_min": 411.8,
+      "p50_ms": 196.19,
+      "max_ms": 406.23
+    },
+    {
+      "corridor": "Guwahati -> Dibrugarh (Upper AS)",
+      "mode": "essential_commodity",
+      "fastest_km": 434.67,
+      "detour_km": 434.67,
+      "detour_eta_min": 411.8,
+      "p50_ms": 206.2,
+      "max_ms": 411.45
+    }
+  ]
+}

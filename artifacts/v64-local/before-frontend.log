@@ -1,0 +1,292 @@
+PASS 0021 valid complete weather, zero values preserved
+PASS 0021 rejects invalid freshness
+FAIL 0021 rejects invalid number Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'clear',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0,
++       precipitation_probability_pct: 0,
++       source: 'Fixture',
++       temperature_c: 'invalid',
++       visibility_m: 10000,
++       weather_code: 0,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'live',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0021 rejects negative rain Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'clear',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: -200,
++       precipitation_probability_pct: 0,
++       source: 'Fixture',
++       temperature_c: 20,
++       visibility_m: 10000,
++       weather_code: 0,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'live',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0021 rejects invalid visibility Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'clear',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0,
++       precipitation_probability_pct: 0,
++       source: 'Fixture',
++       temperature_c: 20,
++       visibility_m: -1,
++       weather_code: 0,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'live',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0021 rejects invalid probability Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'clear',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0,
++       precipitation_probability_pct: 101,
++       source: 'Fixture',
++       temperature_c: 20,
++       visibility_m: 10000,
++       weather_code: 0,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'live',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0021 rejects invalid advisory Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'safe',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0,
++       precipitation_probability_pct: 0,
++       source: 'Fixture',
++       temperature_c: 20,
++       visibility_m: 10000,
++       weather_code: 0,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'live',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0021 rejects invalid code Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'clear',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0,
++       precipitation_probability_pct: 0,
++       source: 'Fixture',
++       temperature_c: 20,
++       visibility_m: 10000,
++       weather_code: 999,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'live',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+PASS 0021 rejects invalid coordinate
+PASS 0021 rejects invalid timestamp
+FAIL 0021 rejects invalid aggregate Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'clear',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'live',
++       issued_at_iso: '2026-11-28T10:22:05.485Z',
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 0,
++       precipitation_probability_pct: 0,
++       source: 'Fixture',
++       temperature_c: 20,
++       visibility_m: 10000,
++       weather_code: 0,
++       wind_speed_kmh: 10
++     }
++   ],
++   freshness: 'bogus',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0022 all unavailable cache stays unavailable Expected values to be strictly equal:
++ actual - expected
+
++ 'cached'
+- 'unavailable'
+
+FAIL 0021 invalid unavailable envelope cannot bypass validation Expected values to be strictly equal:
++ actual - expected
+
++ {
++   checkpoints: [
++     {
++       advisory_level: 'unknown',
++       advisory_note: 'Fixture',
++       condition_label: 'Clear sky',
++       eta_offset_sec: 0,
++       forecast_for_iso: '2026-11-28T10:00:00.000Z',
++       freshness: 'unavailable',
++       issued_at_iso: null,
++       label: 'Fixture',
++       lat: 26,
++       lon: 91,
++       precipitation_mm: 100,
++       precipitation_probability_pct: null,
++       source: 'Fixture',
++       temperature_c: null,
++       visibility_m: null,
++       weather_code: null,
++       wind_speed_kmh: null
++     }
++   ],
++   freshness: 'unavailable',
++   generated_at_iso: '2026-11-28T10:22:05.485Z',
++   imd_gateway_configured: false,
++   imd_note: 'Fixture',
++   provider: 'Fixture'
++ }
+- null
+
+FAIL 0023 invalid cached records rejected Expected values to be strictly equal:
+
+1 !== 0
+
+PASS 0023 valid cached records accepted
+FAIL 0033 absent, corrupted and authoritative empty distinct w.junctionCacheStatus is not a function
+FAIL 0024 natural end without result finalizes once Expected values to be strictly equal:
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+FAIL 0034 explicit cancel invalidates late callback and stops capture Expected values to be strictly equal:
+
+2 !== 1
+
+FAIL 0032 middle of long edge offset not endpoint distance geo.distanceFromRouteM is not a function
+RESULT 5 passed, 14 failed (controlled isolated execution only)

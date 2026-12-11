@@ -1,0 +1,13 @@
+INFO:__main__:NASA COOLR stats for ner-all: {'total_rows': 11033, 'invalid_coords': 0, 'invalid_timestamp': 0, 'out_of_scope': 10566, 'duplicates_removed': 0, 'kept': 467}
+WARNING:__main__:10/71129 edges have insufficient DEM coverage for hazard scoring
+Imported 71,129 directed edges, 123 districts, 9 turn restrictions, 2,024 facilities, 467 historical landslides (region=ner-all)
+{'highway_ref': 'NH17;NH27', 'directed_edges': 54}
+{'highway_ref': 'Nh27', 'directed_edges': 2}
+{'highway_ref': 'NH 27', 'directed_edges': 12}
+{'highway_ref': 'NH-27', 'directed_edges': 1}
+{'highway_ref': 'NH27', 'directed_edges': 2364}
+{'highway_ref': 'NH29', 'directed_edges': 438}
+{'highway_ref': 'NH2; NH29', 'directed_edges': 8}
+{'highway_ref': 'NH2;NH6', 'directed_edges': 4}
+{'highway_ref': 'NH6', 'directed_edges': 704}
+{'highway_ref': 'NH6;NH37', 'directed_edges': 26}

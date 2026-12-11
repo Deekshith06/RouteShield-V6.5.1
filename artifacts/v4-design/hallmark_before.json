@@ -1,0 +1,296 @@
+{
+  "summary": {
+    "fails": 12,
+    "reflex": 4,
+    "warns": 15,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 20,
+    "render": "off",
+    "before": "before: recorded 2 links, 1 fields, 117 handlers, 5 test hooks, 0 script hooks in .hallmark/before.json; --kept checks a redesign against it"
+  },
+  "findings": [
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/OfflineMapManager.tsx",
+      "line": 229,
+      "evidence": "transition-[width] on <div class=\"h-full bg-[var(--route-primary)…\">",
+      "fix": "Name the properties: transition-colors, transition-opacity or transition-transform"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/FieldReporterPWA.tsx",
+      "line": 322,
+      "evidence": "dash \"—\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/MapHomeView.tsx",
+      "line": 281,
+      "evidence": "buzzword \"Elevated\"",
+      "fix": "Say what the product does, in its own nouns"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/OperationsView.tsx",
+      "line": 145,
+      "evidence": "buzzword \"Elevated\"",
+      "fix": "Say what the product does, in its own nouns"
+    },
+    {
+      "gate": "19",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/OperationsView.tsx",
+      "line": 444,
+      "evidence": "dash \"–\" in copy",
+      "fix": "A comma, a colon, a full stop or parentheses; never a dash"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/MapCanvas.tsx",
+      "line": 564,
+      "evidence": "colour literal bg-[#00A896] in a class on <div class=\"h-3.5 w-3.5 rounded-full border…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/AppShell.tsx",
+      "line": 253,
+      "evidence": "colour literal bg-[#2F5D8A] in a class on <button class=\"flex h-9 items-center gap-3 rou…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/OperationsView.tsx",
+      "line": 108,
+      "evidence": "colour literal border-[#2F5D8A] in a class on <button class=\"rounded-md border px-3 py-1.5 t…\">",
+      "fix": "Lift the value into the token block (@theme or :root) and use its utility name"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/styles.css",
+      "line": 193,
+      "evidence": "colour literal #FFFFFF outside tokens (color on .truck-pin)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/styles.css",
+      "line": 200,
+      "evidence": "colour literal #FFFFFF outside tokens (color on .truck-pin.truck-waiting)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/styles.css",
+      "line": 205,
+      "evidence": "colour literal #FFFFFF outside tokens (color on .truck-pin.truck-live)",
+      "fix": "Lift the value into the token block"
+    },
+    {
+      "gate": "63",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "frontend/src/components/OfflineMapManager.tsx",
+      "line": 318,
+      "evidence": "middle-dot meta string \"road edges · tiles · gen · rev ·\"",
+      "fix": "Line breaks, columns or hairlines; one dot in a byline at most"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 159,
+      "evidence": "padding: 3px 8px (off the 4px scale) on .hub-tag",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 164,
+      "evidence": "gap: 6px (off the 4px scale) on .hub-tag",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "24b",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 217,
+      "evidence": "padding: 6px 0 (off the 4px scale) on .district",
+      "fix": "Use the 4px spacing scale"
+    },
+    {
+      "gate": "64",
+      "grade": "REFLEX",
+      "tier": "reflex",
+      "file": "frontend/src/components/MapHomeView.tsx",
+      "line": 289,
+      "evidence": "font-mono on \"SIMULATED\" at 11px (<StatusTag class=\"font-mono text-[11px] py-0\">)",
+      "fix": "Labels in the body face at a smaller size and normal case; font-mono only for code and figures"
+    },
+    {
+      "gate": "40",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/styles.css",
+      "line": 200,
+      "evidence": "1.67:1 < 4.5:1 on .truck-pin.truck-waiting",
+      "fix": "Raise the contrast to threshold"
+    },
+    {
+      "gate": "40",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/styles.css",
+      "line": 205,
+      "evidence": "2.98:1 < 4.5:1 on .truck-pin.truck-live",
+      "fix": "Raise the contrast to threshold"
+    },
+    {
+      "gate": "41",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/styles.css",
+      "line": 5,
+      "evidence": "--sidebar-text ~ --surface on :root",
+      "fix": "Use accent-ink or paper for the label"
+    },
+    {
+      "gate": "49",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/components/LocationAndTrackingView.tsx",
+      "line": 313,
+      "evidence": "long clickable label \"Technical location details\" without nowrap",
+      "fix": "Shorten the label or set nowrap"
+    },
+    {
+      "gate": "49",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/components/RouteSheet.tsx",
+      "line": 271,
+      "evidence": "long clickable label \"Advanced routing &amp; monsoon opti…\" without nowrap",
+      "fix": "Shorten the label or set nowrap"
+    },
+    {
+      "gate": "49",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/components/RouteSheet.tsx",
+      "line": 402,
+      "evidence": "long clickable label \"Risk-weighted detour km · lower est…\" without nowrap",
+      "fix": "Shorten the label or set nowrap"
+    },
+    {
+      "gate": "70",
+      "grade": "WARN",
+      "tier": "floor",
+      "file": "frontend/src/FieldReporterPWA.tsx",
+      "line": 1,
+      "evidence": "a script prints success (\"${download.done}/${download.t…\") with no request behind it",
+      "fix": "No success state until the form posts somewhere; an empty data-endpoint and a handoff note"
+    },
+    {
+      "gate": "74",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 6,
+      "evidence": "default Tailwind palette #F8FAFC on --background",
+      "fix": "Mix the colour for this page in OKLCH; a stock swatch is the AI look"
+    },
+    {
+      "gate": "74",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 10,
+      "evidence": "default Tailwind palette #0F172A on --sidebar",
+      "fix": "Mix the colour for this page in OKLCH; a stock swatch is the AI look"
+    },
+    {
+      "gate": "74",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 11,
+      "evidence": "default Tailwind palette #1E293B on --sidebar-hover",
+      "fix": "Mix the colour for this page in OKLCH; a stock swatch is the AI look"
+    },
+    {
+      "gate": "74",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 12,
+      "evidence": "default Tailwind palette #1E293B on --sidebar-border",
+      "fix": "Mix the colour for this page in OKLCH; a stock swatch is the AI look"
+    },
+    {
+      "gate": "74",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 21,
+      "evidence": "default Tailwind palette #64748B on --route-alt",
+      "fix": "Mix the colour for this page in OKLCH; a stock swatch is the AI look"
+    },
+    {
+      "gate": "74",
+      "grade": "WARN",
+      "tier": "reflex",
+      "file": "frontend/src/styles.css",
+      "line": 22,
+      "evidence": "default Tailwind palette #0F172A on --text-primary",
+      "fix": "Mix the colour for this page in OKLCH; a stock swatch is the AI look"
+    },
+    {
+      "gate": "F2",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "frontend/src/components/OperationsView.tsx",
+      "line": 403,
+      "evidence": "three-period ellipsis in prose x1",
+      "fix": "Use a true ellipsis character (…)"
+    },
+    {
+      "gate": "F2",
+      "grade": "WARN",
+      "tier": "finish",
+      "file": "frontend/src/components/RouteSheet.tsx",
+      "line": 390,
+      "evidence": "three-period ellipsis in prose x1",
+      "fix": "Use a true ellipsis character (…)"
+    }
+  ]
+}

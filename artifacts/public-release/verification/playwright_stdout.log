@@ -1,0 +1,21 @@
+{
+  "desktop": {
+    "pageErrors": [],
+    "axeViolationsTotal": 1,
+    "axeCriticalSerious": []
+  },
+  "offlineNav": {
+    "packActiveText": "Downloaded Packs (SHA-256 Verified) — Active: ner-central-corridor",
+    "localLatencyText": "18.5 ms local",
+    "turnStepsCount": 31
+  },
+  "fieldReporter": {
+    "queuedOffline": true,
+    "syncedOnline": true,
+    "authenticatedSync": true
+  },
+  "mobile": {
+    "testedViewport": "390x844"
+  }
+}
+

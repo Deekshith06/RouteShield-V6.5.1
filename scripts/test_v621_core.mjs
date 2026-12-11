@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const dir=mkdtempSync(path.join(os.tmpdir(),'rs621-'));
+try {
+  execFileSync('tsc',['--strict','--skipLibCheck','--target','ES2022','--module','commonjs','--lib','ES2022,DOM','--outDir',dir,'frontend/src/previewPlayback.ts','frontend/src/serviceGeometry.ts','frontend/src/turnByTurn.ts','frontend/src/offlineRouter.ts','frontend/src/gpsDiagnostics.ts','frontend/src/weatherClient.ts'],{stdio:'inherit'});
+  writeFileSync(path.join(dir,'package.json'),'{"type":"commonjs"}');
+  const req=createRequire(path.join(dir,'package.json'));
+  const {samplePolyline,samplePreview}=req('./previewPlayback.js');
+  const {buildTurnSteps,TurnNavigator}=req('./turnByTurn.js');
+  const {buildCorridorSegments,isNearCorridor}=req('./serviceGeometry.js');
+  const {validatePositionFix}=req('./gpsDiagnostics.js');
+  const {geodesicDistanceM}=req('./offlineRouter.js');
+  const {fetchCorridorWeather,readCachedCorridorWeather}=req('./weatherClient.js');
+  const makeEdge=(id,coords,travelSec)=>({id,u:id,v:id+1,coords,lengthM:coords.slice(1).reduce((sum,p,i)=>sum+geodesicDistanceM(...coords[i],...p),0),travelSec,speedKmh:30,slopeDeg:0,risk:0.1,floodRisk:0,blocked:false,singleLane:false,hgvAllowed:true,maxWeightT:null,maxHeightM:null,osmWayId:id,osmWayIds:[id],name:'Fixture '+id,highwayRef:null,physicalKey:String(id),highwayType:'primary'});
+  const edges=[makeEdge(1,[[91,26],[91.0001,26],[91.01,26]],100),makeEdge(2,[[91.01,26],[91.01,26.01]],200),makeEdge(3,[[91.01,26.01],[91.02,26.01]],300)];
+  const steps=buildTurnSteps(edges);
+  const segments=buildCorridorSegments(edges,100);
+  assert(isNearCorridor([91.005,26],segments,100));
+  assert(!isNearCorridor([91.005,26.1],segments,100));
+  assert(!isNearCorridor([91.005,26],[],100));
+  assert(steps.length>=3);
+  const a=samplePolyline(edges[0].coords,.5);assert(Math.abs(a[0]-91.005)<1e-8,'unequal segments');
+  assert.equal(samplePolyline([],0),null);
+  assert.deepEqual(samplePolyline([[91,26],[91,26]],.5),[91,26]);
+  assert.equal(samplePreview([],steps,0),null);
+  let previous=Infinity;let prevSec=Infinity;let count=0;
+  for(let j=0;j<=1000;j++){
+    const cursor=(steps.length-1)*j/1000;
+    const p=samplePreview(edges,steps,cursor);assert(p);
+    assert(p.remainingM<=previous+1e-6);assert(p.remainingSec<=prevSec+1e-6);
+    previous=p.remainingM;prevSec=p.remainingSec;count++;
+  }
+  assert.equal(previous,0);assert.equal(prevSec,0);
+  const end=samplePreview(edges,steps,steps.length-1);assert.deepEqual(end.coordinates,edges.at(-1).coords.at(-1));
+  for(let i=steps.length-1;i>=0;i--)assert.deepEqual(samplePreview(edges,steps,i).coordinates,steps[i].maneuverPoint);
+  const nav=new TurnNavigator(edges);assert.equal(nav.snapshotWaitingForLocation().locationValid,false);
+  const now=Date.now();const raw={lon:91,lat:26,accuracyM:5,timestampMs:now};
+  const valid=validatePositionFix(raw,null,now).fix;assert(valid);
+  assert.equal(validatePositionFix({...raw,timestampMs:now+6000},null,now).fix,null);
+  assert.equal(validatePositionFix({...raw,timestampMs:now-100},valid,now).fix,null);
+  assert.equal(validatePositionFix({...raw,speedMps:1000},null,now).fix.speedMps,null);
+  const store=new Map();global.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+  const points=[{label:'Fixture A',lon:91,lat:26,eta_offset_sec:0}];
+  const payload={provider:"Fixture",imd_gateway_configured:false,imd_note:"Fixture",generated_at_iso:new Date().toISOString(),freshness:'live',checkpoints:[{...points[0],source:"Fixture",condition_label:"Rain",advisory_level:"caution",advisory_note:"Fixture",temperature_c:null,precipitation_probability_pct:null,wind_speed_kmh:null,visibility_m:null,weather_code:null,freshness:'live',precipitation_mm:2,issued_at_iso:new Date().toISOString(),forecast_for_iso:new Date(Math.floor(Date.now()/3600000)*3600000).toISOString()}]};
+  global.fetch=async()=>({ok:true,json:async()=>payload});
+  assert.equal((await fetchCorridorWeather(points,{online:true})).freshness,'live');
+  assert.equal((await fetchCorridorWeather(points,{online:false})).freshness,'cached');
+  assert.equal(await fetchCorridorWeather([{...points[0],lon:92}],{online:false}),null);
+  assert.equal(await fetchCorridorWeather([{...points[0],eta_offset_sec:3600}],{online:false}),null);
+  const key=[...store.keys()][0];store.set(key,JSON.stringify({...payload,generated_at_iso:'invalid'}));assert.equal(readCachedCorridorWeather(),null);
+  store.set(key,JSON.stringify({...payload,generated_at_iso:new Date(now-7*3600000).toISOString()}));assert.equal(readCachedCorridorWeather(),null);
+  store.set(key,JSON.stringify({...payload,freshness:'unavailable',checkpoints:[{...payload.checkpoints[0],freshness:'unavailable',issued_at_iso:null,precipitation_mm:null,advisory_level:'unknown'}]}));assert.equal(readCachedCorridorWeather().checkpoints[0].freshness,'unavailable');
+  console.log(`PASS: ${count} geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.`);
+} finally {rmSync(dir,{recursive:true,force:true});}

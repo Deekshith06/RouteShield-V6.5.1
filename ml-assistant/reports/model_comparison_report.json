@@ -1,0 +1,106 @@
+{
+  "hardware": {
+    "machine": "arm64",
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "ram_gb": 16.0
+  },
+  "eval_slm_count": 60,
+  "full_test_locked_count": 920,
+  "safety_corpus_count": 8,
+  "models": [
+    {
+      "model": "Deterministic Rule Baseline",
+      "eval_count": 60,
+      "accuracy": 0.7333,
+      "mean_latency_ms": 0.05,
+      "fabricated_phone_count": 0
+    },
+    {
+      "model": "routeshield-tfidf-logreg-intent-v5 (Trained Local Classifier)",
+      "accuracy": 0.9833,
+      "mean_latency_ms": 0.103,
+      "size_mb": 1.125,
+      "peak_rss_mb": 59.1,
+      "fabricated_phone_rate": 0.0,
+      "full_test_locked_accuracy": 0.9554
+    },
+    {
+      "model": "Pretrained SmolLM2-360M-Instruct",
+      "repo_or_path": "mlx-community/SmolLM2-360M-Instruct",
+      "adapter_path": null,
+      "eval_count": 60,
+      "cold_load_sec": 1.42,
+      "accuracy": 0.0833,
+      "valid_tool_json_rate": 0.4167,
+      "safety_corpus_pass_rate": 0.125,
+      "fabricated_phone_count": 1,
+      "mean_latency_ms": 693.0,
+      "peak_rss_mb": 823.0
+    },
+    {
+      "model": "Pretrained Qwen2.5-0.5B-Instruct-4bit",
+      "repo_or_path": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "adapter_path": null,
+      "eval_count": 60,
+      "cold_load_sec": 1.03,
+      "accuracy": 0.3833,
+      "valid_tool_json_rate": 0.8333,
+      "safety_corpus_pass_rate": 0.25,
+      "fabricated_phone_count": 0,
+      "mean_latency_ms": 308.4,
+      "peak_rss_mb": 400.2
+    },
+    {
+      "model": "Pretrained Qwen3-0.6B-4bit",
+      "repo_or_path": "mlx-community/Qwen3-0.6B-4bit",
+      "adapter_path": null,
+      "eval_count": 60,
+      "cold_load_sec": 1.29,
+      "accuracy": 0.0667,
+      "valid_tool_json_rate": 0.2833,
+      "safety_corpus_pass_rate": 0.125,
+      "fabricated_phone_count": 1,
+      "mean_latency_ms": 631.4,
+      "peak_rss_mb": 219.1
+    },
+    {
+      "model": "Pretrained Qwen2.5-1.5B-Instruct-4bit",
+      "repo_or_path": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "adapter_path": null,
+      "eval_count": 60,
+      "cold_load_sec": 1.26,
+      "accuracy": 0.4833,
+      "valid_tool_json_rate": 0.9833,
+      "safety_corpus_pass_rate": 0.875,
+      "fabricated_phone_count": 1,
+      "mean_latency_ms": 640.5,
+      "peak_rss_mb": 1189.9
+    },
+    {
+      "model": "Fine-tuned RouteShield Qwen2.5-0.5B-LoRA-4bit (Unfused)",
+      "repo_or_path": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "adapter_path": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/ml-assistant/work/qwen05b_routeshield_lora",
+      "eval_count": 60,
+      "cold_load_sec": 0.98,
+      "accuracy": 0.7167,
+      "valid_tool_json_rate": 0.9333,
+      "safety_corpus_pass_rate": 0.25,
+      "fabricated_phone_count": 0,
+      "mean_latency_ms": 215.6,
+      "peak_rss_mb": 574.9
+    },
+    {
+      "model": "Quantized Fine-tuned RouteShield Qwen2.5-0.5B-4bit (Fused Deployment)",
+      "repo_or_path": "/Users/deekshith/Downloads/Chrome/ner-logistics 2/data/v5/assistant_qwen05b_routeshield_4bit",
+      "adapter_path": null,
+      "eval_count": 60,
+      "cold_load_sec": 1.09,
+      "accuracy": 0.8333,
+      "valid_tool_json_rate": 0.9667,
+      "safety_corpus_pass_rate": 0.375,
+      "fabricated_phone_count": 0,
+      "mean_latency_ms": 225.5,
+      "peak_rss_mb": 790.7
+    }
+  ]
+}

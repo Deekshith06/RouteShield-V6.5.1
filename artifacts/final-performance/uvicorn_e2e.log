@@ -1,0 +1,551 @@
+INFO:     Started server process [66413]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62599 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "GET /api/v1/offline-graph?region=sikkim HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "GET /api/v1/offline-graph?region=meghalaya HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "GET /api/v1/offline-graph?region=ner-central-corridor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "GET /api/v1/offline-graph?region=ner-all HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62602 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62608 - "WebSocket /ws/telematics" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62607 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62615 - "GET /api/v1/system/metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62613 - "GET /api/v1/district-connectivity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62612 - "GET /api/v1/incidents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62616 - "GET /api/v1/landslides/historical HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62620 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62614 - "GET /api/v1/logistics/recommendations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62624 - "GET /api/v1/regions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62626 - "GET /api/v1/offline-tiles?region=ner-central-corridor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62628 - "GET /api/v1/offline-graph?region=ner-central-corridor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62638 - "GET /api/v1/tiles/7/97/54.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62622 - "GET /api/v1/roads?west=89.47590398575943&south=22.2424194121609&east=95.64409601424421&north=27.79473336244743 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62633 - "GET /api/v1/tiles/6/48/27.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62637 - "GET /api/v1/tiles/7/96/55.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62636 - "GET /api/v1/tiles/7/96/54.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62639 - "GET /api/v1/tiles/7/97/55.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62640 - "GET /api/v1/tiles/8/192/108.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62644 - "GET /api/v1/tiles/8/192/109.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62646 - "GET /api/v1/tiles/8/192/110.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62648 - "GET /api/v1/tiles/8/192/111.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62650 - "GET /api/v1/tiles/8/193/108.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62652 - "GET /api/v1/tiles/8/193/109.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62654 - "GET /api/v1/tiles/8/193/110.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62656 - "GET /api/v1/tiles/8/193/111.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62658 - "GET /api/v1/tiles/8/194/108.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62660 - "GET /api/v1/tiles/8/194/109.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62662 - "GET /api/v1/tiles/8/194/110.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62664 - "GET /api/v1/tiles/8/194/111.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62666 - "GET /api/v1/tiles/8/195/108.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62668 - "GET /api/v1/tiles/8/195/109.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62670 - "GET /api/v1/tiles/8/195/110.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62672 - "GET /api/v1/tiles/8/195/111.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62674 - "GET /api/v1/tiles/9/385/216.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62676 - "GET /api/v1/tiles/9/385/217.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62678 - "GET /api/v1/tiles/9/385/218.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62680 - "GET /api/v1/tiles/9/385/219.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62682 - "GET /api/v1/tiles/9/385/220.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62684 - "GET /api/v1/tiles/9/385/221.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62686 - "GET /api/v1/tiles/9/385/222.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62688 - "GET /api/v1/tiles/9/386/216.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62690 - "GET /api/v1/tiles/9/386/217.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62692 - "GET /api/v1/tiles/9/386/218.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62694 - "GET /api/v1/tiles/9/386/219.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62696 - "GET /api/v1/tiles/9/386/220.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62698 - "GET /api/v1/tiles/9/386/221.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62700 - "GET /api/v1/tiles/9/386/222.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62702 - "GET /api/v1/tiles/9/387/216.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62704 - "GET /api/v1/tiles/9/387/217.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62706 - "GET /api/v1/tiles/9/387/218.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62708 - "GET /api/v1/tiles/9/387/219.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62710 - "GET /api/v1/tiles/9/387/220.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62712 - "GET /api/v1/tiles/9/387/221.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62714 - "GET /api/v1/tiles/9/387/222.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "GET /api/v1/tiles/9/388/216.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62718 - "GET /api/v1/tiles/9/388/217.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62720 - "GET /api/v1/tiles/9/388/218.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62722 - "GET /api/v1/tiles/9/388/219.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62724 - "GET /api/v1/tiles/9/388/220.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62726 - "GET /api/v1/tiles/9/388/221.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62728 - "GET /api/v1/tiles/9/388/222.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62730 - "GET /api/v1/tiles/9/389/216.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /api/v1/tiles/9/389/217.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62734 - "GET /api/v1/tiles/9/389/218.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62736 - "GET /api/v1/tiles/9/389/219.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62738 - "GET /api/v1/tiles/9/389/220.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62740 - "GET /api/v1/tiles/9/389/221.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62742 - "GET /api/v1/tiles/9/389/222.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62744 - "GET /api/v1/tiles/9/390/216.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62746 - "GET /api/v1/tiles/9/390/217.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62748 - "GET /api/v1/tiles/9/390/218.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62750 - "GET /api/v1/tiles/9/390/219.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62752 - "GET /api/v1/tiles/9/390/220.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62754 - "GET /api/v1/tiles/9/390/221.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62756 - "GET /api/v1/tiles/9/390/222.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62758 - "GET /api/v1/tiles/10/770/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62760 - "GET /api/v1/tiles/10/770/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62762 - "GET /api/v1/tiles/10/770/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62764 - "GET /api/v1/tiles/10/770/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62766 - "GET /api/v1/tiles/10/770/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62768 - "GET /api/v1/tiles/10/770/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62770 - "GET /api/v1/tiles/10/770/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62772 - "GET /api/v1/tiles/10/770/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62774 - "GET /api/v1/tiles/10/770/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62776 - "GET /api/v1/tiles/10/770/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62778 - "GET /api/v1/tiles/10/770/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62780 - "GET /api/v1/tiles/10/770/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62782 - "GET /api/v1/tiles/10/771/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62784 - "GET /api/v1/tiles/10/771/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62786 - "GET /api/v1/tiles/10/771/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62788 - "GET /api/v1/tiles/10/771/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62790 - "GET /api/v1/tiles/10/771/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62792 - "GET /api/v1/tiles/10/771/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62794 - "GET /api/v1/tiles/10/771/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62796 - "GET /api/v1/tiles/10/771/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62798 - "GET /api/v1/tiles/10/771/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62800 - "GET /api/v1/tiles/10/771/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62802 - "GET /api/v1/tiles/10/771/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62804 - "GET /api/v1/tiles/10/771/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62806 - "GET /api/v1/tiles/10/772/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62808 - "GET /api/v1/tiles/10/772/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62810 - "GET /api/v1/tiles/10/772/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62812 - "GET /api/v1/tiles/10/772/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62814 - "GET /api/v1/tiles/10/772/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62816 - "GET /api/v1/tiles/10/772/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62818 - "GET /api/v1/tiles/10/772/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62820 - "GET /api/v1/tiles/10/772/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62822 - "GET /api/v1/tiles/10/772/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62824 - "GET /api/v1/tiles/10/772/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62826 - "GET /api/v1/tiles/10/772/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62828 - "GET /api/v1/tiles/10/772/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62830 - "GET /api/v1/tiles/10/773/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62832 - "GET /api/v1/tiles/10/773/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62834 - "GET /api/v1/tiles/10/773/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62836 - "GET /api/v1/tiles/10/773/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62838 - "GET /api/v1/tiles/10/773/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62840 - "GET /api/v1/tiles/10/773/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62842 - "GET /api/v1/tiles/10/773/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62844 - "GET /api/v1/tiles/10/773/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62846 - "GET /api/v1/tiles/10/773/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62848 - "GET /api/v1/tiles/10/773/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62850 - "GET /api/v1/tiles/10/773/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62853 - "GET /api/v1/tiles/10/773/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62854 - "GET /api/v1/tiles/10/774/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62856 - "GET /api/v1/tiles/10/774/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62858 - "GET /api/v1/tiles/10/774/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62860 - "GET /api/v1/tiles/10/774/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62862 - "GET /api/v1/tiles/10/774/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62864 - "GET /api/v1/tiles/10/774/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62866 - "GET /api/v1/tiles/10/774/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62868 - "GET /api/v1/tiles/10/774/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62870 - "GET /api/v1/tiles/10/774/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62872 - "GET /api/v1/tiles/10/774/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62874 - "GET /api/v1/tiles/10/774/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62876 - "GET /api/v1/tiles/10/774/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62878 - "GET /api/v1/tiles/10/775/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62880 - "GET /api/v1/tiles/10/775/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62882 - "GET /api/v1/tiles/10/775/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62884 - "GET /api/v1/tiles/10/775/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62886 - "GET /api/v1/tiles/10/775/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62888 - "GET /api/v1/tiles/10/775/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62890 - "GET /api/v1/tiles/10/775/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62892 - "GET /api/v1/tiles/10/775/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62894 - "GET /api/v1/tiles/10/775/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62896 - "GET /api/v1/tiles/10/775/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62898 - "GET /api/v1/tiles/10/775/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62900 - "GET /api/v1/tiles/10/775/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62902 - "GET /api/v1/tiles/10/776/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62904 - "GET /api/v1/tiles/10/776/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62906 - "GET /api/v1/tiles/10/776/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62908 - "GET /api/v1/tiles/10/776/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62910 - "GET /api/v1/tiles/10/776/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62912 - "GET /api/v1/tiles/10/776/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62914 - "GET /api/v1/tiles/10/776/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62916 - "GET /api/v1/tiles/10/776/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62918 - "GET /api/v1/tiles/10/776/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62920 - "GET /api/v1/tiles/10/776/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62922 - "GET /api/v1/tiles/10/776/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62924 - "GET /api/v1/tiles/10/776/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62926 - "GET /api/v1/tiles/10/777/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62928 - "GET /api/v1/tiles/10/777/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62930 - "GET /api/v1/tiles/10/777/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62932 - "GET /api/v1/tiles/10/777/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62934 - "GET /api/v1/tiles/10/777/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62936 - "GET /api/v1/tiles/10/777/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62938 - "GET /api/v1/tiles/10/777/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62940 - "GET /api/v1/tiles/10/777/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62942 - "GET /api/v1/tiles/10/777/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62944 - "GET /api/v1/tiles/10/777/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62946 - "GET /api/v1/tiles/10/777/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62948 - "GET /api/v1/tiles/10/777/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62950 - "GET /api/v1/tiles/10/778/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62952 - "GET /api/v1/tiles/10/778/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62954 - "GET /api/v1/tiles/10/778/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62956 - "GET /api/v1/tiles/10/778/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62958 - "GET /api/v1/tiles/10/778/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62960 - "GET /api/v1/tiles/10/778/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62962 - "GET /api/v1/tiles/10/778/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62964 - "GET /api/v1/tiles/10/778/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62966 - "GET /api/v1/tiles/10/778/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62968 - "GET /api/v1/tiles/10/778/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62970 - "GET /api/v1/tiles/10/778/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62972 - "GET /api/v1/tiles/10/778/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62974 - "GET /api/v1/tiles/10/779/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62976 - "GET /api/v1/tiles/10/779/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62978 - "GET /api/v1/tiles/10/779/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62980 - "GET /api/v1/tiles/10/779/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62982 - "GET /api/v1/tiles/10/779/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62984 - "GET /api/v1/tiles/10/779/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62986 - "GET /api/v1/tiles/10/779/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62988 - "GET /api/v1/tiles/10/779/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62990 - "GET /api/v1/tiles/10/779/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62992 - "GET /api/v1/tiles/10/779/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62994 - "GET /api/v1/tiles/10/779/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62996 - "GET /api/v1/tiles/10/779/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62998 - "GET /api/v1/tiles/10/780/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63000 - "GET /api/v1/tiles/10/780/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63002 - "GET /api/v1/tiles/10/780/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63004 - "GET /api/v1/tiles/10/780/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63006 - "GET /api/v1/tiles/10/780/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63008 - "GET /api/v1/tiles/10/780/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63010 - "GET /api/v1/tiles/10/780/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63012 - "GET /api/v1/tiles/10/780/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63014 - "GET /api/v1/tiles/10/780/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63016 - "GET /api/v1/tiles/10/780/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63018 - "GET /api/v1/tiles/10/780/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63020 - "GET /api/v1/tiles/10/780/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63022 - "GET /api/v1/tiles/10/781/433.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63024 - "GET /api/v1/tiles/10/781/434.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63026 - "GET /api/v1/tiles/10/781/435.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63028 - "GET /api/v1/tiles/10/781/436.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63030 - "GET /api/v1/tiles/10/781/437.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63032 - "GET /api/v1/tiles/10/781/438.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63034 - "GET /api/v1/tiles/10/781/439.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63036 - "GET /api/v1/tiles/10/781/440.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63038 - "GET /api/v1/tiles/10/781/441.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63040 - "GET /api/v1/tiles/10/781/442.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63042 - "GET /api/v1/tiles/10/781/443.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63044 - "GET /api/v1/tiles/10/781/444.pbf?generation=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63053 - "GET /api/v1/offline-graph?region=ner-central-corridor HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63054 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63055 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63056 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63057 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63058 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63059 - "POST /api/v1/route HTTP/1.1" 200 OK
+Failed to restore the pool connection floor; retrying
+Traceback (most recent call last):
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 564, in _maintain_min_size
+    await holder.connect()
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1173, in __connect_addr
+    await connected
+asyncpg.exceptions.CannotConnectNowError: the database system is shutting down
+INFO:     127.0.0.1:63064 - "GET /api/v1/status HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+  + Exception Group Traceback (most recent call last):
+  |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_utils.py", line 104, in create_collapsing_task_group
+  |     async with anyio.create_task_group() as tg:
+  |                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 871, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 422, in run_asgi
+    |     result = await app(  # type: ignore[func-returns-value]
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    |     return await self.app(scope, receive, send)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    |     await super().__call__(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    |     raise exc
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 251, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 241, in guard_incident_write
+    |     return await call_next(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 213, in security_and_rate_limit_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    |     raise app_exc from app_exc.__cause__ or app_exc.__context__
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 79, in __call__
+    |     await responder(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 104, in __call__
+    |     await self.app(scope, receive, self.send_with_compression)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2929, in app
+    |     await route.handle(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1375, in handle
+    |     await super().handle(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    |     await self.app(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 175, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 161, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 762, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 381, in run_endpoint_function
+    |     return await dependant.call(**values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 314, in status
+    |     row = await state.pool.fetchrow("""
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 776, in fetchrow
+    |     async with self.acquire() as con:
+    |                ^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 1182, in __aenter__
+    |     self.connection = await self.pool._acquire(self.timeout)
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 1014, in _acquire
+    |     return await _acquire_impl()
+    |            ^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 998, in _acquire_impl
+    |     proxy = await ch.acquire()  # type: PoolConnectionProxy
+    |             ^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 189, in acquire
+    |     await self.connect()
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 172, in connect
+    |     con = await self._pool._get_new_connection()
+    |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+    |     con = await self._connect(
+    |           ^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    |     return await connect_utils._connect(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+    |     raise last_error or exceptions.TargetServerAttributeNotMatched(
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    |     conn = await _connect_addr(
+    |            ^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    |     return await __connect_addr(params, True, *args)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1162, in __connect_addr
+    |     tr, pr = await connector
+    |              ^^^^^^^^^^^^^^^
+    |   File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1004, in _create_ssl_connection
+    |     do_ssl_upgrade = await pr.on_data
+    |                      ^^^^^^^^^^^^^^^^
+    | ConnectionError: unexpected connection_lost() call
+    +------------------------------------
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 251, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 241, in guard_incident_write
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 213, in security_and_rate_limit_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 79, in __call__
+    await responder(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/gzip.py", line 104, in __call__
+    await self.app(scope, receive, self.send_with_compression)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 2929, in app
+    await route.handle(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 1375, in handle
+    await super().handle(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/routing.py", line 289, in handle
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 175, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 161, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 762, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/routing.py", line 381, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 314, in status
+    row = await state.pool.fetchrow("""
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 776, in fetchrow
+    async with self.acquire() as con:
+               ^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 1182, in __aenter__
+    self.connection = await self.pool._acquire(self.timeout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 1014, in _acquire
+    return await _acquire_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 998, in _acquire_impl
+    proxy = await ch.acquire()  # type: PoolConnectionProxy
+            ^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 189, in acquire
+    await self.connect()
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 172, in connect
+    con = await self._pool._get_new_connection()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/pool.py", line 655, in _get_new_connection
+    con = await self._connect(
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connection.py", line 2498, in connect
+    return await connect_utils._connect(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1307, in _connect
+    raise last_error or exceptions.TargetServerAttributeNotMatched(
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1278, in _connect
+    conn = await _connect_addr(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1092, in _connect_addr
+    return await __connect_addr(params, True, *args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1162, in __connect_addr
+    tr, pr = await connector
+             ^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/asyncpg/connect_utils.py", line 1004, in _create_ssl_connection
+    do_ssl_upgrade = await pr.on_data
+                     ^^^^^^^^^^^^^^^^
+ConnectionError: unexpected connection_lost() call
+INFO:     127.0.0.1:63066 - "GET /api/v1/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63068 - "POST /api/v1/route HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+ERROR:    Cancel 1 running task(s), timeout graceful shutdown exceeded
+INFO:     Waiting for application shutdown.
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 422, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/applications.py", line 1224, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 151, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/ner/main.py", line 251, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 204, in __call__
+    await response(scope, wrapped_receive, send)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 251, in __call__
+    await send({"type": "http.response.body", "body": b"", "more_body": False})
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 161, in _send
+    await send(message)
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 465, in send
+    await self.flow.drain()  # pragma: full coverage
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/deekshith/Downloads/Chrome/ner-logistics 2/backend/.venv/lib/python3.12/site-packages/uvicorn/protocols/http/flow_control.py", line 19, in drain
+    await self._is_writable_event.wait()  # pragma: full coverage
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.14/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError: Task cancelled, timeout graceful shutdown exceeded
+INFO:     Application shutdown complete.
+INFO:     Finished server process [66413]

@@ -1,0 +1,1082 @@
+--- V63/CHANGELOG.md
++++ V64/CHANGELOG.md
+@@ -132,3 +132,6 @@
+ ## 6.2.1 — Local verification and corrective source candidate
+ 
+ See `docs/V621_FIVE_PASS_AUDIT.md`. Five repeated available checks passed; full integration and public release remain blocked.
++
++## 6.4.0 — scoped remediation candidate
++See docs/V64_REMEDIATION_AND_PROOF.md. No public-release qualification.
+--- V63/README.md
++++ V64/README.md
+@@ -74,3 +74,6 @@
+ See [`docs/DEPLOYMENT_PUBLIC.md`](file:///Users/deekshith/Downloads/Chrome/ner-logistics%202/docs/DEPLOYMENT_PUBLIC.md) for HTTPS/firewall rules, [`docs/OBSERVABILITY_AND_SLOS.md`](file:///Users/deekshith/Downloads/Chrome/ner-logistics%202/docs/OBSERVABILITY_AND_SLOS.md) for monitoring & backup restore verification (`scripts/backup_and_restore.sh`), and [`DATA_LICENSES.md`](file:///Users/deekshith/Downloads/Chrome/ner-logistics%202/DATA_LICENSES.md) before commercial deployment (Open-Meteo requires a commercial subscription for commercial traffic).
+ 
+ **6.2.1 local verification:** See [five-pass audit](docs/V621_FIVE_PASS_AUDIT.md). This source candidate is not public-qualified.
++
++### V6.4 candidate verification
++Run `bash scripts/verify_v64_local.sh` for scoped checks. Full resource and runtime gates remain blocked; see [V6.4 evidence and limitations](docs/V64_REMEDIATION_AND_PROOF.md).
+--- V63/backend/ner/contracts.py
++++ V64/backend/ner/contracts.py
+@@ -183,7 +183,7 @@
+     model_loaded: bool
+     scenario_available: bool
+     hubs: dict[str, Coordinate]
+-    backend_version: str = "6.3.0"
++    backend_version: str = "6.4.0"
+ 
+ 
+ class OfflineTileManifest(Contract):
+--- V63/backend/ner/main.py
++++ V64/backend/ner/main.py
+@@ -452,7 +452,7 @@
+     return NetworkStatus(**values, hubs=HUBS, risk_alert=RISK_ALERT,
+                          model_loaded=state.model is not None, weather_fresh=wetness > 0,
+                          scenario_available=state.model is not None and wetness > 0 and mismatches == 0,
+-                         backend_version="6.3.0")
++                         backend_version="6.4.0")
+ 
+ 
+ def scenario_model(state: Runtime, snapshot: Snapshot) -> tuple[Any, str]:
+--- V63/backend/ner/weather_service.py
++++ V64/backend/ner/weather_service.py
+@@ -4,7 +4,7 @@
+ 
+ import logging
+ from datetime import UTC, datetime, timedelta
+-from math import isfinite
++from math import isfinite, radians, sin, cos, asin, sqrt
+ from threading import Lock
+ from time import monotonic
+ from typing import Any
+@@ -27,6 +27,7 @@
+     51: "Light drizzle",
+     53: "Moderate drizzle",
+     55: "Dense drizzle",
++    56: "Light freezing drizzle", 57: "Dense freezing drizzle",
+     61: "Slight rain",
+     63: "Moderate rain",
+     65: "Heavy rain",
+@@ -35,9 +36,11 @@
+     71: "Slight snow",
+     73: "Moderate snow",
+     75: "Heavy snow",
++    77: "Snow grains",
+     80: "Slight rain showers",
+     81: "Moderate rain showers",
+     82: "Violent rain showers",
++    85: "Slight snow showers", 86: "Heavy snow showers",
+     95: "Thunderstorm",
+     96: "Thunderstorm with slight hail",
+     99: "Thunderstorm with heavy hail",
+@@ -47,12 +50,29 @@
+ _WEATHER_CACHE: dict[tuple[float, float, int], tuple[float, datetime, dict[str, Any]]] = {}
+ 
+ 
+-def _advisory_level(rain_mm: float, prob_pct: float | None, wind_kmh: float | None, vis_m: float | None, code: int | None) -> tuple[str, str]:
+-    if (code is not None and code >= 82) or rain_mm >= 12.0 or (vis_m is not None and vis_m < 400):
+-        return ("severe", "Heavy rain / low visibility advisory; do not treat unverified slopes as closed, check local alerts.")
+-    if rain_mm >= 3.0 or (prob_pct is not None and prob_pct >= 65) or (wind_kmh is not None and wind_kmh >= 45) or (vis_m is not None and vis_m < 1200):
+-        return ("caution", "Wet road / mountain corridor caution around expected arrival hour.")
+-    return ("clear", "No significant precipitation advisory at expected arrival window.")
++def _advisory_level(rain_mm: float | None, prob_pct: float | None, wind_kmh: float | None, vis_m: float | None, code: int | None) -> tuple[str, str]:
++    if code in {82, 95, 96, 99} or (rain_mm is not None and rain_mm >= 12) or (vis_m is not None and vis_m < 400) or (wind_kmh is not None and wind_kmh >= 75):
++        return ("severe", "Severe forecast conditions; check local warnings. This is not verified road closure information.")
++    if (rain_mm is not None and rain_mm >= 3) or (prob_pct is not None and prob_pct >= 65) or (wind_kmh is not None and wind_kmh >= 45) or (vis_m is not None and vis_m < 1200) or code in {56,57,65,66,67,75,86}:
++        return ("caution", "Adverse forecast conditions around expected arrival hour; check local warnings.")
++    if any(v is None for v in (rain_mm, prob_pct, wind_kmh, vis_m, code)):
++        return ("unknown", "Incomplete forecast; missing measurements do not establish safe conditions.")
++    return ("clear", "No threshold exceeded in available forecast metrics; not a road safety guarantee.")
++
++
++def _provider_coordinates_match(rec: Any, cp: dict[str, Any]) -> bool:
++    # Conservative 25 km maximum grid displacement for the configured provider.
++    # Reject coarser or unexpected grids rather than mislabeling their weather.
++    if not isinstance(rec, dict):
++        return False
++    lat, lon = rec.get("latitude"), rec.get("longitude")
++    if any(type(v) not in (int, float) or not isfinite(v) for v in (lat, lon)):
++        return False
++    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
++        return False
++    a, b = radians(cp["lat"]), radians(lat)
++    h = sin((a-b)/2)**2 + cos(a)*cos(b)*sin(radians(lon-cp["lon"])/2)**2
++    return 6371*2*asin(min(1, sqrt(max(0,h)))) <= 25
+ 
+ 
+ def _select_hour_index(times_iso: list[str], target_dt: datetime) -> int | None:
+@@ -148,6 +168,9 @@
+                     raise ValueError(f"Expected {len(pending)} weather records, got {len(records)}")
+ 
+                 for (orig_idx, cp, target_dt, key), rec in zip(pending, records, strict=True):
++                    if not _provider_coordinates_match(rec, cp):
++                        results[orig_idx] = _build_unavailable(cp["label"], cp["lon"], cp["lat"], cp["eta_offset_sec"], target_dt, "provider coordinates missing or mismatched")
++                        continue
+                     hourly = rec.get("hourly") if isinstance(rec, dict) else None
+                     times = hourly.get("time") if isinstance(hourly, dict) else None
+                     if not isinstance(times, list) or not times:
+@@ -157,28 +180,25 @@
+                     if h_idx is None:
+                         results[orig_idx] = _build_unavailable(cp["label"], cp["lon"], cp["lat"], cp["eta_offset_sec"], target_dt, "forecast hour unavailable")
+                         continue
+-                    def _pick(field: str) -> float | None:
++                    def _pick(field: str, low: float, high: float) -> float | None:
+                         arr = hourly.get(field)
+-                        if isinstance(arr, list) and h_idx < len(arr) and arr[h_idx] is not None:
+-                            try:
+-                                value = float(arr[h_idx])
+-                                return value if isfinite(value) else None
+-                            except (ValueError, TypeError):
+-                                return None
++                        if isinstance(arr, list) and h_idx < len(arr):
++                            value = arr[h_idx]
++                            if type(value) in (int, float) and isfinite(value) and low <= value <= high:
++                                return float(value)
+                         return None
+ 
+-                    temp_c = _pick("temperature_2m")
+-                    rain_mm = _pick("precipitation")
+-                    prob_pct = _pick("precipitation_probability")
+-                    wind_kmh = _pick("wind_speed_10m")
+-                    vis_m = _pick("visibility")
+-                    w_code_f = _pick("weather_code")
+-                    w_code = int(w_code_f) if w_code_f is not None else None
+-                    if rain_mm is None or rain_mm < 0:
+-                        rain_mm = None
+-                        adv_lvl, adv_note = "unknown", "Precipitation data unavailable; check local warnings."
+-                    else:
+-                        adv_lvl, adv_note = _advisory_level(rain_mm, prob_pct, wind_kmh, vis_m, w_code)
++                    temp_c = _pick("temperature_2m", -100, 100)
++                    rain_mm = _pick("precipitation", 0, 10000)
++                    prob_pct = _pick("precipitation_probability", 0, 100)
++                    wind_kmh = _pick("wind_speed_10m", 0, 1000)
++                    vis_m = _pick("visibility", 0, 1000000)
++                    w_code_f = _pick("weather_code", 0, 99)
++                    w_code = int(w_code_f) if w_code_f in WMO_WEATHER_LABELS else None
++                    adv_lvl, adv_note = _advisory_level(rain_mm, prob_pct, wind_kmh, vis_m, w_code)
++                    if all(v is None for v in (temp_c,rain_mm,prob_pct,wind_kmh,vis_m,w_code)):
++                        results[orig_idx] = _build_unavailable(cp["label"], cp["lon"], cp["lat"], cp["eta_offset_sec"], target_dt, "no valid measurements")
++                        continue
+ 
+                     item = {
+                         "label": cp["label"],
+@@ -188,7 +208,7 @@
+                         "forecast_for_iso": target_dt.isoformat(),
+                         "issued_at_iso": now_dt.isoformat(),
+                         "freshness": "live",
+-                        "source": "Open-Meteo (CC BY 4.0)",
++                        "source": f"Open-Meteo (CC BY 4.0), grid {rec['latitude']:.4f}, {rec['longitude']:.4f}",
+                         "temperature_c": round(temp_c, 1) if temp_c is not None else None,
+                         "precipitation_mm": round(rain_mm, 2) if rain_mm is not None else None,
+                         "precipitation_probability_pct": round(prob_pct) if prob_pct is not None else None,
+--- V63/backend/tests/test_v6_weather_junctions_imagery.py
++++ V64/backend/tests/test_v6_weather_junctions_imagery.py
+@@ -51,6 +51,8 @@
+         },
+     ]
+ 
++    mock_records[0].update(latitude=26.1445,longitude=91.7458)
++    mock_records[1].update(latitude=25.5788,longitude=91.8933)
+     calls = {"count": 0}
+ 
+     class _FakeResp:
+--- V63/frontend/src/AppContext.tsx
++++ V64/frontend/src/AppContext.tsx
+@@ -97,6 +97,7 @@
+   fetchCorridorWeather,
+   loadCachedImagery,
+   loadCachedJunctions,
++  junctionCacheStatus,
+   syncOfflineJunctionsAndImagery,
+   type CorridorImageryRecord,
+   type CorridorWeatherResponse,
+@@ -261,6 +262,7 @@
+   corridorWeather: CorridorWeatherResponse | null
+   weatherLoading: boolean
+   refreshCorridorWeather: (force?: boolean) => Promise<void>
++  junctionStatus: ReturnType<typeof junctionCacheStatus>
+   offlineJunctions: JunctionControlRecord[]
+   offlineImagery: CorridorImageryRecord[]
+ 
+@@ -415,6 +417,7 @@
+ 
+   const [corridorWeather, setCorridorWeather] = useState<CorridorWeatherResponse | null>(null)
+   const [weatherLoading, setWeatherLoading] = useState(false)
++  const [junctionStatus, setJunctionStatus] = useState(junctionCacheStatus)
+   const [offlineJunctions, setOfflineJunctions] = useState<JunctionControlRecord[]>(() => loadCachedJunctions())
+   const [offlineImagery, setOfflineImagery] = useState<CorridorImageryRecord[]>(() => loadCachedImagery())
+ 
+@@ -680,18 +683,30 @@
+   const [matchedState, setMatchedState] = useState<MatchedState | null>(null)
+   const [tunnelTestActive, setTunnelTestActive] = useState(false)
+ 
+-  const [origin, setOrigin] = useState<Hub>('Guwahati')
+-  const [destination, setDestination] = useState<Hub>('Imphal')
+-  const [aversion, setAversion] = useState<Aversion>('balanced')
+-  const [routingMode, setRoutingMode] = useState<RoutingMode>('risk_weighted')
+-  const [selectedRouteKey, setSelectedRouteKey] = useState<'fastest' | 'detour'>('detour')
+-  const [weightT, setWeightT] = useState('')
+-  const [heightM, setHeightM] = useState('')
++  const routeRequestGeneration = useRef(0)
++  const pendingManualRoute = useRef<number | null>(null)
++  const [navigationEdges, setNavigationEdges] = useState<OfflineEdge[]>([])
++  const [origin, setOriginState] = useState<Hub>('Guwahati')
++  const [destination, setDestinationState] = useState<Hub>('Imphal')
++  const [aversion, setAversionState] = useState<Aversion>('balanced')
++  const [routingMode, setRoutingModeState] = useState<RoutingMode>('risk_weighted')
++  const [selectedRouteKey, setSelectedRouteKeyState] = useState<'fastest' | 'detour'>('detour')
++  const selectedRouteRef = useRef<'fastest' | 'detour'>('detour')
++  const [weightT, setWeightTState] = useState('')
++  const [heightM, setHeightMState] = useState('')
+   const [scenario, setScenario] = useState(false)
+   const [rain, setRain] = useState(110)
+ 
++  const setOrigin = useCallback((h: Hub) => { if (navigatingRef.current) return; routeRequestGeneration.current++; setOriginState(h); setOfflineRoute(null); setCustomDestCoords(null); setCustomDestLabel(null); setWaypoints([]); waypointsRef.current=[]; setActiveStopLabel(null) }, [])
++  const setDestination = useCallback((h: Hub) => { if (navigatingRef.current) return; routeRequestGeneration.current++; setDestinationState(h); setOfflineRoute(null); setCustomDestCoords(null); setCustomDestLabel(null); setWaypoints([]); waypointsRef.current=[]; setActiveStopLabel(null) }, [])
++  const setSelectedRouteKey = useCallback((key: 'fastest' | 'detour') => { if (navigatingRef.current) return; routeRequestGeneration.current++; selectedRouteRef.current=key; setSelectedRouteKeyState(key) }, [])
++  const setAversion = useCallback((value: Aversion) => { if (navigatingRef.current) return; routeRequestGeneration.current++; setAversionState(value) }, [])
++  const setRoutingMode = useCallback((value: RoutingMode) => { if (navigatingRef.current) return; routeRequestGeneration.current++; setRoutingModeState(value) }, [])
++  const setWeightT = useCallback((value: string) => { if (navigatingRef.current) return; routeRequestGeneration.current++; setWeightTState(value) }, [])
++  const setHeightM = useCallback((value: string) => { if (navigatingRef.current) return; routeRequestGeneration.current++; setHeightMState(value) }, [])
+   const routeRevRef = useRef(1)
+   const lastRerouteAtRef = useRef(0)
++  useEffect(() => { routeRequestGeneration.current++; pendingManualRoute.current = null }, [authSession?.access_token])
+ 
+   const refreshPlacesIndex = useCallback(async () => {
+     setPlacesStatus((prev) => (prev === 'ready' ? 'ready' : 'loading'))
+@@ -779,6 +794,7 @@
+           vehicleWeightT,
+           vehicleHeightM,
+         })
++        if (!leg.detour.edges.length || !leg.fastest.edges.length) throw new Error(`No eligible route for leg ${i + 1}`)
+         if (!firstRes) firstRes = leg
+         lastRes = leg
+         combinedDetourEdges.push(...leg.detour.edges)
+@@ -815,6 +831,7 @@
+       nav.setStepLandmarks(attachVerifiedLandmarksToSteps(nav.getSteps(), placesIndex.getAll()))
+       nav.attachJunctionAndImageryMetadata(offlineJunctions, offlineImagery)
+       navigatorRef.current = nav
++      if (navigatingRef.current) setNavigationEdges(edges)
+       setSteps([...nav.getSteps()])
+       setNavProgress(
+         liveFix && liveFix.quality !== 'stale' && liveFix.quality !== 'invalid' && liveFix.quality !== 'poor' && Date.now() - liveFix.timestampMs <= 20_000
+@@ -879,7 +896,7 @@
+         setNavProgress(prog)
+ 
+         // Automatic local offline rerouting upon confirmed OFF_ROUTE deviation (preserving active waypoints)
+-        if (prog?.offRoute && !degraded && idx && Date.now() - lastRerouteAtRef.current > 6000) {
++        if (prog?.offRoute && !degraded && idx && pendingManualRoute.current === null && Date.now() - lastRerouteAtRef.current > 6000) {
+           lastRerouteAtRef.current = Date.now()
+           navigatorRef.current.setExternalState('RECALCULATING')
+           const targetPt =
+@@ -891,11 +908,12 @@
+             targetPt,
+           ]
+           const previousNavigator = navigatorRef.current
++          const generation = ++routeRequestGeneration.current
+           void computeMultiLegRoute(pts)
+             .then((rerouted) => {
+-              if (!rerouted || navigatorRef.current !== previousNavigator || previousNavigator?.getState() === 'STOPPED' || previousNavigator?.getState() === 'PAUSED') return
++              if (generation !== routeRequestGeneration.current || !rerouted || navigatorRef.current !== previousNavigator || previousNavigator?.getState() === 'STOPPED' || previousNavigator?.getState() === 'PAUSED') return
+               setOfflineRoute(rerouted)
+-              buildConfiguredNavigator(rerouted.detour.edges, {
++              buildConfiguredNavigator(rerouted[selectedRouteRef.current].edges, {
+                 lon: effLon,
+                 lat: effLat,
+                 accuracyM: effAcc,
+@@ -909,7 +927,7 @@
+               })
+             })
+             .catch(() => {
+-              if (navigatorRef.current === previousNavigator && previousNavigator?.getState() === 'RECALCULATING') previousNavigator.setExternalState('OFF_ROUTE')
++              if (generation === routeRequestGeneration.current && navigatorRef.current === previousNavigator && previousNavigator?.getState() === 'RECALCULATING') previousNavigator.setExternalState('OFF_ROUTE')
+             })
+         }
+       }
+@@ -962,6 +980,11 @@
+ 
+   // Stop live tracking cleanly on logout or revoked location permission
+   const logout = useCallback(async () => {
++    routeRequestGeneration.current++
++    pendingManualRoute.current = null
++    navigatingRef.current = false
++    navigatorRef.current?.setExternalState('STOPPED')
++    setNavigating(false)
+     gpsController.stop()
+     setFollowLocation(false)
+     if (authSession) {
+@@ -1353,6 +1376,7 @@
+   }, [activatePack, checkReadiness, refreshPacks, refreshPlacesIndex])
+ 
+   const activeRouteEdges = useMemo<OfflineEdge[]>(() => {
++    if (navigating && navigationEdges.length) return navigationEdges
+     if (offlineRoute && offlineRoute.detour.edges.length > 0) {
+       return selectedRouteKey === 'fastest' ? offlineRoute.fastest.edges : offlineRoute.detour.edges
+     }
+@@ -1361,7 +1385,7 @@
+       return geojsonFeaturesToOfflineEdges(sel.geojson.features)
+     }
+     return []
+-  }, [offlineRoute, route, selectedRouteKey])
++  }, [offlineRoute, route, selectedRouteKey, navigating, navigationEdges])
+ 
+   // Sync offline junctions & licensed imagery when backend connectivity is available
+   useEffect(() => {
+@@ -1370,6 +1394,7 @@
+     const refresh = () => void syncOfflineJunctionsAndImagery(controller.signal).then(({ junctions, imagery }) => {
+       if (controller.signal.aborted) return
+       setOfflineJunctions(junctions)
++      setJunctionStatus(junctionCacheStatus())
+       setOfflineImagery(imagery)
+     })
+     refresh()
+@@ -1504,112 +1529,79 @@
+ 
+   const computeActiveOfflineRoute = useCallback(
+     async (fromHub = origin, toHub = destination) => {
++      if (navigatingRef.current) { setOfflineRouteError('Stop live navigation before replacing the planned route.'); return }
++      const generation = ++routeRequestGeneration.current
+       setOfflineRouteError(null)
+-      setCustomDestCoords(null)
+-      setCustomDestLabel(null)
+-      setActiveStopLabel(null)
+-      setWaypoints([])
+-      if (!loadedRegion) {
+-        setOfflineRouteError('No offline region package loaded. Download and load an offline map first.')
+-        return
+-      }
+-      const o = hubs[fromHub]
+-      const d = hubs[toHub]
++      if (!loadedRegion) { setOfflineRouteError('No offline region package loaded. Download and load an offline map first.'); return }
++      const o = hubs[fromHub], d = hubs[toHub]
++      pendingManualRoute.current = generation
+       try {
+-        const wNum = Number(weightT)
+-        const hNum = Number(heightM)
+-        const res = await routingWorkerClient.computeRoute({
+-          origin: { lon: o[0], lat: o[1] },
+-          destination: { lon: d[0], lat: d[1] },
+-          mode: routingMode,
+-          riskAversion: aversion,
+-          vehicleWeightT: Number.isFinite(wNum) && wNum > 0 ? wNum : null,
+-          vehicleHeightM: Number.isFinite(hNum) && hNum > 0 ? hNum : null,
+-        })
++        const res = await computeMultiLegRoute([{lon:o[0],lat:o[1]},{lon:d[0],lat:d[1]}])
++        if (generation !== routeRequestGeneration.current) return
++        if (!res?.[selectedRouteRef.current].edges.length) throw new Error('No eligible route found')
++        buildConfiguredNavigator(res[selectedRouteRef.current].edges, null)
++        setOriginState(fromHub); setDestinationState(toHub)
++        setCustomDestCoords(null); setCustomDestLabel(null); setActiveStopLabel(null); setWaypoints([]); waypointsRef.current=[]
+         setOfflineRoute(res)
+-        buildConfiguredNavigator(res.detour.edges, gpsState.latestFix)
+       } catch (err) {
+-        setOfflineRoute(null)
+-        setOfflineRouteError(err instanceof Error ? err.message : 'Offline route failed')
+-      }
++        if (generation === routeRequestGeneration.current) setOfflineRouteError(err instanceof Error ? err.message : 'Offline route failed')
++      } finally { if (pendingManualRoute.current === generation) pendingManualRoute.current = null }
+     },
+-    [aversion, buildConfiguredNavigator, destination, gpsState.latestFix, heightM, loadedRegion, origin, routingMode, routingWorkerClient, weightT],
++    [buildConfiguredNavigator, computeMultiLegRoute, destination, loadedRegion, origin],
+   )
+ 
+   const routeToCoordinates = useCallback(
+     async (targetPos: { lon: number; lat: number }, label: string, modeOverride?: RoutingMode, confirmed = false) => {
+-      if (navigating && !confirmed) {
++      if (navigatingRef.current && !confirmed) {
+         setPendingRouteReplace({ kind: 'navigate', label, lon: targetPos.lon, lat: targetPos.lat, mode: modeOverride })
+         return
+       }
+-      const startPos = gpsState.latestFix
+-        ? { lon: gpsState.latestFix.lon, lat: gpsState.latestFix.lat }
+-        : { lon: hubs[origin][0], lat: hubs[origin][1] }
++      const generation = ++routeRequestGeneration.current
++      const fix = gpsController.snapshot().latestFix
++      const startPos = fix && !['stale','invalid','poor'].includes(fix.quality) && Date.now()-fix.timestampMs <= 20000
++        ? {lon:fix.lon,lat:fix.lat} : {lon:hubs[origin][0],lat:hubs[origin][1]}
+       const useMode = modeOverride ?? routingMode
+-      setCustomDestCoords(targetPos)
+-      setCustomDestLabel(label)
+-      setWaypoints([])
+-      setRoutingMode(useMode)
+       setOfflineRouteError(null)
+-      if (loadedRegion) {
+-        try {
+-          const res = await routingWorkerClient.computeRoute({
+-            origin: startPos,
+-            destination: targetPos,
+-            mode: useMode,
+-            riskAversion: aversion,
+-          })
+-          setOfflineRoute(res)
+-          buildConfiguredNavigator(res.detour.edges, gpsState.latestFix)
+-          navigate('directions')
+-          return
+-        } catch (err) {
+-          setOfflineRouteError(err instanceof Error ? err.message : 'Detour route unavailable')
+-        }
+-      }
+-      navigate('directions')
++      if (!loadedRegion) { setOfflineRouteError('Install a routing package before routing to this facility.'); navigate('directions'); return }
++      pendingManualRoute.current = generation
++      try {
++        const res=await computeMultiLegRoute([startPos,targetPos],{mode:useMode})
++        if (generation !== routeRequestGeneration.current) return
++        if (!res?.[selectedRouteRef.current].edges.length) throw new Error('No eligible route found')
++        buildConfiguredNavigator(res[selectedRouteRef.current].edges, navigatingRef.current ? gpsController.snapshot().latestFix : null)
++        setCustomDestCoords(targetPos); setCustomDestLabel(label); setActiveStopLabel(null); setWaypoints([]); waypointsRef.current=[]
++        setRoutingModeState(useMode); setOfflineRoute(res); navigate('directions')
++      } catch (err) { if (generation === routeRequestGeneration.current) setOfflineRouteError(err instanceof Error ? err.message : 'Facility route unavailable') } finally { if (pendingManualRoute.current === generation) pendingManualRoute.current = null }
+     },
+-    [aversion, buildConfiguredNavigator, gpsState.latestFix, loadedRegion, navigate, navigating, origin, routingMode, routingWorkerClient],
++    [buildConfiguredNavigator, computeMultiLegRoute, gpsController, loadedRegion, navigate, origin, routingMode],
+   )
+ 
+   const addStopToCoordinates = useCallback(
+     async (stopPos: { lon: number; lat: number }, label: string, confirmed = false) => {
+-      if (navigating && !confirmed) {
+-        setPendingRouteReplace({ kind: 'add_stop', label, lon: stopPos.lon, lat: stopPos.lat })
+-        return
+-      }
+-      const startPos = gpsState.latestFix
+-        ? { lon: gpsState.latestFix.lon, lat: gpsState.latestFix.lat }
+-        : { lon: hubs[origin][0], lat: hubs[origin][1] }
+-      const finalDestPos = customDestCoords ?? { lon: hubs[destination][0], lat: hubs[destination][1] }
++      if (navigatingRef.current && !confirmed) {
++        setPendingRouteReplace({kind:'add_stop',label,lon:stopPos.lon,lat:stopPos.lat}); return
++      }
++      const generation = ++routeRequestGeneration.current
++      const fix = gpsController.snapshot().latestFix
++      const startPos = fix && !['stale','invalid','poor'].includes(fix.quality) && Date.now()-fix.timestampMs <= 20000
++        ? {lon:fix.lon,lat:fix.lat} : {lon:hubs[origin][0],lat:hubs[origin][1]}
++      const finalDestPos = customDestCoords ?? {lon:hubs[destination][0],lat:hubs[destination][1]}
+       const finalDestLabel = customDestLabel ?? destination
+-      const nextWaypoints: RouteWaypoint[] = [
+-        ...waypoints,
+-        { id: `wp-${Date.now()}`, label, lon: stopPos.lon, lat: stopPos.lat },
+-      ]
+-      setWaypoints(nextWaypoints)
+-      setActiveStopLabel(label)
+-      setCustomDestLabel(`${nextWaypoints.map((w) => w.label).join(' -> ')} -> ${finalDestLabel}`)
++      const nextWaypoints: RouteWaypoint[] = [...waypointsRef.current,{id:`wp-${Date.now()}-${generation}`,label,lon:stopPos.lon,lat:stopPos.lat}]
+       setOfflineRouteError(null)
+-      if (loadedRegion) {
+-        try {
+-          const pts = [startPos, ...nextWaypoints.map((w) => ({ lon: w.lon, lat: w.lat })), finalDestPos]
+-          const combined = await computeMultiLegRoute(pts, {
+-            explanation: `Added intermediate stop ${label} on route to ${finalDestLabel}.`,
+-          })
+-          if (combined) {
+-            setOfflineRoute(combined)
+-            buildConfiguredNavigator(combined.detour.edges, gpsState.latestFix)
+-            navigate('directions')
+-            return
+-          }
+-        } catch (err) {
+-          setOfflineRouteError(err instanceof Error ? err.message : 'Waypoint routing unavailable')
+-        }
+-      }
+-      await routeToCoordinates(stopPos, label, undefined, true)
++      if (!loadedRegion) { setOfflineRouteError('Install a routing package before adding a stop. Original journey preserved.'); return }
++      pendingManualRoute.current = generation
++      try {
++        const pts=[startPos,...nextWaypoints.map(w=>({lon:w.lon,lat:w.lat})),finalDestPos]
++        const combined=await computeMultiLegRoute(pts,{explanation:`Added intermediate stop ${label} on route to ${finalDestLabel}.`})
++        if (generation !== routeRequestGeneration.current) return
++        if (!combined?.[selectedRouteRef.current].edges.length) throw new Error('No eligible itinerary through this stop')
++        buildConfiguredNavigator(combined[selectedRouteRef.current].edges,navigatingRef.current ? gpsController.snapshot().latestFix : null)
++        setWaypoints(nextWaypoints); waypointsRef.current=nextWaypoints; setActiveStopLabel(label)
++        setOfflineRoute(combined); navigate('directions')
++      } catch (err) { if (generation === routeRequestGeneration.current) setOfflineRouteError(`${err instanceof Error ? err.message : 'Waypoint routing unavailable'}. Original journey preserved.`) } finally { if (pendingManualRoute.current === generation) pendingManualRoute.current = null }
+     },
+-    [buildConfiguredNavigator, computeMultiLegRoute, customDestCoords, customDestLabel, destination, gpsState.latestFix, loadedRegion, navigate, navigating, origin, routeToCoordinates, waypoints],
++    [buildConfiguredNavigator, computeMultiLegRoute, customDestCoords, customDestLabel, destination, gpsController, loadedRegion, navigate, origin],
+   )
+ 
+   const confirmPendingRouteReplace = useCallback(async () => {
+@@ -1624,12 +1616,16 @@
+   }, [addStopToCoordinates, pendingRouteReplace, routeToCoordinates])
+ 
+   const cancelPendingRouteReplace = useCallback(() => {
++    routeRequestGeneration.current++
++    pendingManualRoute.current = null
+     setPendingRouteReplace(null)
+   }, [])
+ 
+   // Re-build consolidated turn instructions cleanly; NEVER claim Active Guidance when No Fix
+   const startNavigation = useCallback(() => {
+     if (activeRouteEdges.length === 0) return
++    routeRequestGeneration.current++
++    pendingManualRoute.current = null
+     setPreviewActive(false)
+     setPreviewPlaying(false)
+     setNavigationPaused(false)
+@@ -1685,6 +1681,8 @@
+   )
+ 
+   const stopNavigation = useCallback(() => {
++    routeRequestGeneration.current++
++    pendingManualRoute.current = null
+     navigatingRef.current = false
+     navigatorRef.current?.setExternalState('STOPPED')
+     setFollowLocation(false)
+@@ -1800,6 +1798,7 @@
+     weatherLoading,
+     refreshCorridorWeather,
+     offlineJunctions,
++    junctionStatus,
+     offlineImagery,
+     origin,
+     setOrigin,
+--- V63/frontend/src/MapCanvas.tsx
++++ V64/frontend/src/MapCanvas.tsx
+@@ -262,7 +262,7 @@
+           return {placeId:f.properties?.placeId,layerKey:f.properties?.layerKey,x:point.x,y:point.y}
+         })
+         const center=map.getCenter()
+-        const snapshot={counts,servicePoints,center:[center.lng,center.lat],planned:planned.features.filter(f=>f.geometry.type==='LineString').map(f=>(f.geometry as GeoJSON.LineString).coordinates)}
++        const snapshot={counts,servicePoints,center:[center.lng,center.lat],planned:planned.features.filter(f=>f.geometry.type==='LineString').map(f=>(f.geometry as GeoJSON.LineString).coordinates), plannedEdgeMetrics:planned.features.filter(f=>f.geometry.type==='LineString').map(f=>({lengthM:f.properties?.length_m,travelSec:f.properties?.travel_sec}))}
+         const source=map.getSource('nearby-services') as GeoJSONSource | undefined
+         const clusterIds=[...new Set(rendered.filter(f=>f.layer.id==='service-clusters').map(f=>Number(f.properties?.cluster_id)).filter(Number.isFinite))].slice(0,30)
+         detail.result=Promise.all(clusterIds.map(async id=>{
+--- V63/frontend/src/assistantTools.ts
++++ V64/frontend/src/assistantTools.ts
+@@ -436,7 +436,7 @@
+ 
+       case "get_weather_forecast": {
+         const w = ctx.corridorWeather;
+-        if (!w || w.checkpoints.length === 0) {
++        if (!w || w.freshness === "unavailable" || w.checkpoints.length === 0) {
+           return {
+             tool: "get_weather_forecast",
+             ok: true,
+@@ -453,7 +453,7 @@
+         const rainCheckpoints = w.checkpoints.filter(
+           (cp) => (cp.precipitation_mm ?? 0) > 0.2 || (cp.precipitation_probability_pct ?? 0) >= 45,
+         );
+-        const freshNote = w.freshness === "cached" ? `Cached (${w.cachedAgeMin ?? 0} min ago)` : "Live forecast";
++        const freshNote = w.freshness === "cached" ? `Cached (${w.cachedAgeMin === undefined ? "age unknown" : `${w.cachedAgeMin} min ago`})` : w.freshness === "live_and_cached" ? "Live and cached forecast" : "Live forecast";
+         const highlights = w.checkpoints
+           .slice(0, 3)
+           .map(
+@@ -464,7 +464,7 @@
+         return {
+           tool: "get_weather_forecast",
+           ok: true,
+-          summary: `${freshNote} weather forecast along corridor (${w.provider}): ${rainCheckpoints.length > 0 ? `Rain expected at ${rainCheckpoints.length} checkpoint(s). ` : "No heavy precipitation flagged at scheduled arrival times. "}${highlights}.`,
++          summary: `${freshNote} weather forecast along corridor (${w.provider}): ${rainCheckpoints.length > 0 ? `Rain expected at ${rainCheckpoints.length} checkpoint(s). ` : "No rain flagged in available measurements; missing data does not establish safe weather. "}${highlights}.`,
+           data: { ...w, rainCheckpointCount: rainCheckpoints.length },
+           dataSourceLabel: `${w.provider} · ${freshNote}`,
+           referencedPlaces: [],
+--- V63/frontend/src/buildInfo.ts
++++ V64/frontend/src/buildInfo.ts
+@@ -3,7 +3,7 @@
+ declare const __BUILD_TIME__: string | undefined;
+ 
+ export const APP_BUILD_INFO = {
+-  version: typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "6.3.0",
+-  commit: typeof __BUILD_COMMIT__ !== "undefined" ? __BUILD_COMMIT__ : "v6.3.0-rc",
++  version: typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "6.4.0",
++  commit: typeof __BUILD_COMMIT__ !== "undefined" ? __BUILD_COMMIT__ : "v6.4.0-rc",
+   builtAt: typeof __BUILD_TIME__ !== "undefined" ? __BUILD_TIME__ : "development",
+ } as const;
+--- V63/frontend/src/components/AssistantPanel.tsx
++++ V64/frontend/src/components/AssistantPanel.tsx
+@@ -90,6 +90,7 @@
+     refreshAiReadiness,
+     installOfflineAiAssistant,
+     computeActiveOfflineRoute,
++    authSession,
+     navigate,
+   } = useAppContext()
+ 
+@@ -101,7 +102,8 @@
+   const [messages, setMessages] = useState<AssistantReply[]>([])
+   const [lastErrorQuery, setLastErrorQuery] = useState<string | null>(null)
+   const [listening, setListening] = useState(false)
+-  const [voiceSession, setVoiceSession] = useState<PushToTalkSession | null>(null)
++  const voiceSessionRef = useRef<PushToTalkSession | null>(null)
++  const voiceGeneration = useRef(0)
+   const [voiceNote, setVoiceNote] = useState('')
+   const [confirmedIds, setConfirmedIds] = useState<Record<string, boolean>>({})
+   const [expandedDevIds, setExpandedDevIds] = useState<Record<string, boolean>>({})
+@@ -113,8 +115,20 @@
+   useEffect(() => {
+     return () => {
+       abortRef.current?.abort()
++      voiceGeneration.current++
++      voiceSessionRef.current?.stop()
++      voiceSessionRef.current = null
+     }
+   }, [])
++
++  useEffect(() => {
++    // Cleanup runs on close, logout/account change and unmount; never accept late voice callbacks.
++    voiceGeneration.current++
++    voiceSessionRef.current?.stop()
++    voiceSessionRef.current = null
++    setListening(false)
++    return () => { voiceGeneration.current++; voiceSessionRef.current?.stop(); voiceSessionRef.current = null }
++  }, [open, authSession?.access_token])
+ 
+   useEffect(() => {
+     if (feedBottomRef.current && typeof feedBottomRef.current.scrollIntoView === 'function') {
+@@ -260,29 +274,28 @@
+   }
+ 
+   const togglePushToTalk = () => {
+-    if (listening && voiceSession) {
+-      voiceSession.stop()
++    if (voiceSessionRef.current) {
++      voiceGeneration.current++
++      voiceSessionRef.current.stop()
++      voiceSessionRef.current = null
+       setListening(false)
+-      setVoiceSession(null)
+       return
+     }
++    const generation = ++voiceGeneration.current
+     setVoiceNote('')
++    let ended = false
++    const finish = () => {
++      ended = true
++      if (generation !== voiceGeneration.current) return
++      setListening(false)
++      voiceSessionRef.current = null
++    }
+     const sess = startPushToTalkRecognition(
+-      (spoken) => {
+-        setListening(false)
+-        setVoiceSession(null)
+-        void submitQuery(spoken)
+-      },
+-      (err) => {
+-        setListening(false)
+-        setVoiceSession(null)
+-        setVoiceNote(err)
+-      },
++      (spoken) => { if (generation === voiceGeneration.current && !ended) { void submitQuery(spoken) } },
++      (err) => { if (generation === voiceGeneration.current) { setVoiceNote(err); finish() } },
++      'en-IN', finish,
+     )
+-    if (sess) {
+-      setListening(true)
+-      setVoiceSession(sess)
+-    }
++    if (sess && !ended) { voiceSessionRef.current = sess; setListening(true) }
+   }
+ 
+   return (
+--- V63/frontend/src/components/MapHomeView.tsx
++++ V64/frontend/src/components/MapHomeView.tsx
+@@ -26,7 +26,7 @@
+ import { nearestHubForPosition, type PlaceSearchResult } from '../placeSearch'
+ import { QUICK_SERVICE_GROUPS, SERVICE_LAYER_CATALOG, matchPlaceToServiceLayer } from '../serviceLayersCatalog'
+ import { samplePreview, splitJourney } from '../previewPlayback'
+-import { buildCorridorSegments, isNearCorridor, isAheadOnRoute, buildRouteProjectionIndex } from '../serviceGeometry'
++import { buildCorridorSegments, isNearCorridor, isAheadOnRoute, buildRouteProjectionIndex, distanceFromRouteM } from '../serviceGeometry'
+ import { Button, cn, MapBoundary, StatusTag } from '../ui'
+ import { AssistantPanel } from './AssistantPanel'
+ import { RouteSheet } from './RouteSheet'
+@@ -44,14 +44,14 @@
+   return ((Math.atan2(dx, dy) * 180) / Math.PI + 360) % 360
+ }
+ 
+-function edgesToFeatureCollection(edges: ReadonlyArray<{ id: number; coords: Array<[number, number]> }>): Features {
++function edgesToFeatureCollection(edges: ReadonlyArray<{ id: number; coords: Array<[number, number]>; lengthM?: number; travelSec?: number }>): Features {
+   return {
+     type: 'FeatureCollection',
+     features: edges
+       .filter((e) => e.coords.length >= 2)
+       .map((e) => ({
+         type: 'Feature',
+-        properties: { edge_id: e.id },
++        properties: { edge_id: e.id, length_m: e.lengthM, travel_sec: e.travelSec },
+         geometry: { type: 'LineString' as const, coordinates: e.coords },
+       })),
+   }
+@@ -128,6 +128,7 @@
+     placesIndex,
+     placesStatus,
+     offlineJunctions,
++    junctionStatus,
+     routeToCoordinates,
+     addStopToCoordinates,
+     cameraStateRef,
+@@ -334,16 +335,18 @@
+   }, [offlineJunctions, serviceLayers.traffic_signals, serviceLayerScope, activeRouteEdges, navProgress?.currentEdgeIndex, navProgress?.lastEdgeT, navProgress?.arrived, navigating, projectionIndex, destination, origin, gpsState.latestFix, viewport])
+ 
+   const fastestGeo = useMemo<Features>(() => {
++    if (selectedRouteKey === 'fastest' && activeRouteEdges.length) return edgesToFeatureCollection(activeRouteEdges)
+     if (offlineRoute?.fastest.edges.length) return edgesToFeatureCollection(offlineRoute.fastest.edges)
+     if (route?.fastest.geojson?.features.length) return route.fastest.geojson
+     return { type: 'FeatureCollection', features: [] }
+-  }, [offlineRoute, route])
++  }, [offlineRoute, route, navigating, selectedRouteKey, activeRouteEdges])
+ 
+   const detourGeo = useMemo<Features>(() => {
++    if (selectedRouteKey === 'detour' && activeRouteEdges.length) return edgesToFeatureCollection(activeRouteEdges)
+     if (offlineRoute?.detour.edges.length) return edgesToFeatureCollection(offlineRoute.detour.edges)
+     if (route?.detour.geojson?.features.length) return route.detour.geojson
+     return { type: 'FeatureCollection', features: [] }
+-  }, [offlineRoute, route])
++  }, [offlineRoute, route, navigating, selectedRouteKey, activeRouteEdges])
+ 
+   const enabledServiceLayerCount = useMemo(
+     () => SERVICE_LAYER_CATALOG.filter((c) => serviceLayers[c.key]).length,
+@@ -355,6 +358,7 @@
+   )
+   const serviceDisplayNotice = useMemo(() => {
+     if (enabledServiceLayerCount === 0) return null
++    if (serviceLayers.traffic_signals && junctionStatus !== 'ready') return junctionStatus === 'corrupt' ? 'Traffic-control data damaged. Reconnect to repair.' : 'Traffic-control data not installed.'
+     if (enabledPlaceLayerKeys.length > 0 && placesStatus === 'loading') return 'Preparing service data…'
+     if (enabledPlaceLayerKeys.length > 0 && placesStatus === 'corrupt') return 'Service data damaged. Open offline setup to repair.'
+     if ((serviceLayerScope === 'along_route' || serviceLayerScope === 'ahead') && activeRouteEdges.length === 0) return 'Plan a route or choose Viewport to see services.'
+@@ -365,7 +369,7 @@
+       return 'No mapped locations in this area.'
+     }
+     return null
+-  }, [enabledPlaceLayerKeys.length, enabledServiceLayerCount, matchingServicesTotal, placesIndex.size, placesStatus, serviceLayerScope, activeRouteEdges.length, serviceLayers.traffic_signals, trafficSignalsGeoJson.features.length])
++  }, [enabledPlaceLayerKeys.length, enabledServiceLayerCount, matchingServicesTotal, placesIndex.size, placesStatus, serviceLayerScope, activeRouteEdges.length, serviceLayers.traffic_signals, trafficSignalsGeoJson.features.length, junctionStatus])
+ 
+   const selectedFacilityDistNote = useMemo(() => {
+     if (!selectedMapFacility) return null
+@@ -374,15 +378,9 @@
+       : hubs[origin]
+     const straightKm = (approxDistM(anchor[0], anchor[1], selectedMapFacility.lon, selectedMapFacility.lat) / 1000).toFixed(1)
+     if (activeRouteEdges.length > 0) {
+-      let minRouteM = Number.POSITIVE_INFINITY
+-      for (let i = 0; i < activeRouteEdges.length; i += 2) {
+-        const pt = activeRouteEdges[i].coords[0]
+-        if (!pt) continue
+-        const d = approxDistM(pt[0], pt[1], selectedMapFacility.lon, selectedMapFacility.lat)
+-        if (d < minRouteM) minRouteM = d
+-      }
++      const minRouteM = distanceFromRouteM([selectedMapFacility.lon,selectedMapFacility.lat],activeRouteEdges)
+       if (Number.isFinite(minRouteM)) {
+-        return `${(minRouteM / 1000).toFixed(1)} km off route · ${straightKm} km straight-line`
++        return `${(minRouteM / 1000).toFixed(1)} km geographic offset from route · ${straightKm} km straight-line`
+       }
+     }
+     return `${straightKm} km straight-line (route required for road detour)`
+--- V63/frontend/src/components/RouteSheet.tsx
++++ V64/frontend/src/components/RouteSheet.tsx
+@@ -164,11 +164,13 @@
+           ? `Cached weather (${corridorWeather.cachedAgeMin === undefined ? "age unknown" : `${corridorWeather.cachedAgeMin} min ago`})`
+           : corridorWeather?.freshness === 'live_and_cached'
+             ? 'Live + cached'
+-            : 'Weather unavailable offline'
++            : 'Weather unavailable'
+ 
+     return (
+       <div
+         data-testid="corridor-weather-panel"
++        data-weather-generated-at={corridorWeather?.generated_at_iso ?? ""}
++        data-weather-freshness={corridorWeather?.freshness ?? "unavailable"}
+         className="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-2.5 text-[12px] space-y-2"
+       >
+         <div className="flex items-center justify-between gap-2">
+@@ -450,7 +452,7 @@
+       alongRouteFuel.length > 0
+ 
+     return (
+-      <div data-testid="live-navigation-hud" data-session-state={sessionState} data-step-index={navProgress?.activeStepIndex ?? -1} data-remaining-m={remDist} data-remaining-sec={remEta} data-fix-timestamp={navProgress?.lastValidFixTimestampMs ?? 0} className="flex h-full flex-col justify-between gap-3 p-4 overflow-y-auto">
++      <div data-testid="live-navigation-hud" data-session-state={sessionState} data-step-index={navProgress?.activeStepIndex ?? -1} data-remaining-m={remDist} data-remaining-sec={remEta} data-arrival-ms={arrivalMs} data-route-revision={navProgress?.routeRevision ?? 0} data-fix-timestamp={navProgress?.lastValidFixTimestampMs ?? 0} className="flex h-full flex-col justify-between gap-3 p-4 overflow-y-auto">
+         <div className="space-y-3">
+           {renderPendingConfirmation()}
+ 
+--- V63/frontend/src/offlineVoice.ts
++++ V64/frontend/src/offlineVoice.ts
+@@ -103,6 +103,7 @@
+   onTranscript: (text: string) => void,
+   onError: (msg: string) => void,
+   lang = "en-IN",
++  onEnd: () => void = () => {},
+ ): PushToTalkSession | null {
+   if (typeof window === "undefined") {
+     onError("Voice recognition unavailable outside browser.");
+@@ -120,6 +121,8 @@
+         maxAlternatives: number;
+         onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+         onerror: ((ev: { error?: string }) => void) | null;
++        onend: (() => void) | null;
++        abort?: () => void;
+         start: () => void;
+         stop: () => void;
+       })
+@@ -133,20 +136,26 @@
+     rec.lang = lang;
+     rec.interimResults = false;
+     rec.maxAlternatives = 1;
++    let active = true;
++    const finish = () => { if (!active) return; active = false; rec.onresult = null; rec.onerror = null; rec.onend = null; onEnd(); };
++    rec.onend = finish;
+     rec.onresult = (ev) => {
++      if (!active) return;
+       const spoken = ev.results?.[0]?.[0]?.transcript?.trim();
+       if (spoken) onTranscript(spoken);
+     };
+     rec.onerror = (ev) => {
++      if (!active) return;
+       const code = ev?.error || "unavailable";
+       onError(
+         code === "network"
+           ? "Browser speech-to-text requires connectivity (use Android companion Vosk/whisper.cpp or text search offline)."
+           : `Voice input ended (${code}).`,
+       );
++      finish();
+     };
+     rec.start();
+-    return { stop: () => rec.stop() };
++    return { stop: () => { if (!active) return; finish(); try { if (rec.abort) rec.abort(); else rec.stop(); } catch { /* already stopped */ } } };
+   } catch {
+     onError("Unable to start voice capture.");
+     return null;
+--- V63/frontend/src/serviceGeometry.ts
++++ V64/frontend/src/serviceGeometry.ts
+@@ -49,3 +49,10 @@
+   }
+   return after<=radiusM && after+5<before
+ }
++
++/** Geographic offset from represented polyline, not road travel distance. */
++export function distanceFromRouteM(point: Point, edges: readonly OfflineEdge[]): number {
++  let nearest = Infinity;
++  for (const edge of edges) for (let i=1;i<edge.coords.length;i++) nearest=Math.min(nearest,pointToSegmentDistanceM(point,edge.coords[i-1],edge.coords[i]).distanceM);
++  return nearest;
++}
+--- V63/frontend/src/sw.ts
++++ V64/frontend/src/sw.ts
+@@ -7,7 +7,7 @@
+   __WB_MANIFEST: Array<{ url: string; revision: string | null }>
+ }
+ 
+-const SW_REVISION = '6.3.0'
++const SW_REVISION = '6.4.0'
+ 
+ self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
+ self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
+--- V63/frontend/src/v6LiveNavigation.test.tsx
++++ V64/frontend/src/v6LiveNavigation.test.tsx
+@@ -141,6 +141,7 @@
+   it('caches live weather cleanly and serves labeled cached fallback offline without fabricating data', async () => {
+     const livePayload = {
+       provider: 'Open-Meteo forecast (CC BY 4.0)',
++      imd_gateway_configured: false, imd_note: 'Fixture',
+       freshness: 'live' as const,
+       cached_age_min: 0,
+       generated_at_iso: new Date().toISOString(),
+@@ -153,6 +154,7 @@
+           forecast_for_iso: new Date(Math.floor(Date.now()/3600000)*3600000).toISOString(),
+           issued_at_iso: new Date().toISOString(),
+           freshness: 'live' as const,
++          source: 'Fixture', weather_code: 61,
+           temperature_c: 22.4,
+           precipitation_mm: 2.6,
+           precipitation_probability_pct: 75,
+--- V63/frontend/src/weatherClient.ts
++++ V64/frontend/src/weatherClient.ts
+@@ -82,22 +82,31 @@
+ }
+ 
+ function utcTime(value: string | null | undefined): number {
+-  if (!value) return NaN;
++  if (typeof value !== "string" || !value) return NaN;
+   return Date.parse(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value) ? value : `${value}Z`);
+ }
+ 
++const WMO_CODES = new Set([0,1,2,3,45,48,51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99]);
++const finiteBetween = (x: unknown, min: number, max: number): x is number => typeof x === "number" && Number.isFinite(x) && x >= min && x <= max;
++const nullableNumber = (x: unknown, min: number, max: number) => x === null || finiteBetween(x,min,max);
++const nonempty = (x: unknown): x is string => typeof x === "string" && x.trim().length > 0;
+ function validWeather(data: CorridorWeatherResponse, expected: readonly WeatherRequestPoint[] | undefined, now = Date.now()): boolean {
+-  if (!data || !Array.isArray(data.checkpoints) || !data.checkpoints.length) return false;
++  if (!data || !Array.isArray(data.checkpoints) || !data.checkpoints.length || data.checkpoints.length > 8 || !nonempty(data.provider) || typeof data.imd_gateway_configured !== "boolean" || typeof data.imd_note !== "string") return false;
+   const age = now - utcTime(data.generated_at_iso);
+   if (!Number.isFinite(age) || age < -60_000 || age > 6 * 3600_000) return false;
++  if (!data.checkpoints.every(c => validPoint(c) && nonempty(c.label) && finiteBetween(c.eta_offset_sec,0,72*3600) && nonempty(c.source) && nonempty(c.condition_label) && nonempty(c.advisory_note) && ["clear","caution","severe","unknown"].includes(c.advisory_level) && nullableNumber(c.temperature_c,-100,100) && nullableNumber(c.precipitation_mm,0,10000) && nullableNumber(c.precipitation_probability_pct,0,100) && nullableNumber(c.wind_speed_kmh,0,1000) && nullableNumber(c.visibility_m,0,1000000) && (c.weather_code === null || WMO_CODES.has(c.weather_code)))) return false;
+   if (expected && !sameWeatherCheckpoints(expected, data.checkpoints)) return false;
++  const hasLive = data.checkpoints.some(c=>c.freshness === "live"), hasCached = data.checkpoints.some(c=>c.freshness === "cached");
++  const aggregate = hasLive ? hasCached ? "live_and_cached" : "live" : hasCached ? "cached" : "unavailable";
++  if (data.freshness !== aggregate) return false;
+   return data.checkpoints.every((c, i) => {
+-    if (c.freshness === "unavailable") return true;
++    const targetHour = Math.floor((now + (expected?.[i]?.eta_offset_sec ?? c.eta_offset_sec) * 1000) / 3600_000);
++    if (Math.floor(utcTime(c.forecast_for_iso) / 3600_000) !== targetHour) return false;
++    if (c.freshness === "unavailable") return c.issued_at_iso === null && c.advisory_level === "unknown" && [c.temperature_c,c.precipitation_mm,c.precipitation_probability_pct,c.wind_speed_kmh,c.visibility_m,c.weather_code].every(v=>v===null);
+     if (c.freshness !== "live" && c.freshness !== "cached") return false;
++    if ([c.temperature_c,c.precipitation_mm,c.precipitation_probability_pct,c.wind_speed_kmh,c.visibility_m,c.weather_code].every(v=>v===null)) return false;
+     const issuedAge = now - utcTime(c.issued_at_iso);
+-    const targetHour = Math.floor((now + (expected?.[i]?.eta_offset_sec ?? c.eta_offset_sec) * 1000) / 3600_000);
+-    return Number.isFinite(issuedAge) && issuedAge >= -60_000 && issuedAge <= 6 * 3600_000 &&
+-      Math.floor(utcTime(c.forecast_for_iso) / 3600_000) === targetHour;
++    return Number.isFinite(issuedAge) && issuedAge >= -60_000 && issuedAge <= 6 * 3600_000;
+   });
+ }
+ 
+@@ -112,8 +121,8 @@
+     if (!Number.isFinite(ageMs) || ageMs < -60_000 || ageMs > 6 * 3600 * 1000) return null;
+     return {
+       ...parsed,
+-      freshness: "cached",
+-      cachedAgeMin: ageMin,
++      freshness: parsed.freshness === "unavailable" ? "unavailable" : "cached",
++      cachedAgeMin: parsed.freshness === "unavailable" ? undefined : ageMin,
+       checkpoints: parsed.checkpoints.map((c) => ({ ...c, freshness: c.freshness === "unavailable" ? "unavailable" : "cached" })),
+     };
+   } catch {
+@@ -150,27 +159,37 @@
+       const ages = data.checkpoints.filter(c => c.freshness === "cached").map(c => Math.max(0,Date.now()-utcTime(c.issued_at_iso)));
+       return ages.length ? {...data,cachedAgeMin:Math.round(Math.max(...ages)/60000)} : data;
+     }
+-    return readCachedCorridorWeather(requested) ?? (data && data.freshness === "unavailable" && Array.isArray(data.checkpoints) && sameWeatherCheckpoints(requested, data.checkpoints) ? data : null);
++    return readCachedCorridorWeather(requested) ?? (data && data.freshness === "unavailable" && validWeather(data, requested) ? data : null);
+   } catch {
+     return opts.signal?.aborted ? null : readCachedCorridorWeather(requested);
+   }
+ }
+ 
+-export function loadCachedJunctions(): JunctionControlRecord[] {
+-  try {
+-    const raw = localStorage.getItem(JUNCTIONS_CACHE_KEY);
+-    if (!raw) return [];
+-    const parsed = JSON.parse(raw) as { junctions?: JunctionControlRecord[] };
+-    return Array.isArray(parsed.junctions) ? parsed.junctions : [];
+-  } catch {
+-    return [];
+-  }
+-}
+-
+ type MetadataEnvelope<T> = {version: string; revision: string; records: T[]};
+ function validPoint(p: {lon?: unknown; lat?: unknown} | null): boolean {
+-  return !!p && typeof p.lon === "number" && Number.isFinite(p.lon) && Math.abs(p.lon) <= 180 && typeof p.lat === "number" && Number.isFinite(p.lat) && Math.abs(p.lat) <= 90;
+-}
++  return !!p && finiteBetween(p.lon,-180,180) && finiteBetween(p.lat,-90,90);
++}
++function validJunction(j: JunctionControlRecord): boolean {
++  return validPoint(j) && nonempty(j.id) && ["node","way"].includes(j.osm_type) && Number.isSafeInteger(j.osm_id) && j.osm_id > 0 && ["traffic_signals","stop","give_way","roundabout","highway_exit","marked_crossing"].includes(j.control_type) && nonempty(j.source) && nonempty(j.license) && [j.name,j.ref,j.direction,j.lanes,j.turn_lanes,j.destination].every(x=>x===null||typeof x==="string");
++}
++function validImagery(i: CorridorImageryRecord): boolean {
++  if (!validPoint(i) || !nonempty(i.label) || !nonempty(i.corridor) || !nonempty(i.fallback)) return false;
++  const m=i.imagery;
++  return m===null || (!!m && m.direction_matched===true && nonempty(m.source) && nonempty(m.license) && nonempty(m.attribution) && nonempty(m.capture_date) && Number.isFinite(utcTime(m.capture_date)) && nullableNumber(m.heading_deg,0,360) && finiteBetween(m.distance_m,0,100000) && nonempty(m.local_file) && !m.local_file.includes("..") && /^[a-f0-9]{64}$/i.test(m.sha256));
++}
++function readMetadata<T>(key: string, validate: (x:T)=>boolean): MetadataEnvelope<T> | null {
++  try {
++    const raw=localStorage.getItem(key);
++    if (!raw) return null;
++    const data=JSON.parse(raw) as MetadataEnvelope<T>;
++    const stamp=utcTime(data?.revision);
++    return data?.version === "6.0" && Number.isFinite(stamp) && stamp <= Date.now()+60_000 && Array.isArray(data.records) && data.records.every(validate) ? data : null;
++  } catch { return null; }
++}
++export function junctionCacheStatus(): "missing" | "corrupt" | "ready" {
++  try { return !localStorage.getItem(JUNCTIONS_CACHE_KEY) ? "missing" : readMetadata(JUNCTIONS_CACHE_KEY,validJunction) ? "ready" : "corrupt"; } catch { return "corrupt"; }
++}
++export function loadCachedJunctions(): JunctionControlRecord[] { return readMetadata(JUNCTIONS_CACHE_KEY,validJunction)?.records ?? []; }
+ async function fetchMetadata<T>(url: string, key: string, recordsKey: string, timeKey: string, validate: (x: T) => boolean, signal?: AbortSignal): Promise<T[] | null> {
+   try {
+     const response = await fetch(url, {signal, cache:"no-store"});
+@@ -187,7 +206,7 @@
+     if (data?.version !== "6.0" || !Number.isFinite(stamp) || stamp > Date.now()+60_000 || !Array.isArray(records) || !records.every(validate)) return null;
+     // Read the most recent committed revision after the fetch, not before it.
+     let prior: MetadataEnvelope<T> | null = null;
+-    try { prior = JSON.parse(localStorage.getItem(key) ?? "null") as MetadataEnvelope<T> | null; } catch { /* corrupt cache: replace with verified data */ }
++    prior = readMetadata(key, validate);
+     if (prior?.revision && stamp < utcTime(prior.revision)) return null;
+     if (signal?.aborted) return null;
+     localStorage.setItem(key,JSON.stringify({version:data.version, revision, records, [recordsKey]:records}));
+@@ -199,18 +218,9 @@
+   imagery: CorridorImageryRecord[];
+ }> {
+   if (typeof fetch !== "function" || signal?.aborted) return {junctions:loadCachedJunctions(), imagery:loadCachedImagery()};
+-  const junctions = await fetchMetadata<JunctionControlRecord>("/api/v1/offline-junctions", JUNCTIONS_CACHE_KEY, "junctions", "generated_at", j => validPoint(j) && typeof j.id === "string" && ["traffic_signals","stop","give_way","roundabout","highway_exit","marked_crossing"].includes(j.control_type),signal);
+-  const imagery = await fetchMetadata<CorridorImageryRecord>("/api/v1/offline-imagery", IMAGERY_CACHE_KEY, "locations", "audited_at", i => validPoint(i) && typeof i.label === "string" && (i.imagery === null || (i.imagery?.direction_matched === true && typeof i.imagery.local_file === "string" && /^[a-f0-9]{64}$/i.test(i.imagery.sha256))),signal);
++  const junctions = await fetchMetadata<JunctionControlRecord>("/api/v1/offline-junctions", JUNCTIONS_CACHE_KEY, "junctions", "generated_at", validJunction,signal);
++  const imagery = await fetchMetadata<CorridorImageryRecord>("/api/v1/offline-imagery", IMAGERY_CACHE_KEY, "locations", "audited_at", validImagery,signal);
+   return {junctions:junctions ?? loadCachedJunctions(), imagery:imagery ?? loadCachedImagery()};
+ }
+ 
+-export function loadCachedImagery(): CorridorImageryRecord[] {
+-  try {
+-    const raw = localStorage.getItem(IMAGERY_CACHE_KEY);
+-    if (!raw) return [];
+-    const parsed = JSON.parse(raw) as { locations?: CorridorImageryRecord[] };
+-    return Array.isArray(parsed.locations) ? parsed.locations : [];
+-  } catch {
+-    return [];
+-  }
+-}
++export function loadCachedImagery(): CorridorImageryRecord[] { return readMetadata(IMAGERY_CACHE_KEY,validImagery)?.records ?? []; }
+--- V63/frontend/vite.config.ts
++++ V64/frontend/vite.config.ts
+@@ -5,9 +5,9 @@
+ 
+ function safeGitCommit(): string {
+   try {
+-    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'v6.3.0-rc'
++    return execSync('git rev-parse --short HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || 'v6.4.0-rc'
+   } catch {
+-    return 'v6.3.0-rc'
++    return 'v6.4.0-rc'
+   }
+ }
+ 
+@@ -22,7 +22,7 @@
+ 
+ export default defineConfig({
+   define: {
+-    __APP_VERSION__: JSON.stringify('6.3.0'),
++    __APP_VERSION__: JSON.stringify('6.4.0'),
+     __BUILD_COMMIT__: JSON.stringify(safeGitCommit()),
+     __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+   },
+--- V63/scripts/test_v621_core.mjs
++++ V64/scripts/test_v621_core.mjs
+@@ -45,7 +45,7 @@
+   assert.equal(validatePositionFix({...raw,speedMps:1000},null,now).fix.speedMps,null);
+   const store=new Map();global.localStorage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)};
+   const points=[{label:'Fixture A',lon:91,lat:26,eta_offset_sec:0}];
+-  const payload={generated_at_iso:new Date().toISOString(),freshness:'live',checkpoints:[{...points[0],freshness:'live',precipitation_mm:2,issued_at_iso:new Date().toISOString(),forecast_for_iso:new Date(Math.floor(Date.now()/3600000)*3600000).toISOString()}]};
++  const payload={provider:"Fixture",imd_gateway_configured:false,imd_note:"Fixture",generated_at_iso:new Date().toISOString(),freshness:'live',checkpoints:[{...points[0],source:"Fixture",condition_label:"Rain",advisory_level:"caution",advisory_note:"Fixture",temperature_c:null,precipitation_probability_pct:null,wind_speed_kmh:null,visibility_m:null,weather_code:null,freshness:'live',precipitation_mm:2,issued_at_iso:new Date().toISOString(),forecast_for_iso:new Date(Math.floor(Date.now()/3600000)*3600000).toISOString()}]};
+   global.fetch=async()=>({ok:true,json:async()=>payload});
+   assert.equal((await fetchCorridorWeather(points,{online:true})).freshness,'live');
+   assert.equal((await fetchCorridorWeather(points,{online:false})).freshness,'cached');
+@@ -53,6 +53,6 @@
+   assert.equal(await fetchCorridorWeather([{...points[0],eta_offset_sec:3600}],{online:false}),null);
+   const key=[...store.keys()][0];store.set(key,JSON.stringify({...payload,generated_at_iso:'invalid'}));assert.equal(readCachedCorridorWeather(),null);
+   store.set(key,JSON.stringify({...payload,generated_at_iso:new Date(now-7*3600000).toISOString()}));assert.equal(readCachedCorridorWeather(),null);
+-  store.set(key,JSON.stringify({...payload,checkpoints:[{...points[0],freshness:'unavailable'}]}));assert.equal(readCachedCorridorWeather().checkpoints[0].freshness,'unavailable');
++  store.set(key,JSON.stringify({...payload,freshness:'unavailable',checkpoints:[{...payload.checkpoints[0],freshness:'unavailable',issued_at_iso:null,precipitation_mm:null,advisory_level:'unknown'}]}));assert.equal(readCachedCorridorWeather().checkpoints[0].freshness,'unavailable');
+   console.log(`PASS: ${count} geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.`);
+ } finally {rmSync(dir,{recursive:true,force:true});}
+--- V63/scripts/test_v621_weather.py
++++ V64/scripts/test_v621_weather.py
+@@ -12,7 +12,7 @@
+     assert service._select_hour_index(['not-a-date'],now) is None
+     assert service._select_hour_index([(now-timedelta(hours=2)).isoformat()],now) is None
+     assert service._select_hour_index([now.isoformat()],now)==0
+-    payload={'hourly':{'time':[now.isoformat()], 'temperature_2m':[22], 'precipitation':[None], 'weather_code':[0]}}
++    payload={'latitude':26,'longitude':91,'hourly':{'time':[now.isoformat()], 'temperature_2m':[22], 'precipitation':[None], 'weather_code':[0]}}
+     class Client:
+         async def __aenter__(self):return self
+         async def __aexit__(self,*args):return False
+--- V63/scripts/test_v63_regressions.mjs
++++ V64/scripts/test_v63_regressions.mjs
+@@ -23,14 +23,14 @@
+  await check('BUG-0002 HTTP statuses and abort timeout',async()=>{for(const status of [401,429,503]){globalThis.fetch=health('{}',{'Content-Type':'application/json'},status);assert.equal((await conn.probeApiHealth()).ok,false);}globalThis.fetch=async(_,o)=>new Promise((_,reject)=>o.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));assert.equal((await conn.probeApiHealth(5)).timedOut,true);});
+  await check('BUG-0003 policy allows same-origin mic, retains camera restriction',()=>{for(const f of ['frontend/Caddyfile','deploy/caddy/Caddyfile.prod']){const s=readFileSync(path.join(root,f),'utf8');assert(s.includes('microphone=(self)'));assert(s.includes('camera=()'));}});
+  const now=Date.now(), hour=new Date(Math.floor(now/3600000)*3600000).toISOString(),points=[{label:'Fixture',lon:91,lat:26,eta_offset_sec:0}];
+- const payload={freshness:'live',generated_at_iso:new Date(now).toISOString(),checkpoints:[{...points[0],issued_at_iso:new Date(now).toISOString(),forecast_for_iso:hour,freshness:'live',precipitation_mm:0}]};
++ const payload={provider:"Fixture",imd_gateway_configured:false,imd_note:"Fixture",freshness:'live',generated_at_iso:new Date(now).toISOString(),checkpoints:[{...points[0],source:"Fixture",condition_label:"Rain",advisory_level:"caution",advisory_note:"Fixture",temperature_c:null,precipitation_probability_pct:null,wind_speed_kmh:null,visibility_m:null,weather_code:null,issued_at_iso:new Date(now).toISOString(),forecast_for_iso:hour,freshness:'live',precipitation_mm:0}]};
+  const key='routeshield_corridor_weather_v6';
+  await check('BUG-0006 rejects expired checkpoint in fresh envelope',()=>{store.set(key,JSON.stringify({...payload,checkpoints:[{...payload.checkpoints[0],issued_at_iso:new Date(now-7*3600000).toISOString()}]}));assert.equal(weather.readCachedCorridorWeather(points),null);});
+  await check('BUG-0006 rejects wrong forecast hour and preserves zero rainfall',()=>{store.set(key,JSON.stringify({...payload,checkpoints:[{...payload.checkpoints[0],forecast_for_iso:new Date(Date.parse(hour)-3600000).toISOString()}]}));assert.equal(weather.readCachedCorridorWeather(points),null);store.set(key,JSON.stringify(payload));assert.equal(weather.readCachedCorridorWeather(points).checkpoints[0].precipitation_mm,0);});
+  await check('BUG-0007 abort before request / in-flight with cache',async()=>{store.set(key,JSON.stringify(payload));const c=new AbortController();c.abort();assert.equal(await weather.fetchCorridorWeather(points,{online:false,signal:c.signal}),null);const d=new AbortController();globalThis.fetch=async()=>{d.abort();throw new DOMException('Abort','AbortError')};assert.equal(await weather.fetchCorridorWeather(points,{online:true,signal:d.signal}),null);});
+  const jkey='routeshield_offline_junctions_v6',ikey='routeshield_offline_imagery_v6';
+  const older=new Date(now-3600000).toISOString();
+- const seed=()=>{store.set(jkey,JSON.stringify({revision:older,junctions:[{id:'old'}]}));store.set(ikey,JSON.stringify({revision:older,locations:[{label:'old'}]}));};
++ const seed=()=>{store.set(jkey,JSON.stringify({version:'6.0',revision:older,records:[{id:'old',osm_type:'node',osm_id:1,control_type:'stop',lon:91,lat:26,name:null,ref:null,direction:null,lanes:null,turn_lanes:null,destination:null,source:'Fixture',license:'ODbL-1.0'}]}));store.set(ikey,JSON.stringify({version:'6.0',revision:older,records:[{label:'old',corridor:'fixture',lon:91,lat:26,imagery:null,fallback:'diagram'}]}));};
+  const metadataResponse=(url,stamp= new Date(now).toISOString(),corrupt=false)=>{const obj=url.includes('junctions')?{version:'6.0',generated_at:stamp,junctions:[]}:{version:'6.0',audited_at:stamp,locations:[]};const body=JSON.stringify(obj);return new Response(body,{headers:{'Content-Type':'application/json','X-Resource-SHA256':corrupt?'0'.repeat(64):createHash('sha256').update(body).digest('hex')}});};
+  await check('BUG-0008 authoritative verified empty update clears stale metadata',async()=>{seed();globalThis.fetch=async u=>metadataResponse(u);const r=await weather.syncOfflineJunctionsAndImagery();assert.deepEqual(r,{junctions:[],imagery:[]});assert.equal(weather.loadCachedJunctions().length,0);});
+  await check('BUG-0008 missing, corrupt and older metadata retain prior data',async()=>{seed();globalThis.fetch=async()=>new Response('{}',{status:503});assert.equal((await weather.syncOfflineJunctionsAndImagery()).junctions.length,1);globalThis.fetch=async u=>metadataResponse(u,undefined,true);assert.equal((await weather.syncOfflineJunctionsAndImagery()).imagery.length,1);globalThis.fetch=async u=>metadataResponse(u,new Date(now-7200000).toISOString());assert.equal((await weather.syncOfflineJunctionsAndImagery()).junctions.length,1);});

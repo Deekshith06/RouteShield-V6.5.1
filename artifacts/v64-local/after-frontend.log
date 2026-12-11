@@ -1,0 +1,20 @@
+PASS 0021 valid complete weather, zero values preserved
+PASS 0021 rejects invalid freshness
+PASS 0021 rejects invalid number
+PASS 0021 rejects negative rain
+PASS 0021 rejects invalid visibility
+PASS 0021 rejects invalid probability
+PASS 0021 rejects invalid advisory
+PASS 0021 rejects invalid code
+PASS 0021 rejects invalid coordinate
+PASS 0021 rejects invalid timestamp
+PASS 0021 rejects invalid aggregate
+PASS 0022 all unavailable cache stays unavailable
+PASS 0021 invalid unavailable envelope cannot bypass validation
+PASS 0023 invalid cached records rejected
+PASS 0023 valid cached records accepted
+PASS 0033 absent, corrupted and authoritative empty distinct
+PASS 0024 natural end without result finalizes once
+PASS 0034 explicit cancel invalidates late callback and stops capture
+PASS 0032 middle of long edge offset not endpoint distance
+RESULT 19 passed, 0 failed (controlled isolated execution only)

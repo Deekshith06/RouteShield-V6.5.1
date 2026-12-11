@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-27T02:34:00+00:00",
+  "selected_model": "calibrated_random_forest",
+  "feature_schema": [
+    "slope_deg",
+    "elevation_m",
+    "relief_3x3_m",
+    "rain_24h_mm",
+    "rain_72h_mm",
+    "rain_7d_mm",
+    "soil_saturation_index",
+    "monsoon_sin",
+    "monsoon_cos"
+  ],
+  "artifacts": {
+    "hazard_bundle.joblib": {
+      "sha256": "9e2ee1d916e705ec94b307d9eb796d0b610106aae1d4eb2ada7005c118b176c9",
+      "format": "joblib_calibrated_sklearn"
+    },
+    "hazard.ubj": {
+      "sha256": "3d3da8016bdf368d976bb79def1665d2b64bb30f353aadae0cf47ee0e4902a1c",
+      "format": "xgboost_ubjson"
+    },
+    "hazard_bundle.skops": {
+      "sha256": "90231cb3c596daaad2c9385e839c23158b3f2eafdbaa80257cdaf4cd5ccf6375",
+      "format": "skops_trusted_allowlist"
+    }
+  },
+  "training_datasets": {
+    "nasa_glc_coolr.csv": "2c4898899dd4f373c4320e121c5b655ebb5394d431fa42e57ec4828d07d48b04",
+    "era5_ner_2007_2017.json": "8bece6e9310dfb0e2968d3e4740641ae2e5f4df43218222a62d1b5b3fc6cec02",
+    "ner_road_midpoints.json": "194b4553fd9dd0661b790c4a5e2c87e3fc53026ae16fc103d530ee0837447fe5"
+  },
+  "library_versions": {
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  }
+}

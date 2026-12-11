@@ -1,0 +1,6 @@
+FAIL empty fresh volume sees bundled path (PosixPath('/tmp/tmppr3twtiu/volume/hazard.ubj'), PosixPath('/tmp/tmppr3twtiu/bundle/hazard.ubj'))
+PASS partial existing generation never falls back
+PASS existing calibrated local model takes precedence
+FAIL explicit test/model override preserved (PosixPath('/tmp/tmppr3twtiu/volume/hazard.ubj'), PosixPath('/tmp/tmppr3twtiu/explicit/hazard.ubj'))
+PASS no bundled config retains local location
+RESULT 3 passed, 2 failed; configuration only, no inference

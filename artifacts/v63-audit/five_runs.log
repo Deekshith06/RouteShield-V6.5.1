@@ -1,0 +1,56 @@
+=== VERIFICATION RUN 1 ===
+Reviewed parser/import coverage: 70 TypeScript files, 24233 source lines; 0 errors
+Python syntax: 54 files; 15170 lines
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+RUN 1: AVAILABLE CHECKS PASS
+=== VERIFICATION RUN 2 ===
+Reviewed parser/import coverage: 70 TypeScript files, 24233 source lines; 0 errors
+Python syntax: 54 files; 15170 lines
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+RUN 2: AVAILABLE CHECKS PASS
+=== VERIFICATION RUN 3 ===
+Reviewed parser/import coverage: 70 TypeScript files, 24233 source lines; 0 errors
+Python syntax: 54 files; 15170 lines
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+RUN 3: AVAILABLE CHECKS PASS
+=== VERIFICATION RUN 4 ===
+Reviewed parser/import coverage: 70 TypeScript files, 24233 source lines; 0 errors
+Python syntax: 54 files; 15170 lines
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+RUN 4: AVAILABLE CHECKS PASS
+=== VERIFICATION RUN 5 ===
+=== VERIFICATION RUN 5 (restarted after execution timeout) ===
+Reviewed parser/import coverage: 70 TypeScript files, 24233 source lines; 0 errors
+Python syntax: 54 files; 15170 lines
+PASS: 1001 geometry-sampled preview positions with monotonic distance and duration; all fixture maneuver endpoints; GPS timestamp/speed checks; weather cache scope, expiry and unavailable flags. Synthetic fixtures only.
+PASS: actual backend weather function with controlled upstream: invalid/out-of-range hours, missing rainfall, zero rainfall, WMO clear-sky code.
+PASS: TypeScript syntax transpilation (10 files); not dependency-aware type checking
+PASS: 4 isolated readiness scenarios (missing shard, false-success without engine, initialized engine, unrelated cache); no actual model inference
+PASS: actual loopback WebSocket upgrade, forwarded frame, and offline rejection (synthetic test upstream, not RouteShield backend)
+SQLite integrity: ok records: 11267
+Bundled data failures: []
+RUN 5: AVAILABLE CHECKS PASS
